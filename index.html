@@ -48,11 +48,13 @@ h2{margin:0;font-weight:900;letter-spacing:-.02em;font-size:54px;line-height:1.0
 .projects{padding-top:100px;padding-bottom:100px}
 .projects h2{margin-bottom:40px}
 .cards{display:flex;flex-wrap:wrap;gap:18px}
-.card{position:relative;flex:1 1 380px;height:400px;border-radius:22px;overflow:hidden;background:#0b0d12}
-.card .shade{background:linear-gradient(0deg,#050608 0%,rgba(5,6,8,.85) 38%,rgba(5,6,8,0) 75%)}
-.card-txt{position:absolute;left:28px;right:28px;bottom:28px}
-.card-txt h3{margin:0;font-weight:900;font-size:30px}
-.card-txt p{margin:8px 0 0;font-size:17px;line-height:1.45;color:#D6D0C2}
+.card{position:relative;flex:1 1 380px;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#0b0d12;border:1px solid #1c1f28;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:#E9B949}
+.media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.card .shade{background:linear-gradient(0deg,#0b0d12 0%,rgba(11,13,18,0) 28%)}
+.card-txt{position:relative;padding:20px 26px 26px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.card-txt h3{margin:0;font-weight:900;font-size:28px}
+.card-txt p{margin:8px 0 18px;font-size:17px;line-height:1.45;color:#D6D0C2}
 @keyframes slide4{0%{opacity:0}1.4%{opacity:1}25%{opacity:1}26.4%{opacity:0}100%{opacity:0}}
 .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slide4 96s linear infinite}
 .slide:nth-of-type(1){animation-delay:calc(var(--off) - 96s)}
@@ -72,7 +74,7 @@ h2{margin:0;font-weight:900;letter-spacing:-.02em;font-size:54px;line-height:1.0
 .soc a:hover{background:#FFD578}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:32px;padding-bottom:44px;border-top:1px solid #22252F;color:#9A968C;font-size:15px}
 .card-link{position:absolute;inset:0;z-index:3}
-.card .site{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(233,185,73,.95);color:#050608;font-weight:900;font-size:15px;letter-spacing:.02em}
+.card .site{display:inline-block;margin-top:auto;padding:7px 14px;border-radius:999px;background:rgba(233,185,73,.95);color:#050608;font-weight:900;font-size:15px;letter-spacing:.02em}
 .card:has(.card-link):hover .site{background:#FFD578}
 .card:has(.card-link){cursor:pointer}
 .more{margin:34px 0 0}
@@ -103,7 +105,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
  .era-in{margin-top:-150px;margin-left:0;max-width:none;padding:0 22px 50px}
  .era-in h2,.era-in p{text-shadow:0 2px 18px rgba(5,6,8,.9)}
  h2,.cta h2{font-size:38px}
- .card{flex-basis:100%;height:360px}
+ .card{flex-basis:100%}
  .cta{flex-direction:column;align-items:stretch;min-height:auto}
  .cta>img{position:relative;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 50%,transparent 100%)}
  .cta .shade{display:none}
@@ -166,38 +168,50 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <div class="cards">
 
 <div class="card" style="--off:0s">
+<div class="media">
 <img class="slide" src="img/olympus-1.jpg" alt="Olympus Stack"><img class="slide" src="img/olympus-2.jpg" alt=""><img class="slide" src="img/olympus-3.jpg" alt=""><img class="slide" src="img/olympus-4.jpg" alt="">
 <div class="shade"></div>
+</div>
 <div class="card-txt"><h3>Olympus Stack</h3><p><span data-lang="sr">AI operativni sistem za medije, izdavače, PR i agencije.</span><span data-lang="en">AI operating system for media, publishers, PR and agencies.</span></p><span class="site">olympus-stack.com ↗</span></div><a class="card-link" href="https://olympus-stack.com" target="_blank" rel="noopener" aria-label="olympus-stack.com"></a>
 </div>
 
 <div class="card" style="--off:8s">
+<div class="media">
 <img class="slide" src="img/evans-1.jpg" alt="Evans Media Group – Dubai International Boat Show"><img class="slide" src="img/evans-2.jpg" alt=""><img class="slide" src="img/evans-3.jpg" alt=""><img class="slide" src="img/evans-4.jpg" alt="">
 <div class="shade"></div>
+</div>
 <div class="card-txt"><h3>Evans Media Group</h3><p><span data-lang="sr">Kreativna strategija, produkcija i brend komunikacija iz Dubaija.</span><span data-lang="en">Creative strategy, production and brand communications from Dubai.</span></p><span class="site">evansmedia.net ↗</span></div><a class="card-link" href="https://evansmedia.net" target="_blank" rel="noopener" aria-label="evansmedia.net"></a>
 </div>
 
 <div class="card" style="--off:20s">
+<div class="media">
 <img class="slide" src="img/poddster-1.jpg" alt="Poddster studio"><img class="slide" src="img/poddster-2.jpg" alt=""><img class="slide" src="img/poddster-3.jpg" alt=""><img class="slide" src="img/poddster-4.jpg" alt="">
 <div class="shade"></div>
+</div>
 <div class="card-txt"><h3>Poddster &amp; PodClub</h3><p><span data-lang="sr">Mreža podkast studija i zajednica za kreatore.</span><span data-lang="en">A network of podcast studios and a creator community.</span></p><span class="site">poddster.com ↗</span></div><a class="card-link" href="https://poddster.com" target="_blank" rel="noopener" aria-label="poddster.com"></a>
 </div>
 
 <div class="card contain" style="--off:16s">
+<div class="media">
 <img class="slide" src="img/biro-1.jpg" alt="Naš Biro – uređivačka politika"><img class="slide" src="img/biro-2.jpg" alt=""><img class="slide" src="img/biro-3.jpg" alt=""><img class="slide" src="img/biro-4.jpg" alt="">
 <div class="shade"></div>
+</div>
 <div class="card-txt"><h3>Naš Biro</h3><p><span data-lang="sr">Lokalne digitalne medijske platforme za zajednice.</span><span data-lang="en">Local digital media platforms serving communities.</span></p><span class="site">nasbiro.com ↗</span></div><a class="card-link" href="https://nasbiro.com" target="_blank" rel="noopener" aria-label="nasbiro.com"></a>
 </div>
 
 <div class="card" style="--off:12s">
+<div class="media">
 <img class="slide" src="img/zzm-1.jpg" alt="Zona zdravlja i mršavljenja" style="object-position:50% 0"><img class="slide" src="img/zzm-2.jpg" alt="" style="object-position:50% 0"><img class="slide" src="img/zzm-3.jpg" alt="" style="object-position:50% 0"><img class="slide" src="img/zzm-4.jpg" alt="" style="object-position:50% 0">
 <div class="shade"></div>
+</div>
 <div class="card-txt"><h3>Zona zdravlja i mršavljenja</h3><p><span data-lang="sr">Zdrav život, prevencija i dugovečnost – iz ličnog iskustva.</span><span data-lang="en">Healthy living, prevention and longevity – from personal experience.</span></p><span class="site">mojazzm.com ↗</span></div><a class="card-link" href="https://mojazzm.com" target="_blank" rel="noopener" aria-label="mojazzm.com"></a>
 </div>
 
 <div class="card fit" style="--off:4s">
+<div class="media">
 <img class="slide" src="img/host-1.jpg" alt="Ivan Zeljković – voditelj i predavač" style="object-position:50% 35%"><img class="slide" src="img/host-2.jpg" alt="" style="object-position:50% 35%"><img class="slide" src="img/host-3.jpg" alt="" style="object-position:50% 35%"><img class="slide" src="img/host-4.jpg" alt="" style="object-position:50% 35%">
 <div class="shade"></div>
+</div>
 <div class="card-txt"><h3><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></h3><p><span data-lang="sr">Konferencije, moderacije, predavanja o medijima i AI u biznisu.</span><span data-lang="en">Conferences, moderation, talks on media and practical AI in business.</span></p></div>
 </div>
 
