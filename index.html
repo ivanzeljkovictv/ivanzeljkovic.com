@@ -50,20 +50,25 @@ h2{margin:0;font-weight:900;letter-spacing:-.02em;font-size:54px;line-height:1.0
 .cards{display:flex;flex-wrap:wrap;gap:18px}
 .card{position:relative;flex:1 1 380px;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#0b0d12;border:1px solid #1c1f28;transition:transform .3s,border-color .3s}
 .card:hover{transform:translateY(-4px);border-color:#E9B949}
-.cut .slide{transform:scale(1.2);transform-origin:50% 8%}
+.cut .slide .ph{transform:scale(1.2);transform-origin:50% 8%}
+.slide .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fit .slide .ph{object-fit:contain;object-position:50% 20%}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 18px;background:linear-gradient(0deg,rgba(5,6,8,.92) 0%,rgba(5,6,8,.55) 55%,rgba(5,6,8,0) 100%);font-weight:900;font-size:22px;line-height:1.2;color:#fff;letter-spacing:-.01em}
+.slide .cap span{border-left:4px solid #E9B949;padding-left:12px;display:inline-block}
+
 .media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
-.card .shade{background:linear-gradient(0deg,#0b0d12 0%,rgba(11,13,18,0) 28%)}
+.card .shade{display:none}
 .card-txt{position:relative;padding:20px 26px 26px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
 .card-txt h3{margin:0;font-weight:900;font-size:28px}
 .card-txt p{margin:8px 0 18px;font-size:17px;line-height:1.45;color:#D6D0C2}
 @keyframes slide4{0%{opacity:0}1.4%{opacity:1}25%{opacity:1}26.4%{opacity:0}100%{opacity:0}}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slide4 96s linear infinite}
+.slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:slide4 96s linear infinite}
 .slide:nth-of-type(1){animation-delay:calc(var(--off) - 96s)}
 .slide:nth-of-type(2){animation-delay:calc(var(--off) - 72s)}
 .slide:nth-of-type(3){animation-delay:calc(var(--off) - 48s)}
 .slide:nth-of-type(4){animation-delay:calc(var(--off) - 24s)}
 .contain .slide{object-fit:contain;object-position:50% 0}
-.fit .slide{object-fit:contain!important;object-position:50% 15%!important}
+
 .cta{position:relative;min-height:560px;overflow:hidden;display:flex;align-items:center;background:#050608}
 .cta>img{position:absolute;top:0;right:0;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%);mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
 .cta .shade{background:linear-gradient(90deg,rgba(5,6,8,.96) 0%,rgba(5,6,8,.75) 45%,rgba(5,6,8,.2) 100%)}
@@ -170,7 +175,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
 <div class="card cut" style="--off:0s">
 <div class="media">
-<img class="slide" src="img/olympus-1.jpg" alt="Olympus Stack"><img class="slide" src="img/olympus-2.jpg" alt=""><img class="slide" src="img/olympus-3.jpg" alt=""><img class="slide" src="img/olympus-4.jpg" alt="">
+<div class="slide"><img class="ph" src="img/olympus-1.jpg" alt="Olympus Stack"><span class="cap"><span data-lang="sr">AI operativni sistem za medije</span><span data-lang="en">The AI operating system for media</span></span></div><div class="slide"><img class="ph" src="img/olympus-2.jpg" alt=""><span class="cap"><span data-lang="sr">Nikad ne krećete od nule.</span><span data-lang="en">You never start from zero.</span></span></div><div class="slide"><img class="ph" src="img/olympus-3.jpg" alt=""><span class="cap"><span data-lang="sr">Za radio, TV, portale i PR</span><span data-lang="en">For radio, TV, news sites and PR</span></span></div><div class="slide"><img class="ph" src="img/olympus-4.jpg" alt=""><span class="cap"><span data-lang="sr">Mediji + AI, bez komplikacija</span><span data-lang="en">Media + AI, made simple</span></span></div>
 <div class="shade"></div>
 </div>
 <div class="card-txt"><h3>Olympus Stack</h3><p><span data-lang="sr">AI operativni sistem za medije, izdavače, PR i agencije.</span><span data-lang="en">AI operating system for media, publishers, PR and agencies.</span></p><span class="site">olympus-stack.com ↗</span></div><a class="card-link" href="https://olympus-stack.com" target="_blank" rel="noopener" aria-label="olympus-stack.com"></a>
@@ -178,7 +183,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
 <div class="card" style="--off:8s">
 <div class="media">
-<img class="slide" src="img/evans-1.jpg" alt="Evans Media Group – Dubai International Boat Show"><img class="slide" src="img/evans-2.jpg" alt=""><img class="slide" src="img/evans-3.jpg" alt=""><img class="slide" src="img/evans-4.jpg" alt="">
+<div class="slide"><img class="ph" src="img/evans-1.jpg" alt="Evans Media Group – Dubai International Boat Show"><span class="cap"><span data-lang="sr">Dubai International Boat Show</span><span data-lang="en">Dubai International Boat Show</span></span></div><div class="slide"><img class="ph" src="img/evans-2.jpg" alt=""><span class="cap"><span data-lang="sr">Video za najveće sajmove u Dubaiju</span><span data-lang="en">Video for Dubai's biggest shows</span></span></div><div class="slide"><img class="ph" src="img/evans-3.jpg" alt=""><span class="cap"><span data-lang="sr">Roaming reporter i daily wrap-up</span><span data-lang="en">Roaming reporter & daily wrap-ups</span></span></div><div class="slide"><img class="ph" src="img/evans-4.jpg" alt=""><span class="cap"><span data-lang="sr">GITEX · Expand North Star</span><span data-lang="en">GITEX · Expand North Star</span></span></div>
 <div class="shade"></div>
 </div>
 <div class="card-txt"><h3>Evans Media Group</h3><p><span data-lang="sr">Kreativna strategija, produkcija i brend komunikacija iz Dubaija.</span><span data-lang="en">Creative strategy, production and brand communications from Dubai.</span></p><span class="site">evansmedia.net ↗</span></div><a class="card-link" href="https://evansmedia.net" target="_blank" rel="noopener" aria-label="evansmedia.net"></a>
@@ -186,15 +191,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
 <div class="card" style="--off:20s">
 <div class="media">
-<img class="slide" src="img/poddster-1.jpg" alt="Poddster studio"><img class="slide" src="img/poddster-2.jpg" alt=""><img class="slide" src="img/poddster-3.jpg" alt=""><img class="slide" src="img/poddster-4.jpg" alt="">
+<div class="slide"><img class="ph" src="img/poddster-1.jpg" alt="Poddster studio"><span class="cap"><span data-lang="sr">16 studija · Dubai, Abu Dhabi, Singapur</span><span data-lang="en">16 studios · Dubai, Abu Dhabi, Singapore</span></span></div><div class="slide"><img class="ph" src="img/poddster-2.jpg" alt=""><span class="cap"><span data-lang="sr">Od ideje do objavljene epizode</span><span data-lang="en">From idea to published episode</span></span></div><div class="slide"><img class="ph" src="img/poddster-3.jpg" alt=""><span class="cap"><span data-lang="sr">Najveća podkast zajednica u regionu</span><span data-lang="en">The region's largest podcast community</span></span></div><div class="slide"><img class="ph" src="img/poddster-4.jpg" alt=""><span class="cap"><span data-lang="sr">Snimaj. Objavi. Rasti.</span><span data-lang="en">Record. Publish. Grow.</span></span></div>
 <div class="shade"></div>
 </div>
 <div class="card-txt"><h3>Poddster &amp; PodClub</h3><p><span data-lang="sr">Mreža podkast studija i zajednica za kreatore.</span><span data-lang="en">A network of podcast studios and a creator community.</span></p><span class="site">poddster.com ↗</span></div><a class="card-link" href="https://poddster.com" target="_blank" rel="noopener" aria-label="poddster.com"></a>
 </div>
 
-<div class="card contain" style="--off:16s">
+<div class="card" style="--off:16s">
 <div class="media">
-<img class="slide" src="img/biro-1.jpg" alt="Naš Biro – uređivačka politika"><img class="slide" src="img/biro-2.jpg" alt=""><img class="slide" src="img/biro-3.jpg" alt=""><img class="slide" src="img/biro-4.jpg" alt="">
+<div class="slide"><img class="ph" src="img/biro-1.jpg" alt="Naš Biro – uređivačka politika"></div><div class="slide"><img class="ph" src="img/biro-2.jpg" alt=""></div><div class="slide"><img class="ph" src="img/biro-3.jpg" alt=""></div><div class="slide"><img class="ph" src="img/biro-4.jpg" alt=""></div>
 <div class="shade"></div>
 </div>
 <div class="card-txt"><h3>Naš Biro</h3><p><span data-lang="sr">Lokalne digitalne medijske platforme za zajednice.</span><span data-lang="en">Local digital media platforms serving communities.</span></p><span class="site">nasbiro.com ↗</span></div><a class="card-link" href="https://nasbiro.com" target="_blank" rel="noopener" aria-label="nasbiro.com"></a>
@@ -202,15 +207,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
 <div class="card" style="--off:12s">
 <div class="media">
-<img class="slide" src="img/zzm-1.jpg" alt="Zona zdravlja i mršavljenja" style="object-position:50% 0"><img class="slide" src="img/zzm-2.jpg" alt="" style="object-position:50% 0"><img class="slide" src="img/zzm-3.jpg" alt="" style="object-position:50% 0"><img class="slide" src="img/zzm-4.jpg" alt="" style="object-position:50% 0">
+<div class="slide"><img class="ph" src="img/zzm-1.jpg" alt="Moja zona zdravlja i mršavljenja"><span class="cap"><span data-lang="sr">Moja zona zdravlja i mršavljenja</span><span data-lang="en">Moja zona zdravlja i mršavljenja</span></span></div><div class="slide"><img class="ph" src="img/zzm-2.jpg" alt=""><span class="cap"><span data-lang="sr">Nove epizode sredom i petkom</span><span data-lang="en">New episodes every Wednesday and Friday</span></span></div><div class="slide"><img class="ph" src="img/zzm-3.jpg" alt=""><span class="cap"><span data-lang="sr">Lekari, stručnjaci i lično iskustvo</span><span data-lang="en">Doctors, experts and first-hand experience</span></span></div><div class="slide"><img class="ph" src="img/zzm-4.jpg" alt=""><span class="cap"><span data-lang="sr">Zona 1 je besplatna. Zauvek.</span><span data-lang="en">Zona 1 is free. Forever.</span></span></div>
 <div class="shade"></div>
 </div>
-<div class="card-txt"><h3>Zona zdravlja i mršavljenja</h3><p><span data-lang="sr">Zdrav život, prevencija i dugovečnost – iz ličnog iskustva.</span><span data-lang="en">Healthy living, prevention and longevity – from personal experience.</span></p><span class="site">mojazzm.com ↗</span></div><a class="card-link" href="https://mojazzm.com" target="_blank" rel="noopener" aria-label="mojazzm.com"></a>
+<div class="card-txt"><h3>Moja zona zdravlja i mršavljenja</h3><p><span data-lang="sr">Zdrav život, prevencija i dugovečnost – iz ličnog iskustva.</span><span data-lang="en">Healthy living, prevention and longevity – from personal experience.</span></p><span class="site">mojazzm.com ↗</span></div><a class="card-link" href="https://mojazzm.com" target="_blank" rel="noopener" aria-label="mojazzm.com"></a>
 </div>
 
 <div class="card fit" style="--off:4s">
 <div class="media">
-<img class="slide" src="img/host-1.jpg" alt="Ivan Zeljković – voditelj i predavač" style="object-position:50% 35%"><img class="slide" src="img/host-2.jpg" alt="" style="object-position:50% 35%"><img class="slide" src="img/host-3.jpg" alt="" style="object-position:50% 35%"><img class="slide" src="img/host-4.jpg" alt="" style="object-position:50% 35%">
+<div class="slide"><img class="ph" src="img/host-1.jpg" alt="Ivan Zeljković – voditelj i predavač" style="object-position:50% 35%"><span class="cap"><span data-lang="sr">Technovation SEE 2026</span><span data-lang="en">Technovation SEE 2026</span></span></div><div class="slide"><img class="ph" src="img/host-2.jpg" alt="" style="object-position:50% 35%"><span class="cap"><span data-lang="sr">Moderacije i paneli</span><span data-lang="en">Moderation & panels</span></span></div><div class="slide"><img class="ph" src="img/host-3.jpg" alt="" style="object-position:50% 35%"><span class="cap"><span data-lang="sr">Konferencije u regionu i Zalivu</span><span data-lang="en">Conferences across the region and the Gulf</span></span></div><div class="slide"><img class="ph" src="img/host-4.jpg" alt="" style="object-position:50% 35%"><span class="cap"><span data-lang="sr">Mediji i AI u praksi</span><span data-lang="en">Media and AI in practice</span></span></div>
 <div class="shade"></div>
 </div>
 <div class="card-txt"><h3><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></h3><p><span data-lang="sr">Konferencije, moderacije, predavanja o medijima i AI u biznisu.</span><span data-lang="en">Conferences, moderation, talks on media and practical AI in business.</span></p></div>
