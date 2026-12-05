@@ -71,6 +71,10 @@ h2{margin:0;font-weight:900;letter-spacing:-.02em;font-size:54px;line-height:1.0
 .soc a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:#E9B949;color:#050608;font-weight:900;font-size:17px;text-decoration:none}
 .soc a:hover{background:#FFD578}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:32px;padding-bottom:44px;border-top:1px solid #22252F;color:#9A968C;font-size:15px}
+.card-link{position:absolute;inset:0;z-index:3}
+.card .site{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(233,185,73,.95);color:#050608;font-weight:900;font-size:15px;letter-spacing:.02em}
+.card:has(.card-link):hover .site{background:#FFD578}
+.card:has(.card-link){cursor:pointer}
 .more{margin:34px 0 0}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:#E9B949;color:#050608!important;font-weight:900;font-size:18px;text-decoration:none}
 .btn:hover{background:#FFD578}
@@ -158,31 +162,31 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <div class="card" style="--off:0s">
 <img class="slide" src="img/olympus-1.jpg" alt="Olympus Stack"><img class="slide" src="img/olympus-2.jpg" alt=""><img class="slide" src="img/olympus-3.jpg" alt=""><img class="slide" src="img/olympus-4.jpg" alt="">
 <div class="shade"></div>
-<div class="card-txt"><h3><a href="https://olympus-stack.com" style="color:inherit;text-decoration:none">Olympus Stack</a></h3><p><span data-lang="sr">AI operativni sistem za medije, izdavače, PR i agencije.</span><span data-lang="en">AI operating system for media, publishers, PR and agencies.</span></p></div>
+<div class="card-txt"><h3>Olympus Stack</h3><p><span data-lang="sr">AI operativni sistem za medije, izdavače, PR i agencije.</span><span data-lang="en">AI operating system for media, publishers, PR and agencies.</span></p><span class="site">olympus-stack.com ↗</span></div><a class="card-link" href="https://olympus-stack.com" target="_blank" rel="noopener" aria-label="olympus-stack.com"></a>
 </div>
 
 <div class="card" style="--off:8s">
 <img class="slide" src="img/evans-1.jpg" alt="Evans Media Group – Dubai International Boat Show"><img class="slide" src="img/evans-2.jpg" alt=""><img class="slide" src="img/evans-3.jpg" alt=""><img class="slide" src="img/evans-4.jpg" alt="">
 <div class="shade"></div>
-<div class="card-txt"><h3>Evans Media Group</h3><p><span data-lang="sr">Kreativna strategija, produkcija i brend komunikacija iz Dubaija.</span><span data-lang="en">Creative strategy, production and brand communications from Dubai.</span></p></div>
+<div class="card-txt"><h3>Evans Media Group</h3><p><span data-lang="sr">Kreativna strategija, produkcija i brend komunikacija iz Dubaija.</span><span data-lang="en">Creative strategy, production and brand communications from Dubai.</span></p><span class="site">evansmedia.net ↗</span></div><a class="card-link" href="https://evansmedia.net" target="_blank" rel="noopener" aria-label="evansmedia.net"></a>
 </div>
 
 <div class="card" style="--off:20s">
 <img class="slide" src="img/poddster-1.jpg" alt="Poddster studio"><img class="slide" src="img/poddster-2.jpg" alt=""><img class="slide" src="img/poddster-3.jpg" alt=""><img class="slide" src="img/poddster-4.jpg" alt="">
 <div class="shade"></div>
-<div class="card-txt"><h3>Poddster &amp; PodClub</h3><p><span data-lang="sr">Mreža podkast studija i zajednica za kreatore.</span><span data-lang="en">A network of podcast studios and a creator community.</span></p></div>
+<div class="card-txt"><h3>Poddster &amp; PodClub</h3><p><span data-lang="sr">Mreža podkast studija i zajednica za kreatore.</span><span data-lang="en">A network of podcast studios and a creator community.</span></p><span class="site">poddster.com ↗</span></div><a class="card-link" href="https://poddster.com" target="_blank" rel="noopener" aria-label="poddster.com"></a>
 </div>
 
 <div class="card contain" style="--off:16s">
 <img class="slide" src="img/biro-1.jpg" alt="Naš Biro – uređivačka politika"><img class="slide" src="img/biro-2.jpg" alt=""><img class="slide" src="img/biro-3.jpg" alt=""><img class="slide" src="img/biro-4.jpg" alt="">
 <div class="shade"></div>
-<div class="card-txt"><h3>Naš Biro</h3><p><span data-lang="sr">Lokalne digitalne medijske platforme za zajednice.</span><span data-lang="en">Local digital media platforms serving communities.</span></p></div>
+<div class="card-txt"><h3>Naš Biro</h3><p><span data-lang="sr">Lokalne digitalne medijske platforme za zajednice.</span><span data-lang="en">Local digital media platforms serving communities.</span></p><span class="site">nasbiro.com ↗</span></div><a class="card-link" href="https://nasbiro.com" target="_blank" rel="noopener" aria-label="nasbiro.com"></a>
 </div>
 
 <div class="card" style="--off:12s">
 <img class="slide" src="img/zzm-1.jpg" alt="Zona zdravlja i mršavljenja" style="object-position:50% 0"><img class="slide" src="img/zzm-2.jpg" alt="" style="object-position:50% 0"><img class="slide" src="img/zzm-3.jpg" alt="" style="object-position:50% 0"><img class="slide" src="img/zzm-4.jpg" alt="" style="object-position:50% 0">
 <div class="shade"></div>
-<div class="card-txt"><h3><a href="https://mojazzm.com" style="color:inherit;text-decoration:none">Zona zdravlja i mršavljenja</a></h3><p><span data-lang="sr">Zdrav život, prevencija i dugovečnost – iz ličnog iskustva.</span><span data-lang="en">Healthy living, prevention and longevity – from personal experience.</span></p></div>
+<div class="card-txt"><h3>Zona zdravlja i mršavljenja</h3><p><span data-lang="sr">Zdrav život, prevencija i dugovečnost – iz ličnog iskustva.</span><span data-lang="en">Healthy living, prevention and longevity – from personal experience.</span></p><span class="site">mojazzm.com ↗</span></div><a class="card-link" href="https://mojazzm.com" target="_blank" rel="noopener" aria-label="mojazzm.com"></a>
 </div>
 
 <div class="card fit" style="--off:4s">
