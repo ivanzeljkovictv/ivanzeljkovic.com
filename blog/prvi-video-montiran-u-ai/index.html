@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prvi put sam klijentu predao video koji je montirao AI – Ivan Zeljković</title>
+<meta name="description" content="Expand North Star, prvi dan, haos. Umesto da čekam montažera, dao sam Claude-u da izmontira video. Devet verzija kasnije, otišao je klijentu.">
+<meta property="og:title" content="Prvi put sam klijentu predao video koji je montirao AI – Ivan Zeljković">
+<meta property="og:description" content="Expand North Star, prvi dan, haos. Umesto da čekam montažera, dao sam Claude-u da izmontira video. Devet verzija kasnije, otišao je klijentu.">
+<meta property="og:image" content="https://ivanzeljkovic.com/img/evans-4.jpg">
+<meta property="og:url" content="https://ivanzeljkovic.com/blog/prvi-video-montiran-u-ai/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050608'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='30' fill='%23E9B949' text-anchor='middle'%3EIZ%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#050608;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif}
+a{color:#E9B949}a:hover{color:#FFD578}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.lang-en [data-lang="sr"],.lang-sr [data-lang="en"]{display:none!important}
+header{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
+.logo{font-weight:900;font-size:24px;letter-spacing:.04em;color:#F5F1E8;text-decoration:none}
+.navr{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+nav{display:flex;flex-wrap:wrap;gap:24px;font-weight:700;font-size:16px}
+nav a{color:#F5F1E8;text-decoration:none}
+.lang{display:flex;gap:4px;padding:4px;border:1px solid #3A3F4E;border-radius:999px}
+.lang button{min-width:52px;min-height:44px;border:0;border-radius:999px;background:transparent;color:#C8C2B4;font:800 15px Arial,Helvetica,sans-serif;cursor:pointer}
+.lang button.on{background:#E9B949;color:#050608}
+.hero{position:relative;min-height:900px;overflow:hidden;display:flex;flex-direction:column}
+.hero>img{position:absolute;top:0;right:0;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+.shade{position:absolute;inset:0}
+.hero-in{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;padding-top:40px;padding-bottom:80px;width:100%}
+.kicker{font-weight:900;font-size:17px;letter-spacing:.22em;color:#E9B949}
+h1{margin:0;max-width:820px;font-weight:900;letter-spacing:-.02em;font-size:clamp(46px,6vw,88px);line-height:1.02}
+.lead{margin:0;max-width:600px;font-size:22px;line-height:1.5;color:#D6D0C2}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
+.ans{display:flex;gap:14px;align-items:center;min-height:60px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(233,185,73,.55);background:rgba(5,6,8,.55);font-weight:700;font-size:19px}
+.ans b{color:#E9B949;font-weight:900}
+.ans.right{background:#E9B949;color:#050608;border-color:#E9B949;font-weight:800}
+.ans.right b{color:#050608}
+.era{position:relative;min-height:620px;overflow:hidden;display:flex;align-items:center}
+.era>img{position:absolute;top:0;bottom:0;left:0;width:62%;height:100%;object-fit:cover;object-position:60% 28%}
+.era-in{position:relative;margin-left:auto;width:100%;max-width:620px;padding:80px 40px;display:flex;flex-direction:column;gap:22px}
+h2{margin:0;font-weight:900;letter-spacing:-.02em;font-size:54px;line-height:1.05}
+.era p{margin:0;font-size:20px;line-height:1.55;color:#D6D0C2}
+.stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:8px}
+.stat b{display:block;font-weight:900;font-size:44px;color:#E9B949;line-height:1}
+.stat span{display:block;font-weight:700;font-size:15px;color:#C8C2B4;margin-top:8px}
+.projects{padding-top:100px;padding-bottom:100px}
+.projects h2{margin-bottom:40px}
+.cards{display:flex;flex-wrap:wrap;gap:18px}
+.card{position:relative;flex:1 1 380px;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#0b0d12;border:1px solid #1c1f28;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:#E9B949}
+.cut .slide .ph{transform:scale(1.2);transform-origin:50% 8%}
+.slide .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fit .slide .ph{object-fit:contain;object-position:50% 20%}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 18px;background:linear-gradient(0deg,rgba(5,6,8,.92) 0%,rgba(5,6,8,.55) 55%,rgba(5,6,8,0) 100%);font-weight:900;font-size:22px;line-height:1.2;color:#fff;letter-spacing:-.01em}
+.slide .cap span{border-left:4px solid #E9B949;padding-left:12px;display:inline-block}
+
+.media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.card .shade{display:none}
+.card-txt{position:relative;padding:20px 26px 26px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.card-txt h3{margin:0;font-weight:900;font-size:28px}
+.card-txt p{margin:8px 0 18px;font-size:17px;line-height:1.45;color:#D6D0C2}
+@keyframes slide4{0%{opacity:0}1.4%{opacity:1}25%{opacity:1}26.4%{opacity:0}100%{opacity:0}}
+.slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:slide4 96s linear infinite}
+.slide:nth-of-type(1){animation-delay:calc(var(--off) - 96s)}
+.slide:nth-of-type(2){animation-delay:calc(var(--off) - 72s)}
+.slide:nth-of-type(3){animation-delay:calc(var(--off) - 48s)}
+.slide:nth-of-type(4){animation-delay:calc(var(--off) - 24s)}
+.contain .slide{object-fit:contain;object-position:50% 0}
+
+.cta{position:relative;min-height:560px;overflow:hidden;display:flex;align-items:center;background:#050608}
+.cta>img{position:absolute;top:0;right:0;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%);mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
+.cta .shade{background:linear-gradient(90deg,rgba(5,6,8,.96) 0%,rgba(5,6,8,.75) 45%,rgba(5,6,8,.2) 100%)}
+.cta-in{position:relative;width:100%;padding-top:80px;padding-bottom:80px;display:flex;flex-direction:column;gap:22px}
+.cta h2{max-width:760px;font-size:58px}
+.cta p{margin:0;max-width:560px;font-size:20px;color:#D6D0C2}
+.soc{display:flex;flex-wrap:wrap;gap:12px}
+.soc a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:#E9B949;color:#050608;font-weight:900;font-size:17px;text-decoration:none}
+.soc a:hover{background:#FFD578}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:32px;padding-bottom:44px;border-top:1px solid #22252F;color:#9A968C;font-size:15px}
+.card-link{position:absolute;inset:0;z-index:3}
+.card .site{display:inline-block;margin-top:auto;padding:7px 14px;border-radius:999px;background:rgba(233,185,73,.95);color:#050608;font-weight:900;font-size:15px;letter-spacing:.02em}
+.card:has(.card-link):hover .site{background:#FFD578}
+.card:has(.card-link){cursor:pointer}
+.more{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:#E9B949;color:#050608!important;font-weight:900;font-size:18px;text-decoration:none}
+.btn:hover{background:#FFD578}
+.gallery{padding-bottom:100px}
+.gallery h2{margin-bottom:12px}
+.gallery .sub{color:#aab;margin:0 0 36px;font-size:18px}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:270px;gap:14px}
+.ggrid a{position:relative;overflow:hidden;border-radius:14px;background:#000;display:block}
+.ggrid img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .6s ease}
+.ggrid a:hover img{transform:scale(1.04)}
+.ggrid .tall{grid-row:span 2}
+.ggrid .wide{grid-column:span 2}
+@media (max-width:820px){.ggrid{grid-template-columns:1fr 1fr;grid-auto-rows:190px;gap:10px}.ggrid .wide{grid-column:span 2}}
+@media (max-width:820px){
+ .wrap{padding:0 22px}
+ .hero{min-height:auto}
+ .hero>img{position:relative;width:100%;height:auto;order:-1;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 98%);mask-image:linear-gradient(180deg,#000 45%,transparent 98%)}
+ .hero .shade{display:none}
+ .hero-in h1,.hero-in .kicker,.hero-in .lead{text-shadow:0 2px 18px rgba(5,6,8,.9)}
+ header{position:absolute;top:0;left:0;right:0}
+ .hero-in{margin-top:-190px;padding-bottom:50px}
+ .answers{grid-template-columns:1fr}
+ .era{flex-direction:column;min-height:auto}
+ .era>img{position:relative;width:100%;height:460px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 55%,transparent 100%)}
+ .era .shade{display:none}
+ .era-in{margin-top:-150px;margin-left:0;max-width:none;padding:0 22px 50px}
+ .era-in h2,.era-in p{text-shadow:0 2px 18px rgba(5,6,8,.9)}
+ h2,.cta h2{font-size:38px}
+ .card{flex-basis:100%}
+ .cta{flex-direction:column;align-items:stretch;min-height:auto}
+ .cta>img{position:relative;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 50%,transparent 100%)}
+ .cta .shade{display:none}
+ .cta-in{margin-top:-120px;padding-top:0;padding-bottom:60px}
+ .cta-in h2,.cta-in p{text-shadow:0 2px 18px rgba(5,6,8,.9)}
+ nav{display:none}
+}
+
+.bl-head{padding-top:30px;padding-bottom:30px}
+.bl-head h1{font-size:clamp(44px,6vw,80px)}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding-bottom:100px}
+.post-card{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#0b0d12;border:1px solid #1c1f28;color:#F5F1E8;text-decoration:none;transition:transform .3s,border-color .3s}
+.post-card:hover{transform:translateY(-4px);border-color:#E9B949;color:#F5F1E8}
+.post-card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 25%;display:block}
+.post-card .in{padding:22px 26px 28px}
+.post-card h2{font-size:28px;margin:8px 0 10px}
+.post-card p{margin:0;color:#D6D0C2;font-size:17px;line-height:1.5}
+.date{font-weight:900;font-size:14px;letter-spacing:.18em;color:#E9B949}
+.article{max-width:760px;margin:0 auto;padding:30px 22px 100px}
+.article .cover{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 25%;border-radius:22px;display:block;margin:22px 0 34px}
+.article h1{font-size:clamp(40px,5.4vw,64px);margin:14px 0 0;line-height:1.05}
+.article h2{font-size:30px;margin:46px 0 14px}
+.article p{font-size:20px;line-height:1.7;color:#D6D0C2;margin:0 0 18px}
+.article p strong{color:#F5F1E8}
+.article .lede{font-size:24px;color:#F5F1E8;font-weight:700;line-height:1.5}
+.back{display:inline-block;margin-top:40px;font-weight:900}
+@media (max-width:820px){header.wrap{position:relative}nav{display:flex!important;gap:16px;font-size:15px}.article p{font-size:18px}}
+</style>
+</head>
+<body class="lang-sr">
+<header class="wrap" style="width:100%">
+<a class="logo" href="../../">IVAN ZELJKOVIĆ</a>
+<div class="navr">
+<nav>
+<a href="../../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span></a>
+<a href="../../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span></a>
+<a href="../../blog/">Blog</a>
+</nav>
+<div class="lang" role="group" aria-label="Jezik / Language">
+<button type="button" data-set="sr" class="on">SR</button>
+<button type="button" data-set="en">EN</button>
+</div>
+</div>
+</header>
+<article class="article">
+<div class="date"><span data-lang="sr">8. DECEMBAR 2026.</span><span data-lang="en">8 DECEMBER 2026</span></div>
+<h1><span data-lang="sr">Prvi put sam klijentu predao video koji je montirao AI</span><span data-lang="en">The first client video I delivered that was edited by AI</span></h1>
+<img class="cover" src="../../img/evans-4.jpg" alt="Ivan Zeljković">
+<div data-lang="sr"><p class="lede">8. decembar 2026. Danas sam prvi put klijentu predao video koji je u potpunosti montiran uz AI: slika, zvuk, roaming reporter, sve.</p>
+<p>Oko deset godina radimo sa <strong>Dubai World Trade Centrom</strong> na raznim sajmovima. <strong>GITEX Global</strong> je jedan od najvećih tehnoloških događaja na svetu, a <strong>Expand North Star</strong>, veliki skup startapa i investitora, naš je najveći projekat: većina videa sa Expand North Stara i dobar deo videa sa GITEX-a dolazi iz naše produkcije.</p>
+<p>Prvi dan eventa je, naravno, haos. Dok smo seli, posložili se, uhvatili internet i poslali fajlove montažeru, ja nisam mogao da sedim i čekam. Rekao sam: daj da probam da Claude izmontira.</p>
+<p>Proces je bio fascinantan. Gledam video, komentarišem, a Claude menja, isto kao kad radim sa montažerom. Montaža, montažni efekti, hronološka i asinhrona montaža, zvuk, kolor korekcija. Imali smo <strong>devet verzija</strong> pre nego što je video otišao klijentu. Iscrpelo me je, ali ovaj dan ću pamtiti.</p>
+<h2>Od jednog undo-a do AI montaže</h2>
+<p>Godine 1996. na Naksi radiju bili smo prva stanica koja je u produkciji imala kompjuter: 486DX2 na 66 MHz kad je turbo, 33 kad nije, Sound Forge, dva kanala i samo jedan undo. Pogledajte gde je danas audio produkcija. Gde će video montaža biti za 3, 5 ili 10 godina?</p>
+<p>Budućnost je blizu, ali i dalje je presudno ko gleda video i šta traži da se promeni. Za kraće klipove ovo već radi sasvim lepo. Za podkaste od po sat vremena i desetine gigabajta, na kojima već eksperimentišem, potrebna je direktna veza između softvera za montažu i Claude-a.</p>
+<h2>Ocenite naš rad</h2>
+<p>Pogledajte video <a href="https://www.instagram.com/reel/DgsK6SVuOY6/" target="_blank" rel="noopener">na Instagramu</a> i recite mi iskreno: kako vam se čini?</p></div>
+<div data-lang="en"><p class="lede">8 December 2026. Today, for the first time, I delivered a client video edited entirely with AI: picture, sound, roaming reporter, everything.</p>
+<p>We have worked with <strong>Dubai World Trade Centre</strong> on its shows for about ten years. <strong>GITEX Global</strong> is one of the world's biggest tech events, and <strong>Expand North Star</strong>, the big startup and investor gathering, is our largest project: most of the Expand North Star videos and a good share of the GITEX videos come from our production house.</p>
+<p>Day one of an event is always chaos. While we were settling in, getting online and sending files to the editor, I couldn't just sit and wait. So I thought: let's see if Claude can edit it.</p>
+<p>The process was fascinating. I watch the video, give notes, and Claude makes the changes, just like working with an editor. Cutting, transitions and effects, chronological and asynchronous editing, sound, color correction. We went through <strong>nine versions</strong> before it went to the client. It wore me out, but I'll remember this day.</p>
+<h2>From one undo to AI editing</h2>
+<p>In 1996, at Naxi Radio, we were the first station with a computer in production: a 486DX2 at 66 MHz in turbo, 33 without, Sound Forge, two channels and a single undo. Look where audio production is today. Where will video editing be in 3, 5 or 10 years?</p>
+<p>The future is close, but it still matters who watches the video and what they ask to change. For shorter clips this already works really well. For hour-long podcasts of tens of gigabytes, which I'm already experimenting with, editing software and Claude need a direct connection.</p>
+<h2>Rate our work</h2>
+<p>Watch the video <a href="https://www.instagram.com/reel/DgsK6SVuOY6/" target="_blank" rel="noopener">on Instagram</a> and tell me honestly: what do you think?</p></div>
+<a class="back" href="../"><span data-lang="sr">← Svi tekstovi</span><span data-lang="en">← All posts</span></a>
+</article>
+<footer class="wrap">
+<div>© 2026 Ivan Zeljković · ivanzeljkovic.com</div>
+<div>Dubai · Beograd</div>
+</footer>
+<script>
+(function(){
+  var b=document.body, btns=document.querySelectorAll('.lang button');
+  function set(l){
+    b.className='lang-'+l; document.documentElement.lang=l;
+    btns.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-set')===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  btns.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-set'))})});
+  var s=null; try{s=localStorage.getItem('lang')}catch(e){}
+  if(!s){ s=(navigator.language||'').toLowerCase().match(/^(sr|hr|bs|me|sh)/)?'sr':'en'; }
+  set(s);
+})();
+</script>
+</body>
+</html>
