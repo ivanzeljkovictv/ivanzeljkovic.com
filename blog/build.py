@@ -36,6 +36,8 @@ EXTRA = '''
 '''
 STYLE = STYLE.replace('</style>', EXTRA + '</style>')
 
+FORCE_EN = "<script>try{localStorage.setItem('lang','en')}catch(e){}</script>"
+
 MONTHS = {'sr': ['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'],
           'en': ['January','February','March','April','May','June','July','August','September','October','November','December']}
 
@@ -46,9 +48,9 @@ def fdate(d, l):
 def both(sr, en, tag='span'):
     return f'<{tag} data-lang="sr">{sr}</{tag}><{tag} data-lang="en">{en}</{tag}>'
 
-def page(title, desc, img, url, up, body):
+def page(title, desc, img, url, up, body, lang='sr', alt=None):
     return f'''<!doctype html>
-<html lang="sr">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -58,10 +60,13 @@ def page(title, desc, img, url, up, body):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="https://ivanzeljkovic.com/img/{img}">
 <meta property="og:url" content="https://ivanzeljkovic.com/{url}">
+<meta property="og:locale" content="{'en_US' if lang=='en' else 'sr_RS'}">
+{alt or ''}
 {ICON}
 {STYLE}
 </head>
-<body class="lang-sr">
+<body class="lang-{lang}">
+{FORCE_EN if lang=='en' else ''}
 <header class="wrap" style="width:100%">
 <a class="logo" href="{up}">IVAN ZELJKOVIĆ</a>
 <div class="navr">
@@ -89,29 +94,44 @@ def page(title, desc, img, url, up, body):
 posts = [json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(ROOT, 'blog/_src/*.json'))]
 posts.sort(key=lambda p: p['date'], reverse=True)
 
+def hreflang(path):
+    u='https://ivanzeljkovic.com/'+path
+    return f'<link rel="alternate" hreflang="sr" href="{u}">\n<link rel="alternate" hreflang="en" href="{u}en/">'
+
 for p in posts:
     sr, en = p['sr'], p['en']
-    body = f'''<article class="article">
+    for lang in ('sr', 'en'):
+        up = '../../' if lang == 'sr' else '../../../'
+        body = f'''<article class="article">
 <div class="date">{both(fdate(p['date'],'sr').upper(), fdate(p['date'],'en').upper())}</div>
 <h1>{both(sr['title'], en['title'])}</h1>
-<img class="cover" src="../../img/{p['image']}" alt="Ivan Zeljković">
+<img class="cover" src="{up}img/{p['image']}" alt="Ivan Zeljković">
 <div data-lang="sr">{sr['body']}</div>
 <div data-lang="en">{en['body']}</div>
-<a class="back" href="../">{both('← Svi tekstovi','← All posts')}</a>
+<a class="back" href="{up}blog/{'' if lang=='sr' else 'en/'}">{both('← Svi tekstovi','← All posts')}</a>
 </article>'''
-    os.makedirs(os.path.join(ROOT, 'blog', p['slug']), exist_ok=True)
-    open(os.path.join(ROOT, 'blog', p['slug'], 'index.html'), 'w', encoding='utf-8').write(
-        page(f"{sr['title']} – Ivan Zeljković", sr['excerpt'], p['image'], f"blog/{p['slug']}/", '../../', body))
+        d = os.path.join(ROOT, 'blog', p['slug'], '' if lang == 'sr' else 'en')
+        os.makedirs(d, exist_ok=True)
+        t = p[lang]
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+            page(f"{t['title']} – Ivan Zeljković", t['excerpt'], p['image'],
+                 f"blog/{p['slug']}/" + ('' if lang == 'sr' else 'en/'), up, body, lang, hreflang(f"blog/{p['slug']}/")))
 
-cards = ''.join(f'''<a class="post-card" href="{p['slug']}/"><img src="../img/{p['image']}" alt="" loading="lazy"><div class="in">
+for lang in ('sr', 'en'):
+    up = '../' if lang == 'sr' else '../../'
+    pre = '' if lang == 'sr' else '../'
+    cards = ''.join(f'''<a class="post-card" href="{pre}{p['slug']}/{'' if lang=='sr' else 'en/'}"><img src="{up}img/{p['image']}" alt="" loading="lazy"><div class="in">
 <div class="date">{both(fdate(p['date'],'sr').upper(), fdate(p['date'],'en').upper())}</div>
 <h2>{both(p['sr']['title'], p['en']['title'])}</h2>
 <p>{both(p['sr']['excerpt'], p['en']['excerpt'])}</p></div></a>''' for p in posts)
-index_body = f'''<section class="bl-head wrap">
+    index_body = f'''<section class="bl-head wrap">
 <div class="kicker">BLOG</div>
 <h1>{both('Priče, ideje, iskustva','Stories, ideas, experience')}</h1>
 </section>
 <section class="wrap"><div class="posts">{cards}</div></section>'''
-open(os.path.join(ROOT, 'blog', 'index.html'), 'w', encoding='utf-8').write(
-    page('Blog – Ivan Zeljković', 'Blog Ivana Zeljkovića: mediji, AI, kreativna strategija.', posts[0]['image'] if posts else 'ivan-milioner.jpg', 'blog/', '../', index_body))
+    d = os.path.join(ROOT, 'blog', '' if lang == 'sr' else 'en')
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+        page('Blog – Ivan Zeljković', 'Blog Ivana Zeljkovića: mediji, AI, kreativna strategija.' if lang == 'sr' else "Ivan Zeljković's blog: media, AI and creative strategy.",
+             posts[0]['image'] if posts else 'ivan-milioner.jpg', 'blog/' + ('' if lang == 'sr' else 'en/'), up, index_body, lang, hreflang('blog/')))
 print('built', len(posts), 'posts')
