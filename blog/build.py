@@ -72,9 +72,9 @@ def page(title, desc, img, url, up, body, lang='sr', alt=None):
 <div class="navr">
 <nav>
 <a href="{up}">{both('Početna','Home')}</a>
+<div class="dd"><a href="{up}#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a><a href="{up}kviz/">Quizstorming</a></div></div>
 <a href="{up}galerija/">{both('Galerija','Gallery')}</a>
 <a href="{up}blog/">Blog</a>
-<a href="{up}kviz/">{both('Kviz','Quiz')}</a>
 </nav>
 <div class="lang" role="group" aria-label="Jezik / Language">
 <button type="button" data-set="sr" class="on">SR</button>
