@@ -41,6 +41,11 @@ section{padding:72px 0}
 @media (max-width:640px){.sitehdr nav{gap:6px 14px;font-size:14px}.sitehdr .logo{font-size:19px}}
 
 .sitehdr .dd{position:relative;padding-bottom:6px;margin-bottom:-6px}.sitehdr .dd .menu{display:none;position:absolute;top:100%;left:-16px;min-width:270px;padding:10px 0;background:#0d1426;border:1px solid #3A3F4E;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:50}.sitehdr .dd:hover .menu,.dd:focus-within .menu{display:block}.sitehdr .dd .menu a{display:block;padding:9px 18px;white-space:nowrap;font-weight:700}.sitehdr .dd .menu a:hover{color:#F5B700;background:rgba(245,183,0,.08)}
+.lang-en [data-lang="sr"],.lang-sr [data-lang="en"]{display:none!important}
+.sitehdr .navr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.sitehdr .lang{display:flex;gap:4px;padding:4px;border:1px solid #3A3F4E;border-radius:999px}
+.sitehdr .lang button{min-width:48px;min-height:40px;border:0;border-radius:999px;background:transparent;color:#C8C2B4;font:800 14px Montserrat,Arial,sans-serif;cursor:pointer}
+.sitehdr .lang button.on{background:var(--gold);color:#0B1E3F}
 /* HERO */
 .hero{position:relative;padding:0;min-height:100svh;display:flex;align-items:center;overflow:hidden}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
@@ -157,47 +162,50 @@ footer a{color:#B9C4DA}
 }
 </style>
 </head>
-<body>
+<body class="lang-sr">
 
 <header class="wrap sitehdr">
 <a class="logo" href="../">IVAN ZELJKOVIĆ</a>
+<div class="navr">
 <nav>
-<a href="../">Početna</a>
-<div class="dd"><a href="../#projekti">Projekti ▾</a><div class="menu"><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://mojazzm.com" target="_blank" rel="noopener">Zona zdravlja i mršavljenja</a><a href="../kviz/">Quizstorming</a></div></div>
-<a href="../galerija/">Galerija</a>
+<a href="../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span></a>
+<div class="dd"><a href="../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a><a href="./">Quizstorming</a></div></div>
+<a href="../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span></a>
 <a href="../blog/">Blog</a>
-<a href="#zakazi">Kontakt</a>
+<a href="#zakazi"><span data-lang="sr">Kontakt</span><span data-lang="en">Contact</span></a>
 </nav>
+<div class="lang" role="group" aria-label="Jezik / Language"><button type="button" data-set="sr" class="on">SR</button><button type="button" data-set="en">EN</button></div>
+</div>
 </header>
 <section class="hero">
-<img class="bg" src="../img/ivan-technovation.jpg" alt="Ivan Zeljković na sceni">
+<img class="bg" src="../img/ivan-technovation.jpg" alt="Ivan Zeljković">
 <div class="ov"></div>
 <div class="in wrap">
 <div>
-<span class="tag">Olympus Stack Kviz · Quizstorming radionica</span>
-<h1>Quizstorming: <em>design thinking na novom nivou.</em></h1>
-<p>Sve što design thinking radi najbolje, empatija, ideje i zajedničke odluke, sada pojačano kvizom. Ceo tim odgovara telefonom, a rezultati se odmah vide na velikom ekranu. Interaktivna radionica za kompanije i brendove, uživo ili online, gde odgovori ne moraju biti tačni ili netačni.</p>
-<a class="btn" href="#zakazi">Zakažite kviz</a>
+<span class="tag">Olympus Stack <span data-lang="sr">Kviz</span><span data-lang="en">Quiz</span> · Quizstorming <span data-lang="sr">radionica</span><span data-lang="en">workshop</span></span>
+<h1>Quizstorming: <em><span data-lang="sr">design thinking na novom nivou.</span><span data-lang="en">next level design thinking.</span></em></h1>
+<p><span data-lang="sr">Sve što design thinking radi najbolje, empatija, ideje i zajedničke odluke, sada pojačano kvizom. Ceo tim odgovara telefonom, a rezultati se odmah vide na velikom ekranu. Interaktivna radionica za kompanije i brendove, uživo ili online, gde odgovori ne moraju biti tačni ili netačni.</span><span data-lang="en">Everything design thinking does best, empathy, ideas and shared decisions, now powered by a quiz. The whole team answers on their phones and the results appear instantly on the big screen. An interactive workshop for companies and brands, live or online, where answers don't have to be right or wrong.</span></p>
+<a class="btn" href="#zakazi"><span data-lang="sr">Zakažite kviz</span><span data-lang="en">Book the quiz</span></a>
 </div>
-<div class="phone" aria-label="Primer pitanja na telefonu">
-<div class="q">Šta nas najviše koči da uvedemo AI u svakodnevni rad?</div>
-<div class="a"><b>A</b>Nemamo vremena</div>
-<div class="a ok"><b>B</b>Ne znamo odakle da krenemo</div>
-<div class="a"><b>C</b>Navike i otpor promenama</div>
-<div class="a"><b>D</b>Budžet</div>
-<div class="qr"><div class="qrbox" aria-hidden="true"></div><span>Skeniraj QR kod<br>i odgovori</span></div>
+<div class="phone" aria-hidden="true">
+<div class="q"><span data-lang="sr">Šta nas najviše koči da uvedemo AI u svakodnevni rad?</span><span data-lang="en">What holds us back most from using AI every day?</span></div>
+<div class="a"><b>A</b><span data-lang="sr">Nemamo vremena</span><span data-lang="en">No time</span></div>
+<div class="a ok"><b>B</b><span data-lang="sr">Ne znamo odakle da krenemo</span><span data-lang="en">We don't know where to start</span></div>
+<div class="a"><b>C</b><span data-lang="sr">Navike i otpor promenama</span><span data-lang="en">Habits and resistance to change</span></div>
+<div class="a"><b>D</b><span data-lang="sr">Budžet</span><span data-lang="en">Budget</span></div>
+<div class="qr"><div class="qrbox"></div><span><span data-lang="sr">Skeniraj QR kod<br>i odgovori</span><span data-lang="en">Scan the QR code<br>and answer</span></span></div>
 </div>
 </div>
 </section>
 
 <section class="olymp">
 <div class="wrap oin">
-<img src="../img/olympus-hram2.jpg" alt="Olympus Stack – hram znanja" loading="lazy">
+<img src="../img/olympus-hram2.jpg" alt="Olympus Stack" loading="lazy">
 <div>
-<span class="tag" style="color:var(--gold)">Tehnologija</span>
-<h2>Olympus Stack Kviz</h2>
-<p>Quizstorming radi na tehnologiji <a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a>-a. Srce sistema je <b>knowledge map</b>: mozak koji zna i razume vašu kompaniju, vaš brend, ljude, pravila i način na koji razmišljate, i koji stalno uči.</p>
-<p>Dok se tim igra, automatski saznajemo brdo stvari o vašoj kompaniji: šta ljudi zaista misle, gde zapinje i šta je prioritet. Sve to ide u knowledge map, a iz njega Olympus Stack pravi konkretan plan i originalan sadržaj.</p>
+<span class="tag" style="color:var(--gold)"><span data-lang="sr">Tehnologija</span><span data-lang="en">Technology</span></span>
+<h2>Olympus Stack <span data-lang="sr">Kviz</span><span data-lang="en">Quiz</span></h2>
+<p><span data-lang="sr">Quizstorming radi na tehnologiji <a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a>-a. Srce sistema je <b>knowledge map</b>: mozak koji zna i razume vašu kompaniju, vaš brend, ljude, pravila i način na koji razmišljate, i koji stalno uči.</span><span data-lang="en">Quizstorming runs on <a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a> technology. At the heart of the system is the <b>knowledge map</b>: a brain that knows and understands your company, your brand, your people, your rules and the way you think, and keeps learning.</span></p>
+<p><span data-lang="sr">Dok se tim igra, automatski saznajemo brdo stvari o vašoj kompaniji: šta ljudi zaista misle, gde zapinje i šta je prioritet. Sve to ide u knowledge map, a iz njega Olympus Stack pravi konkretan plan i originalan sadržaj.</span><span data-lang="en">While the team plays, we learn a great deal about your company: what people really think, where things get stuck and what matters most. All of it goes into the knowledge map, and from there Olympus Stack builds a concrete plan and original content.</span></p>
 <p class="motto">From any input to any output,<br>through a living knowledge map.</p>
 <a class="btn2" href="https://olympus-stack.com" target="_blank" rel="noopener">olympus-stack.com ↗</a>
 </div>
@@ -206,83 +214,95 @@ footer a{color:#B9C4DA}
 
 <section class="stats">
 <div class="wrap row">
-<div class="stat"><b>1000+</b><span>takmičara do sada</span></div>
-<div class="stat"><b>11</b><span>zemalja na jednoj radionici</span></div>
-<div class="stat"><b>1</b><span>QR kod i tim je u igri</span></div>
+<div class="stat"><b>1000+</b><span><span data-lang="sr">takmičara do sada</span><span data-lang="en">players so far</span></span></div>
+<div class="stat"><b>11</b><span><span data-lang="sr">zemalja na jednoj radionici</span><span data-lang="en">countries in one workshop</span></span></div>
+<div class="stat"><b>1</b><span><span data-lang="sr">QR kod i tim je u igri</span><span data-lang="en">QR code and the team is in</span></span></div>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2>Šta radionica radi za vašu kompaniju</h2>
+<h2><span data-lang="sr">Šta radionica radi za vašu kompaniju</span><span data-lang="en">What the workshop does for your company</span></h2>
 <div class="grid">
-<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Otkrivamo kako vaš brend razmišlja</h3><p>Pitanja bez tačnog odgovora otvaraju stavove, prioritete i prepreke o kojima se na sastancima ćuti. Svako odgovara sa svog telefona i svaki glas se vidi.</p></div>
-<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Konsolidujemo tim</h3><p>Uživo na ekranu vidite gde se tim slaže, a gde se razilazi. Iz toga gradimo zajednički pogled i jasne sledeće korake.</p></div>
-<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div><h3>Design thinking kroz igru</h3><p>Empatija, definisanje problema, ideje i prioriteti. Quizstorming je naš spoj proverenih metoda kao što su Gamestorming i Lightning Decision Jam sa kvizom: svaki korak postaje runda kviza, brza, glasna i zabavna.</p></div>
-<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><h3>I čista zabava</h3><p>Teambuilding, konferencije, proslave. Kad je cilj da se publika probudi i nasmeje, kviz to radi za par minuta.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3><span data-lang="sr">Otkrivamo kako vaš brend razmišlja</span><span data-lang="en">We discover how your brand thinks</span></h3><p><span data-lang="sr">Pitanja bez tačnog odgovora otvaraju stavove, prioritete i prepreke o kojima se na sastancima ćuti. Svako odgovara sa svog telefona i svaki glas se vidi.</span><span data-lang="en">Questions with no right answer bring out the views, priorities and obstacles nobody mentions in meetings. Everyone answers from their own phone and every voice counts.</span></p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3><span data-lang="sr">Konsolidujemo tim</span><span data-lang="en">We align the team</span></h3><p><span data-lang="sr">Uživo na ekranu vidite gde se tim slaže, a gde se razilazi. Iz toga gradimo zajednički pogled i jasne sledeće korake.</span><span data-lang="en">You see live on screen where the team agrees and where it doesn't. From that we build a shared view and clear next steps.</span></p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div><h3><span data-lang="sr">Design thinking kroz igru</span><span data-lang="en">Design thinking through play</span></h3><p><span data-lang="sr">Empatija, definisanje problema, ideje i prioriteti. Quizstorming je naš spoj proverenih metoda kao što su Gamestorming i Lightning Decision Jam sa kvizom: svaki korak postaje runda kviza, brza, glasna i zabavna.</span><span data-lang="en">Empathy, problem definition, ideas and priorities. Quizstorming is our blend of proven methods such as Gamestorming and Lightning Decision Jam with a quiz: every step becomes a quiz round, fast, loud and fun.</span></p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><h3><span data-lang="sr">I čista zabava</span><span data-lang="en">And pure fun</span></h3><p><span data-lang="sr">Teambuilding, konferencije, proslave. Kad je cilj da se publika probudi i nasmeje, kviz to radi za par minuta.</span><span data-lang="en">Team building, conferences, celebrations. When the goal is to wake the audience up and make them laugh, the quiz does it in minutes.</span></p></div>
 </div>
 </div>
 </section>
 
 <section style="padding-top:20px">
 <div class="wrap">
-<h2>Kako radi</h2>
+<h2><span data-lang="sr">Kako radi</span><span data-lang="en">How it works</span></h2>
 <div class="steps">
-<div class="step"><div class="n">1</div><h3>Postavimo cilj radionice</h3><p>Kratak razgovor: šta želite da saznate o timu, šta da rešite i ko učestvuje.</p><div class="vis"><div class="list"><i></i><i></i><i></i><i></i></div></div></div>
-<div class="step"><div class="n">2</div><h3>Tim igra sa telefona</h3><p>QR kod, pitanja mišljenja i znanja, bodovi za brzinu i džokeri. Uživo ili online.</p><div class="vis"><div class="mini"><div class="qrbox" aria-hidden="true"></div></div></div></div>
-<div class="step"><div class="n">3</div><h3>Rezultati na velikom ekranu</h3><p>Odmah se vidi šta tim misli. Na osnovu toga zajedno definišemo zaključke i sledeće korake.</p><div class="vis"><div class="pod"><div class="p2">2</div><div class="p1">1</div><div class="p3">3</div></div></div></div>
+<div class="step"><div class="n">1</div><h3><span data-lang="sr">Postavimo cilj radionice</span><span data-lang="en">We set the workshop goal</span></h3><p><span data-lang="sr">Kratak razgovor: šta želite da saznate o timu, šta da rešite i ko učestvuje.</span><span data-lang="en">A short call: what you want to learn about the team, what to solve and who takes part.</span></p><div class="vis"><div class="list"><i></i><i></i><i></i><i></i></div></div></div>
+<div class="step"><div class="n">2</div><h3><span data-lang="sr">Tim igra sa telefona</span><span data-lang="en">The team plays on their phones</span></h3><p><span data-lang="sr">QR kod, pitanja mišljenja i znanja, bodovi za brzinu i džokeri. Uživo ili online.</span><span data-lang="en">QR code, opinion and knowledge questions, points for speed and lifelines. Live or online.</span></p><div class="vis"><div class="mini"><div class="qrbox"></div></div></div></div>
+<div class="step"><div class="n">3</div><h3><span data-lang="sr">Rezultati na velikom ekranu</span><span data-lang="en">Results on the big screen</span></h3><p><span data-lang="sr">Odmah se vidi šta tim misli. Na osnovu toga zajedno definišemo zaključke i sledeće korake.</span><span data-lang="en">You instantly see what the team thinks. Together we turn it into conclusions and next steps.</span></p><div class="vis"><div class="pod"><div class="p2">2</div><div class="p1">1</div><div class="p3">3</div></div></div></div>
 </div>
 </div>
 </section>
 
 <section style="padding-top:20px">
 <div class="wrap">
-<h2>Gde smo igrali</h2>
+<h2><span data-lang="sr">Gde smo igrali</span><span data-lang="en">Where we've played</span></h2>
 <div class="where">
-<div><b>Bratislava</b><span>Design thinking: implementacija AI-ja, radionica za menadžment PR agencije iz 11 zemalja</span></div>
-<div><b>Zlatibor</b><span>AI u radiju: radionica za radio stanice iz cele Srbije</span></div>
-<div><b>Beograd</b><span>Radionice i poslovni događaji</span></div>
-<div><b>Srbija</b><span>Studentska konferencija: kviz za studente ekonomije</span></div>
-<div><b>Dubai</b><span>Poddster studio i poslovni događaji</span></div>
-<div class="total"><b>1000+</b><span>takmičara ukupno</span></div>
+<div><b><span data-lang="sr">Bratislava</span><span data-lang="en">Bratislava</span></b><span><span data-lang="sr">Design thinking: implementacija AI-ja, radionica za menadžment PR agencije iz 11 zemalja</span><span data-lang="en">Design thinking: AI implementation, a workshop for the management of a PR agency from 11 countries</span></span></div>
+<div><b>Zlatibor</b><span><span data-lang="sr">AI u radiju: radionica za radio stanice iz cele Srbije</span><span data-lang="en">AI in radio: a workshop for radio stations from all over Serbia</span></span></div>
+<div><b><span data-lang="sr">Beograd</span><span data-lang="en">Belgrade</span></b><span><span data-lang="sr">Radionice i poslovni događaji</span><span data-lang="en">Workshops and business events</span></span></div>
+<div><b><span data-lang="sr">Srbija</span><span data-lang="en">Serbia</span></b><span><span data-lang="sr">Studentska konferencija: kviz za studente ekonomije</span><span data-lang="en">Student conference: a quiz for economics students</span></span></div>
+<div><b>Dubai</b><span><span data-lang="sr">Poddster studio i poslovni događaji</span><span data-lang="en">Poddster studio and business events</span></span></div>
+<div class="total"><b>1000+</b><span><span data-lang="sr">takmičara ukupno</span><span data-lang="en">players in total</span></span></div>
 </div>
 </div>
 </section>
 
 <section style="padding-top:20px">
 <div class="wrap host">
-<img src="../img/kviz-voditelj.jpg" alt="Ivan Zeljković, voditelj radionice">
+<img src="../img/kviz-voditelj.jpg" alt="Ivan Zeljković">
 <div>
-<p class="big">Radionicu vodi <em>Ivan Zeljković</em>, uživo ili online.</p>
-<p class="story">Više od 30 godina je u medijima: počeo je na radiju 1992, decenijama vodi televizijske emisije, a danas je lice najpoznatijeg TV kviza u Srbiji. Iz Dubaija, gde živi više od deset godina, vodi Evans Media Group, suosnivač je Poddster mreže profesionalnih podkast studija i sa Vladimirom Lelićaninom gradi Olympus Stack.</p>
-<p class="story">Kviz-radionicu je napravio jer zna dve stvari. Ljudi najviše daju kad se igraju. A najiskreniji odgovori dolaze kad niko ne strahuje da će pogrešiti. Zato cilj nije da neko pobedi, nego da ceo tim vidi šta zaista misli.</p>
+<p class="big"><span data-lang="sr">Radionicu vodi <em>Ivan Zeljković</em>, uživo ili online.</span><span data-lang="en">Hosted by <em>Ivan Zeljković</em>, live or online.</span></p>
+<p class="story"><span data-lang="sr">Više od 30 godina u medijima. Počeo je na radiju 1992, montirajući na trake, a od 2002. vodi najpoznatiji TV kviz u Srbiji, format koji se emituje u više od 130 zemalja. Kao voditelj i moderator ima više od 200 nastupa u Beogradu, a nastupao je i u Dubaiju, Singapuru i Las Vegasu.</span><span data-lang="en">More than 30 years in media. He started in radio in 1992, editing on tape, and since 2002 he has hosted Serbia's best-known TV quiz, a format broadcast in more than 130 countries. As a host and moderator he has done over 200 events in Belgrade, and has appeared in Dubai, Singapore and Las Vegas.</span></p>
+<p class="story"><span data-lang="sr">Više od deset godina gradi kompanije u Dubaiju: osnivač je Evans Media Group, suosnivač Poddster-a, prvog video podkast studija u Dubaiju kroz koji je prošlo više od 4.000 ljudi, i sa Vladimirom Lelićaninom gradi Olympus Stack. Radio je medijska rešenja za Google, Microsoft i Dubai World Trade Center.</span><span data-lang="en">For more than a decade he has been building companies in Dubai: founder of Evans Media Group, co-founder of Poddster, the first video podcast studio in Dubai with more than 4,000 guests, and, with Vladimir Lelićanin, co-founder of Olympus Stack. He has created media solutions for Google, Microsoft and Dubai World Trade Center.</span></p>
+<p class="story"><span data-lang="sr">Kao voditelj zna kako se oseti takmičar: kad ga podstaći, kad mu ponuditi pomoć, a kad ćutati. Kao preduzetnik zna da u biznisu ne postoji neuspeh, samo statistika koju treba pobediti. Quizstorming spaja oba sveta: ljudi najviše daju kad se igraju, najiskreniji odgovori dolaze kad niko ne strahuje da će pogrešiti, a na kraju uvek pobeđuje topla ljudska priča.</span><span data-lang="en">As a host, he knows how to read a contestant: when to encourage, when to offer help and when to stay quiet. As an entrepreneur, he knows there is no failure in business, only statistics to beat. Quizstorming brings both worlds together: people give their best when they play, the most honest answers come when nobody is afraid of being wrong, and in the end a warm human story always wins.</span></p>
 </div>
 </div>
 </section>
 
 <div class="extra">
-<div class="wrap"><p><b>Po dogovoru</b> možemo dodati i anketna pitanja, prikupljanje kontakata učesnika uz njihovu saglasnost, statistiku poslatu mejlom i sertifikate za učesnike.</p></div>
+<div class="wrap"><p><span data-lang="sr"><b>Po dogovoru</b> možemo dodati i anketna pitanja, prikupljanje kontakata učesnika uz njihovu saglasnost, statistiku poslatu mejlom i sertifikate za učesnike.</span><span data-lang="en"><b>On request</b> we can add survey questions, collect participants' contacts with their consent, send statistics by email and issue participant certificates.</span></p></div>
 </div>
 
 <section class="cta" id="zakazi">
 <div class="wrap">
-<h2>Želite li da napravite radionicu?</h2>
-<p>Javite se i za 15 minuta razgovora složićemo radionicu po meri vaše kompanije.</p>
-<a class="btn" href="mailto:hey@ivanzeljkovic.com?subject=Radionica%20kroz%20kviz">Zakažite kviz</a>
+<h2><span data-lang="sr">Želite li da napravite radionicu?</span><span data-lang="en">Would you like to run a workshop?</span></h2>
+<p><span data-lang="sr">Javite se i za 15 minuta razgovora složićemo radionicu po meri vaše kompanije.</span><span data-lang="en">Get in touch and in a 15-minute call we'll shape a workshop around your company.</span></p>
+<a class="btn" href="mailto:hey@ivanzeljkovic.com?subject=Quizstorming"><span data-lang="sr">Zakažite kviz</span><span data-lang="en">Book the quiz</span></a>
 <div class="links">
-<a href="mailto:hey@ivanzeljkovic.com?subject=Radionica%20kroz%20kviz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>hey@ivanzeljkovic.com</a>
+<a href="mailto:hey@ivanzeljkovic.com?subject=Quizstorming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>hey@ivanzeljkovic.com</a>
 </div>
 </div>
 </section>
 
-<footer><p><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ Na vrh</a></p><a href="../">ivanzeljkovic.com</a></footer>
+<footer><p><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></p><a href="../">ivanzeljkovic.com</a></footer>
 
 <script>
-// Fake QR pattern (decorative only)
 document.querySelectorAll('.qrbox').forEach(function(b){
   var p='1111111100000110111011011101101110101111000011111101'.split('');
   for(var i=0;i<49;i++){var e=document.createElement('i');if(p[(i*7+3)%p.length]==='0')e.className='w';b.appendChild(e)}
 });
+(function(){
+  var b=document.body, btns=document.querySelectorAll('.lang button');
+  function set(l){
+    b.className='lang-'+l; document.documentElement.lang=l;
+    btns.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-set')===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  btns.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-set'))})});
+  var s=null; try{s=localStorage.getItem('lang')}catch(e){}
+  if(!s){ s=(navigator.language||'').toLowerCase().match(/^(sr|hr|bs|me|sh)/)?'sr':'en'; }
+  set(s);
+})();
 </script>
 </body>
 </html>
