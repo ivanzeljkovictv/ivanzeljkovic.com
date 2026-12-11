@@ -11,7 +11,7 @@
 <meta property="og:title" content="Kviz uživo: sala igra telefonom, rezultati na velikom ekranu">
 <meta property="og:description" content="Za par minuta svaka sala postane takmičenje. Nema aplikacija ni papira: publika skenira QR kod i igra.">
 <meta property="og:url" content="https://ivanzeljkovic.com/kviz/">
-<meta property="og:image" content="https://ivanzeljkovic.com/img/ivan-technovation.jpg">
+<meta property="og:image" content="https://ivanzeljkovic.com/img/kviz-sala.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +86,9 @@ section{padding:72px 0}
 /* GALERIJA */
 .gal{display:grid;gap:14px;grid-template-columns:1fr 1fr}
 .gal .ph{aspect-ratio:4/3}
+.gal .gi{display:block;aspect-ratio:4/3;border-radius:18px;overflow:hidden}
+.gal .gi img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal .gi:hover img{transform:scale(1.04)}
 .gal .vid{grid-column:1/-1;aspect-ratio:16/9}
 
 /* VODITELJ */
@@ -116,7 +119,10 @@ footer a{color:#B9C4DA}
  .grid{grid-template-columns:1fr 1fr}
  .steps{grid-template-columns:repeat(3,1fr)}
  .gal{grid-template-columns:repeat(3,1fr)}
- .gal .vid{grid-column:span 3}
+ .gal .gi{display:block;aspect-ratio:4/3;border-radius:18px;overflow:hidden}
+.gal .gi img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal .gi:hover img{transform:scale(1.04)}
+.gal .vid{grid-column:span 3}
  .host{grid-template-columns:.9fr 1.1fr}
 }
 </style>
@@ -124,8 +130,7 @@ footer a{color:#B9C4DA}
 <body>
 
 <section class="hero">
-<img class="bg" src="../img/ivan-technovation.jpg" alt="Ivan Zeljković na sceni">
-<!-- ZAMENI: idealno fotografija sale sa projektorom na kome su rezultati kviza -->
+<img class="bg" src="../img/kviz-sala.jpg" alt="Ivan Zeljković na sceni pred punom salom">
 <div class="ov"></div>
 <div class="in wrap">
 <div>
@@ -180,12 +185,12 @@ footer a{color:#B9C4DA}
 <div class="wrap">
 <h2>Ovako to izgleda uživo</h2>
 <div class="gal">
-<div class="ph">FOTOGRAFIJA 1<small>sala igra kviz na rođendanu</small></div>
-<div class="ph">FOTOGRAFIJA 2<small>projektor sa rezultatima</small></div>
-<div class="ph">FOTOGRAFIJA 3<small>konferencija, publika sa telefonima</small></div>
-<div class="ph">FOTOGRAFIJA 4<small>proglašenje pobednika</small></div>
-<div class="ph">FOTOGRAFIJA 5<small>voditelj na sceni</small></div>
-<div class="ph">FOTOGRAFIJA 6<small>poruke publike na ekranu</small></div>
+<a class="gi" href="../img/kviz-1.jpg" target="_blank"><img src="../img/kviz-1.jpg" alt="Ivan Zeljković i publika u studiju" loading="lazy"></a>
+<a class="gi" href="../img/kviz-3.jpg" target="_blank"><img src="../img/kviz-3.jpg" alt="Puna sala prati kviz" loading="lazy"></a>
+<a class="gi" href="../img/kviz-2.jpg" target="_blank"><img src="../img/kviz-2.jpg" alt="Voditelj na sceni" loading="lazy"></a>
+<a class="gi" href="../img/kviz-4.jpg" target="_blank"><img src="../img/kviz-4.jpg" alt="Publika u studiju" loading="lazy"></a>
+<a class="gi" href="../img/kviz-5.jpg" target="_blank"><img src="../img/kviz-5.jpg" alt="Ivan Zeljković vodi kviz" loading="lazy"></a>
+<a class="gi" href="../img/kviz-6.jpg" target="_blank"><img src="../img/kviz-6.jpg" alt="Ivan Zeljković na sceni" loading="lazy" style="object-position:50% 25%"></a>
 <div class="ph vid">VIDEO 15–30 s<small>kratak isečak sa pravog kviza</small></div>
 </div>
 </div>
@@ -193,7 +198,7 @@ footer a{color:#B9C4DA}
 
 <section style="padding-top:20px">
 <div class="wrap host">
-<img src="../img/milioner-2026-3.jpg" alt="Ivan Zeljković, voditelj kviza">
+<img src="../img/kviz-voditelj.jpg" alt="Ivan Zeljković, voditelj kviza">
 <div>
 <p class="big">Voditelj je <em>Ivan Zeljković</em>, uživo u sali ili virtuelno.</p>
 <div class="ph">MESTO ZA 1–2 REČENICE O IVANU<small>tekst koji ćeš dopisati</small></div>
@@ -209,12 +214,10 @@ footer a{color:#B9C4DA}
 <div class="wrap">
 <h2>Hoćete kviz na svom događaju?</h2>
 <p>Javite se i za 15 minuta razgovora složićemo kviz po meri.</p>
-<a class="btn" href="https://wa.me/UPISI_WHATSAPP_BROJ" target="_blank" rel="noopener">Zakaži kviz</a>
+<a class="btn" href="mailto:hey@ivanzeljkovic.com?subject=Kviz%20u%C5%BEivo">Zakaži kviz</a>
 <div class="links">
-<a href="https://wa.me/UPISI_WHATSAPP_BROJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
-<a href="mailto:UPISI_MEJL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Mejl</a>
+<a href="mailto:hey@ivanzeljkovic.com?subject=Kviz%20u%C5%BEivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>hey@ivanzeljkovic.com</a>
 </div>
-<span class="todo">Placeholder: [UPIŠI WHATSAPP BROJ] i [UPIŠI MEJL]</span>
 </div>
 </section>
 

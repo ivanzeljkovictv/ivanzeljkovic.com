@@ -74,6 +74,7 @@ def page(title, desc, img, url, up, body, lang='sr', alt=None):
 <a href="{up}">{both('Početna','Home')}</a>
 <a href="{up}galerija/">{both('Galerija','Gallery')}</a>
 <a href="{up}blog/">Blog</a>
+<a href="{up}kviz/">{both('Kviz','Quiz')}</a>
 </nav>
 <div class="lang" role="group" aria-label="Jezik / Language">
 <button type="button" data-set="sr" class="on">SR</button>
