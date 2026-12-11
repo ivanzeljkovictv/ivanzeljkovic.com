@@ -83,6 +83,7 @@ def page(title, desc, img, url, up, body, lang='sr', alt=None):
 </div>
 </header>
 {body}
+<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></div>
 <footer class="wrap">
 <div>© 2026 Ivan Zeljković · ivanzeljkovic.com</div>
 <div>Dubai · Beograd</div>
