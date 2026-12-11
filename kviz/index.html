@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kviz uživo i online | Ivan Zeljković</title>
-<meta name="description" content="Igramo se uživo ili online: telefon u ruci, rezultati na velikom ekranu. Nema aplikacija ni papira: publika skenira QR kod i igra. Za rođendane, poslovne evente, radionice i istraživanje mišljenja.">
+<title>Design thinking radionica kroz kviz | Ivan Zeljković</title>
+<meta name="description" content="Interaktivna biznis radionica za firme: design thinking kroz kviz i gejmifikaciju, uživo ili online. Pokreće Olympus Stack.">
 <link rel="canonical" href="https://ivanzeljkovic.com/kviz/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sr_RS">
-<meta property="og:title" content="Igramo se uživo ili online – telefon u ruci, rezultati na velikom ekranu">
-<meta property="og:description" content="Za par minuta svaka sala postane takmičenje. Nema aplikacija ni papira: publika skenira QR kod i igra.">
+<meta property="og:title" content="Design thinking na novi način: radionica kroz kviz">
+<meta property="og:description" content="Interaktivna radionica za firme i timove, uživo ili online. Pokreće Olympus Stack.">
 <meta property="og:url" content="https://ivanzeljkovic.com/kviz/">
-<meta property="og:image" content="https://ivanzeljkovic.com/img/kviz-sala.jpg">
+<meta property="og:image" content="https://ivanzeljkovic.com/img/ivan-technovation.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +98,20 @@ section{padding:72px 0}
 .host p.big em{font-style:normal;color:var(--gold)}
 .host .ph{min-height:90px;border-radius:14px}
 
+
+/* GDE SMO IGRALI */
+.where{display:grid;gap:14px}
+.where div{background:var(--card);border:1px solid #1f3d73;border-left:5px solid var(--gold);border-radius:16px;padding:20px 22px}
+.where b{display:block;font-size:22px;font-weight:900;margin-bottom:4px}
+.where span{color:var(--mut);font-size:16px}
+/* OLYMPUS */
+.olymp{background:#000;border-top:1px solid #3a2f00;border-bottom:1px solid #3a2f00;text-align:center}
+.olymp p{max-width:720px;margin:0 auto 28px;color:#e8e2cc;font-size:19px}
+.olymp p a{color:var(--gold);font-weight:800;text-decoration:none}
+.btn2{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;border:2px solid var(--gold);color:var(--gold);font-weight:800;text-decoration:none}
+.btn2:hover{background:var(--gold);color:#000}
+.host p.story{color:var(--mut);margin:0 0 14px;font-size:17px}
+
 /* PO DOGOVORU */
 .extra{padding:26px 0;background:var(--bg2);border-top:1px solid #1b3566;border-bottom:1px solid #1b3566}
 .extra p{margin:0;font-size:15px;color:var(--mut);text-align:center}
@@ -130,42 +144,42 @@ footer a{color:#B9C4DA}
 <body>
 
 <section class="hero">
-<img class="bg" src="../img/kviz-sala.jpg" alt="Ivan Zeljković na sceni pred punom salom">
+<img class="bg" src="../img/ivan-technovation.jpg" alt="Ivan Zeljković na sceni">
 <div class="ov"></div>
 <div class="in wrap">
 <div>
-<span class="tag">Kviz uživo i online</span>
-<h1>Igramo se uživo ili online. <em>Telefon u ruci, rezultati na velikom ekranu.</em></h1>
-<p>Za par minuta svaka sala postane takmičenje. Nema aplikacija ni papira: publika skenira QR kod i igra.</p>
-<a class="btn" href="#zakazi">Zakaži kviz</a>
+<span class="tag">Biznis radionica · Design thinking · Kviz</span>
+<h1>Design thinking na novi način: <em>radionica kroz kviz.</em></h1>
+<p>Interaktivna radionica za firme i timove, uživo ili online. Kroz igru i gejmifikaciju saznajemo kako vaša firma zaista razmišlja, a odgovori ne moraju biti tačni ili netačni.</p>
+<a class="btn" href="#zakazi">Zakažite radionicu</a>
 </div>
 <div class="phone" aria-label="Primer pitanja na telefonu">
-<div class="q">Primer pitanja na ekranu telefona<br><small style="font-weight:600;color:#B9C4DA">(placeholder – zameniti screenshotom iz kviza)</small></div>
-<div class="a"><b>A</b>Odgovor</div>
-<div class="a ok"><b>B</b>Odgovor</div>
-<div class="a"><b>C</b>Odgovor</div>
-<div class="a"><b>D</b>Odgovor</div>
-<div class="qr"><div class="qrbox" aria-hidden="true"></div><span>Skeniraj QR kod<br>i igraj</span></div>
+<div class="q">Šta nas najviše koči da uvedemo AI u svakodnevni rad?</div>
+<div class="a"><b>A</b>Nemamo vremena</div>
+<div class="a ok"><b>B</b>Ne znamo odakle da krenemo</div>
+<div class="a"><b>C</b>Navike i otpor promenama</div>
+<div class="a"><b>D</b>Budžet</div>
+<div class="qr"><div class="qrbox" aria-hidden="true"></div><span>Skeniraj QR kod<br>i odgovori</span></div>
 </div>
 </div>
 </section>
 
 <section class="stats">
 <div class="wrap row">
-<div class="stat"><b>73</b><span>takmičara na jednom rođendanu</span></div>
+<div class="stat"><b>11</b><span>zemalja na jednoj radionici u Bratislavi</span></div>
 <div class="stat"><b>0</b><span>aplikacija za instaliranje</span></div>
-<div class="stat"><b>1</b><span>QR kod i igra počinje</span></div>
+<div class="stat"><b>1</b><span>QR kod i tim je u igri</span></div>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2>Za šta služi</h2>
+<h2>Šta radionica radi za vašu firmu</h2>
 <div class="grid">
-<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><h3>Zabava</h3><p>Rođendani, proslave, porodična okupljanja. Na jednom 18. rođendanu igrala su 73 takmičara.</p></div>
-<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><h3>Poslovni eventi i konferencije</h3><p>Probija led i budi salu, pa ljudi gledaju u scenu, a ne u telefone. Igran je i na XIV Konferenciji studenata ekonomije.</p></div>
-<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3>Radionica kroz igru</h3><p>Gradivo se proverava uz smeh, ostaje u glavi, a vi odmah vidite šta je sala razumela.</p></div>
-<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div><h3>Istraživanje mišljenja</h3><p>Pitanja bez tačnog odgovora: umesto bodova skupljamo stavove cele sale i odmah ih prikazujemo.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Otkrivamo kako firma razmišlja</h3><p>Pitanja bez tačnog odgovora otvaraju stavove, prioritete i prepreke o kojima se na sastancima ćuti. Svako odgovara sa svog telefona i svaki glas se vidi.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Konsolidujemo tim</h3><p>Uživo na ekranu vidite gde se tim slaže, a gde se razilazi. Iz toga gradimo zajednički pogled i jasne sledeće korake.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div><h3>Design thinking kroz igru</h3><p>Empatija, definisanje problema, ideje i prioriteti. Svaki korak design thinking procesa postaje runda kviza, brza, glasna i zabavna.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><h3>I čista zabava</h3><p>Teambuilding, konferencije, proslave. Kad je cilj da se sala probudi i nasmeje, kviz to radi za par minuta.</p></div>
 </div>
 </div>
 </section>
@@ -174,34 +188,41 @@ footer a{color:#B9C4DA}
 <div class="wrap">
 <h2>Kako radi</h2>
 <div class="steps">
-<div class="step"><div class="n">1</div><h3>Složimo pitanja zajedno</h3><p>Vaša tema, vaša ekipa i vaše interne šale.</p><div class="vis"><div class="list"><i></i><i></i><i></i><i></i></div></div></div>
-<div class="step"><div class="n">2</div><h3>Publika skenira QR kod i odgovara telefonom</h3><p>Ko brže odgovori tačno, dobija više bodova, a tu je i pomoć pola-pola.</p><div class="vis"><div class="mini"><div class="qrbox" aria-hidden="true"></div></div></div></div>
-<div class="step"><div class="n">3</div><h3>Rezultati uživo na projektoru</h3><p>Proglašavamo pobednike, a na kraju na ekranu idu želje i poruke publike.</p><div class="vis"><div class="pod"><div class="p2">2</div><div class="p1">1</div><div class="p3">3</div></div></div></div>
+<div class="step"><div class="n">1</div><h3>Postavimo cilj radionice</h3><p>Kratak razgovor: šta želite da saznate o timu, šta da rešite i ko je u sali.</p><div class="vis"><div class="list"><i></i><i></i><i></i><i></i></div></div></div>
+<div class="step"><div class="n">2</div><h3>Tim igra sa telefona</h3><p>QR kod, pitanja mišljenja i znanja, bodovi za brzinu i džokeri. Uživo u sali ili online.</p><div class="vis"><div class="mini"><div class="qrbox" aria-hidden="true"></div></div></div></div>
+<div class="step"><div class="n">3</div><h3>Rezultati na velikom ekranu</h3><p>Odmah se vidi šta tim misli. Na osnovu toga zajedno definišemo zaključke i sledeće korake.</p><div class="vis"><div class="pod"><div class="p2">2</div><div class="p1">1</div><div class="p3">3</div></div></div></div>
 </div>
 </div>
 </section>
 
 <section style="padding-top:20px">
 <div class="wrap">
-<h2>Ovako to izgleda uživo</h2>
-<div class="gal">
-<a class="gi" href="../img/kviz-1.jpg" target="_blank"><img src="../img/kviz-1.jpg" alt="Ivan Zeljković i publika u studiju" loading="lazy"></a>
-<a class="gi" href="../img/kviz-3.jpg" target="_blank"><img src="../img/kviz-3.jpg" alt="Puna sala prati kviz" loading="lazy"></a>
-<a class="gi" href="../img/kviz-2.jpg" target="_blank"><img src="../img/kviz-2.jpg" alt="Voditelj na sceni" loading="lazy"></a>
-<a class="gi" href="../img/kviz-4.jpg" target="_blank"><img src="../img/kviz-4.jpg" alt="Publika u studiju" loading="lazy"></a>
-<a class="gi" href="../img/kviz-5.jpg" target="_blank"><img src="../img/kviz-5.jpg" alt="Ivan Zeljković vodi kviz" loading="lazy"></a>
-<a class="gi" href="../img/kviz-6.jpg" target="_blank"><img src="../img/kviz-6.jpg" alt="Ivan Zeljković na sceni" loading="lazy" style="object-position:50% 25%"></a>
-<div class="ph vid">VIDEO 15–30 s<small>kratak isečak sa pravog kviza</small></div>
+<h2>Gde smo igrali</h2>
+<div class="where">
+<div><b>Bratislava</b><span>Chapter 4, PR agencija iz Slovačke: radionica za menadžment iz 11 zemalja</span></div>
+<div><b>Zlatibor</b><span>Radio dani, RAB Srbija: interaktivna radionica za radio stanice Srbije</span></div>
+<div><b>Srbija</b><span>XIV Konferencija studenata ekonomije</span></div>
+<div><b>Dubai</b><span>Poslovni i privatni događaji, a na jednom 18. rođendanu igrala su 73 takmičara</span></div>
 </div>
+</div>
+</section>
+
+<section class="olymp">
+<div class="wrap">
+<span class="tag" style="color:var(--gold)">Tehnologija</span>
+<h2>Pokreće ga Olympus Stack</h2>
+<p>Kviz radi na tehnologiji <a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a>-a, AI operativnog sistema za medije, izdavače, PR agencije i firme. Radionica je često prvi korak: kroz igru otkrijemo gde tim gubi vreme i gde AI može najviše da pomogne, a onda to pretvorimo u konkretan plan.</p>
+<a class="btn2" href="https://olympus-stack.com" target="_blank" rel="noopener">olympus-stack.com ↗</a>
 </div>
 </section>
 
 <section style="padding-top:20px">
 <div class="wrap host">
-<img src="../img/kviz-voditelj.jpg" alt="Ivan Zeljković, voditelj kviza">
+<img src="../img/kviz-voditelj.jpg" alt="Ivan Zeljković, voditelj radionice">
 <div>
-<p class="big">Voditelj je <em>Ivan Zeljković</em>, uživo u sali ili virtuelno.</p>
-<div class="ph">MESTO ZA 1–2 REČENICE O IVANU<small>tekst koji ćeš dopisati</small></div>
+<p class="big">Radionicu vodi <em>Ivan Zeljković</em>, uživo u sali ili online.</p>
+<p class="story">Više od 30 godina je u medijima: počeo je na radiju 1992, decenijama vodi televizijske emisije, a danas je lice najpoznatijeg TV kviza u Srbiji. Iz Dubaija, gde živi više od deset godina, vodi Evans Media Group i sa Vladimirom Lelićaninom gradi Olympus Stack.</p>
+<p class="story">Kviz-radionicu je napravio jer zna dve stvari. Ljudi najviše daju kad se igraju. A najiskreniji odgovori dolaze kad niko ne strahuje da će pogrešiti. Zato cilj nije da neko pobedi, nego da cela sala vidi šta zaista misli.</p>
 </div>
 </div>
 </section>
@@ -212,11 +233,11 @@ footer a{color:#B9C4DA}
 
 <section class="cta" id="zakazi">
 <div class="wrap">
-<h2>Hoćete kviz na svom događaju?</h2>
-<p>Javite se i za 15 minuta razgovora složićemo kviz po meri.</p>
-<a class="btn" href="mailto:hey@ivanzeljkovic.com?subject=Kviz%20u%C5%BEivo">Zakaži kviz</a>
+<h2>Hoćete radionicu za svoj tim?</h2>
+<p>Javite se i za 15 minuta razgovora složićemo radionicu po meri vaše firme.</p>
+<a class="btn" href="mailto:hey@ivanzeljkovic.com?subject=Radionica%20kroz%20kviz">Zakažite radionicu</a>
 <div class="links">
-<a href="mailto:hey@ivanzeljkovic.com?subject=Kviz%20u%C5%BEivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>hey@ivanzeljkovic.com</a>
+<a href="mailto:hey@ivanzeljkovic.com?subject=Radionica%20kroz%20kviz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>hey@ivanzeljkovic.com</a>
 </div>
 </div>
 </section>
