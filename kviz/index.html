@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kviz uživo – sala igra telefonom | Ivan Zeljković</title>
+<meta name="description" content="Kviz uživo: sala igra telefonom, rezultati na velikom ekranu. Nema aplikacija ni papira: publika skenira QR kod i igra. Za rođendane, poslovne evente, radionice i istraživanje mišljenja.">
+<link rel="canonical" href="https://ivanzeljkovic.com/kviz/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:title" content="Kviz uživo: sala igra telefonom, rezultati na velikom ekranu">
+<meta property="og:description" content="Za par minuta svaka sala postane takmičenje. Nema aplikacija ni papira: publika skenira QR kod i igra.">
+<meta property="og:url" content="https://ivanzeljkovic.com/kviz/">
+<meta property="og:image" content="https://ivanzeljkovic.com/img/ivan-technovation.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1E3F;--bg2:#0E2752;--card:#112C5C;--gold:#F5B700;--teal:#19C3B1;--txt:#F4F6FB;--mut:#B9C4DA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Montserrat,Arial,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(30px,6vw,46px);margin-bottom:28px}
+section{padding:72px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 34px;border-radius:999px;background:var(--gold);color:#0B1E3F;font-weight:900;font-size:20px;text-decoration:none;box-shadow:0 10px 30px rgba(245,183,0,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(245,183,0,.5)}
+.ph{background:#3a4458;border:2px dashed #8b96ad;color:#dfe5f2;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:15px;font-weight:700;border-radius:18px}
+.ph small{display:block;font-weight:500;opacity:.8;margin-top:4px}
+
+/* HERO */
+.hero{position:relative;padding:0;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,30,63,.55) 0%,rgba(11,30,63,.82) 55%,#0B1E3F 100%)}
+.hero .in{position:relative;display:grid;gap:40px;padding-top:70px;padding-bottom:60px}
+.tag{display:inline-block;font-weight:800;font-size:14px;letter-spacing:.16em;color:var(--teal);text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(36px,8.4vw,66px)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:clamp(18px,4.4vw,22px);color:#dfe5f2;max-width:620px;margin:20px 0 30px}
+.phone{justify-self:center;width:250px;height:500px;border-radius:40px;background:#050b18;border:10px solid #1b2a47;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 2px #2c3f66;padding:22px 16px;display:flex;flex-direction:column;gap:12px;position:relative}
+.phone:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:18px;border-radius:12px;background:#1b2a47}
+.phone .q{margin-top:18px;background:var(--card);border-radius:14px;padding:12px;font-weight:800;font-size:14px;line-height:1.3}
+.phone .a{border-radius:12px;padding:10px 12px;font-weight:700;font-size:13px;background:#14315f;border:2px solid #24457d}
+.phone .a b{color:var(--gold);margin-right:6px}
+.phone .a.ok{border-color:var(--teal);background:rgba(25,195,177,.18)}
+.phone .qr{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut)}
+.qrbox{width:58px;height:58px;border-radius:8px;background:#fff;padding:6px;display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.qrbox i{background:#0B1E3F}.qrbox i.w{background:#fff}
+
+/* BROJEVI */
+.stats{padding:46px 0;background:var(--bg2);border-top:1px solid #1b3566;border-bottom:1px solid #1b3566}
+.stats .row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+.stat b{display:block;font-size:clamp(48px,13vw,84px);font-weight:900;line-height:1;color:var(--gold)}
+.stat:nth-child(2) b{color:var(--teal)}
+.stat span{display:block;margin-top:10px;font-size:clamp(13px,3.4vw,17px);color:var(--mut);font-weight:600}
+
+/* KARTICE */
+.grid{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid #1f3d73;border-radius:22px;padding:28px}
+.ico{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(25,195,177,.14);color:var(--teal);margin-bottom:18px}
+.card:nth-child(odd) .ico{background:rgba(245,183,0,.14);color:var(--gold)}
+.ico svg{width:30px;height:30px}
+.card h3{font-size:24px;margin-bottom:10px}
+.card p{margin:0;color:var(--mut)}
+
+/* KORACI */
+.steps{display:grid;gap:18px;counter-reset:s}
+.step{background:var(--card);border-radius:22px;padding:28px;border:1px solid #1f3d73;display:flex;flex-direction:column}
+.step .n{font-size:64px;font-weight:900;line-height:1;color:var(--gold)}
+.step:nth-child(2) .n{color:var(--teal)}
+.step h3{font-size:22px;margin:12px 0 10px}
+.step p{margin:0 0 20px;color:var(--mut)}
+.vis{margin-top:auto;height:150px;border-radius:16px;background:#0B1E3F;border:1px solid #1f3d73;display:flex;align-items:center;justify-content:center;padding:16px}
+.list{width:100%;display:flex;flex-direction:column;gap:8px}
+.list i{display:block;height:14px;border-radius:7px;background:#24457d}
+.list i:nth-child(1){width:90%;background:var(--gold)}.list i:nth-child(2){width:75%}.list i:nth-child(3){width:85%}.list i:nth-child(4){width:60%}
+.mini{width:70px;height:120px;border-radius:14px;border:5px solid #24457d;display:flex;align-items:center;justify-content:center;background:#050b18}
+.mini .qrbox{width:44px;height:44px;padding:4px}
+.pod{display:flex;align-items:flex-end;gap:8px}
+.pod div{width:58px;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:900;color:#0B1E3F;font-size:22px}
+.pod .p1{height:96px;background:var(--gold)}.pod .p2{height:70px;background:var(--teal)}.pod .p3{height:52px;background:#7f8fb0}
+
+/* GALERIJA */
+.gal{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.gal .ph{aspect-ratio:4/3}
+.gal .vid{grid-column:1/-1;aspect-ratio:16/9}
+
+/* VODITELJ */
+.host{display:grid;gap:30px;align-items:center}
+.host img{width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:24px;justify-self:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.host p.big{font-size:clamp(22px,5vw,30px);font-weight:800;line-height:1.3;margin:0 0 18px}
+.host p.big em{font-style:normal;color:var(--gold)}
+.host .ph{min-height:90px;border-radius:14px}
+
+/* PO DOGOVORU */
+.extra{padding:26px 0;background:var(--bg2);border-top:1px solid #1b3566;border-bottom:1px solid #1b3566}
+.extra p{margin:0;font-size:15px;color:var(--mut);text-align:center}
+.extra b{color:var(--txt);font-weight:700}
+
+/* CTA */
+.cta{text-align:center;padding:90px 0 70px;background:radial-gradient(ellipse at 50% 0%,#17407f 0%,var(--bg) 65%)}
+.cta p{font-size:20px;color:#dfe5f2;max-width:560px;margin:0 auto 30px}
+.links{display:flex;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:2px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:800;font-size:16px}
+.links a svg{width:22px;height:22px}
+.links a:hover{background:var(--teal);color:#0B1E3F}
+.todo{display:inline-block;margin-top:14px;font-size:13px;color:#ffb4b4;background:rgba(255,80,80,.12);border:1px dashed #ff8a8a;border-radius:8px;padding:4px 10px}
+footer{padding:28px 0 40px;text-align:center;font-size:14px;color:#7f8fb0}
+footer a{color:#B9C4DA}
+
+@media (min-width:860px){
+ .hero .in{grid-template-columns:1.35fr .65fr;align-items:center}
+ .grid{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .gal{grid-template-columns:repeat(3,1fr)}
+ .gal .vid{grid-column:span 3}
+ .host{grid-template-columns:.9fr 1.1fr}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<img class="bg" src="../img/ivan-technovation.jpg" alt="Ivan Zeljković na sceni">
+<!-- ZAMENI: idealno fotografija sale sa projektorom na kome su rezultati kviza -->
+<div class="ov"></div>
+<div class="in wrap">
+<div>
+<span class="tag">Kviz uživo</span>
+<h1>Kviz uživo: sala igra telefonom, <em>rezultati na velikom ekranu</em></h1>
+<p>Za par minuta svaka sala postane takmičenje. Nema aplikacija ni papira: publika skenira QR kod i igra.</p>
+<a class="btn" href="#zakazi">Zakaži kviz</a>
+</div>
+<div class="phone" aria-label="Primer pitanja na telefonu">
+<div class="q">Primer pitanja na ekranu telefona<br><small style="font-weight:600;color:#B9C4DA">(placeholder – zameniti screenshotom iz kviza)</small></div>
+<div class="a"><b>A</b>Odgovor</div>
+<div class="a ok"><b>B</b>Odgovor</div>
+<div class="a"><b>C</b>Odgovor</div>
+<div class="a"><b>D</b>Odgovor</div>
+<div class="qr"><div class="qrbox" aria-hidden="true"></div><span>Skeniraj QR kod<br>i igraj</span></div>
+</div>
+</div>
+</section>
+
+<section class="stats">
+<div class="wrap row">
+<div class="stat"><b>73</b><span>takmičara na jednom rođendanu</span></div>
+<div class="stat"><b>0</b><span>aplikacija za instaliranje</span></div>
+<div class="stat"><b>1</b><span>QR kod i igra počinje</span></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Za šta služi</h2>
+<div class="grid">
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><h3>Zabava</h3><p>Rođendani, proslave, porodična okupljanja. Na jednom 18. rođendanu igrala su 73 takmičara.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><h3>Poslovni eventi i konferencije</h3><p>Probija led i budi salu, pa ljudi gledaju u scenu, a ne u telefone. Igran je i na XIV Konferenciji studenata ekonomije.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3>Radionica kroz igru</h3><p>Gradivo se proverava uz smeh, ostaje u glavi, a vi odmah vidite šta je sala razumela.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div><h3>Istraživanje mišljenja</h3><p>Pitanja bez tačnog odgovora: umesto bodova skupljamo stavove cele sale i odmah ih prikazujemo.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:20px">
+<div class="wrap">
+<h2>Kako radi</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Složimo pitanja zajedno</h3><p>Vaša tema, vaša ekipa i vaše interne šale.</p><div class="vis"><div class="list"><i></i><i></i><i></i><i></i></div></div></div>
+<div class="step"><div class="n">2</div><h3>Publika skenira QR kod i odgovara telefonom</h3><p>Ko brže odgovori tačno, dobija više bodova, a tu je i pomoć pola-pola.</p><div class="vis"><div class="mini"><div class="qrbox" aria-hidden="true"></div></div></div></div>
+<div class="step"><div class="n">3</div><h3>Rezultati uživo na projektoru</h3><p>Proglašavamo pobednike, a na kraju na ekranu idu želje i poruke publike.</p><div class="vis"><div class="pod"><div class="p2">2</div><div class="p1">1</div><div class="p3">3</div></div></div></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:20px">
+<div class="wrap">
+<h2>Ovako to izgleda uživo</h2>
+<div class="gal">
+<div class="ph">FOTOGRAFIJA 1<small>sala igra kviz na rođendanu</small></div>
+<div class="ph">FOTOGRAFIJA 2<small>projektor sa rezultatima</small></div>
+<div class="ph">FOTOGRAFIJA 3<small>konferencija, publika sa telefonima</small></div>
+<div class="ph">FOTOGRAFIJA 4<small>proglašenje pobednika</small></div>
+<div class="ph">FOTOGRAFIJA 5<small>voditelj na sceni</small></div>
+<div class="ph">FOTOGRAFIJA 6<small>poruke publike na ekranu</small></div>
+<div class="ph vid">VIDEO 15–30 s<small>kratak isečak sa pravog kviza</small></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:20px">
+<div class="wrap host">
+<img src="../img/milioner-2026-3.jpg" alt="Ivan Zeljković, voditelj kviza">
+<div>
+<p class="big">Voditelj je <em>Ivan Zeljković</em>, uživo u sali ili virtuelno.</p>
+<div class="ph">MESTO ZA 1–2 REČENICE O IVANU<small>tekst koji ćeš dopisati</small></div>
+</div>
+</div>
+</section>
+
+<div class="extra">
+<div class="wrap"><p><b>Po dogovoru</b> možemo dodati i anketna pitanja, prikupljanje kontakata učesnika uz njihovu saglasnost, statistiku poslatu mejlom i sertifikate za učesnike.</p></div>
+</div>
+
+<section class="cta" id="zakazi">
+<div class="wrap">
+<h2>Hoćete kviz na svom događaju?</h2>
+<p>Javite se i za 15 minuta razgovora složićemo kviz po meri.</p>
+<a class="btn" href="https://wa.me/UPISI_WHATSAPP_BROJ" target="_blank" rel="noopener">Zakaži kviz</a>
+<div class="links">
+<a href="https://wa.me/UPISI_WHATSAPP_BROJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+<a href="mailto:UPISI_MEJL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Mejl</a>
+</div>
+<span class="todo">Placeholder: [UPIŠI WHATSAPP BROJ] i [UPIŠI MEJL]</span>
+</div>
+</section>
+
+<footer><a href="../">ivanzeljkovic.com</a></footer>
+
+<script>
+// Fake QR pattern (decorative only)
+document.querySelectorAll('.qrbox').forEach(function(b){
+  var p='1111111100000110111011011101101110101111000011111101'.split('');
+  for(var i=0;i<49;i++){var e=document.createElement('i');if(p[(i*7+3)%p.length]==='0')e.className='w';b.appendChild(e)}
+});
+</script>
+</body>
+</html>
