@@ -122,12 +122,16 @@ section{padding:72px 0}
 .where .total{border-left-color:var(--teal);background:rgba(25,195,177,.12)}
 .where .total b{color:var(--teal);font-size:34px}
 /* OLYMPUS */
-.olymp{background:#000;border-top:1px solid #3a2f00;border-bottom:1px solid #3a2f00}
-.oin{display:grid;gap:34px;align-items:center}
-.oin img{width:100%;border-radius:22px;border:1px solid #3a2f00;box-shadow:0 20px 60px rgba(245,183,0,.12)}
-.olymp p{margin:0 0 18px;color:#e8e2cc;font-size:19px}
+.olymp{position:relative;overflow:hidden;background:#000;border-top:1px solid #2a2200;border-bottom:1px solid #2a2200;padding:64px 0}
+.olymp .obg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 40%;opacity:.5;filter:saturate(.85)}
+.olymp .oshade{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.9) 38%,rgba(0,0,0,.35) 75%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 30%,transparent 70%,rgba(0,0,0,.6))}
+.oin{position:relative}
+.otxt{max-width:560px}
+.olymp h2{font-size:clamp(26px,5vw,36px);margin-bottom:18px}
+.olymp p{margin:0 0 14px;color:#cfc8b2;font-size:16px}
 .olymp p b{color:var(--gold)}
-.olymp .motto{font-style:italic;color:var(--gold);font-weight:700;font-size:20px;margin:24px 0 28px}
+.olymp .motto{font-style:italic;color:var(--gold);font-weight:700;font-size:17px;margin:18px 0 22px}
+@media (max-width:700px){.olymp .obg{object-position:80% 50%;opacity:.35}.olymp .oshade{background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.75))}}
 .olymp p a{color:var(--gold);font-weight:800;text-decoration:none}
 .btn2{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;border:2px solid var(--gold);color:var(--gold);font-weight:800;text-decoration:none}
 .btn2:hover{background:var(--gold);color:#000}
@@ -199,9 +203,9 @@ footer a{color:#B9C4DA}
 </section>
 
 <section class="olymp">
+<img class="obg" src="../img/olympus-hram2.jpg" alt="" loading="lazy"><div class="oshade"></div>
 <div class="wrap oin">
-<img src="../img/olympus-hram2.jpg" alt="Olympus Stack" loading="lazy">
-<div>
+<div class="otxt">
 <span class="tag" style="color:var(--gold)"><span data-lang="sr">Tehnologija</span><span data-lang="en">Technology</span></span>
 <h2>Olympus Stack <span data-lang="sr">Kviz</span><span data-lang="en">Quiz</span></h2>
 <p><span data-lang="sr">Quizstorming radi na tehnologiji <a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a>-a. Srce sistema je <b>knowledge map</b>: mozak koji zna i razume vašu kompaniju, vaš brend, ljude, pravila i način na koji razmišljate, i koji stalno uči.</span><span data-lang="en">Quizstorming runs on <a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a> technology. At the heart of the system is the <b>knowledge map</b>: a brain that knows and understands your company, your brand, your people, your rules and the way you think, and keeps learning.</span></p>
