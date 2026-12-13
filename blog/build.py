@@ -81,6 +81,8 @@ def page(title, desc, img, url, up, body, lang='sr', alt=None):
 <button type="button" data-set="en">EN</button>
 </div>
 </div>
+<button class="burger" type="button" aria-label="Meni / Menu" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button>
+<script>document.querySelectorAll('header nav a').forEach(function(a){{a.addEventListener('click',function(){{var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')}})}})</script>
 </header>
 {body}
 <div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></div>

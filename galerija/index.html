@@ -112,6 +112,25 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 .lb .x{top:20px;right:20px}.lb .p{left:20px;top:50%;margin-top:-28px}.lb .n{right:20px;top:50%;margin-top:-28px}
 @media (max-width:820px){header.wrap{position:relative}nav{display:flex!important;gap:16px;font-size:15px}.lb .p,.lb .n{top:auto;bottom:24px;margin:0}}
 .dd{position:relative;padding-bottom:6px;margin-bottom:-6px}.dd .menu{display:none;position:absolute;top:100%;left:-16px;min-width:270px;padding:10px 0;background:#0d1426;border:1px solid #3A3F4E;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:50}.dd:hover .menu,.dd:focus-within .menu{display:block}.dd .menu a{display:block;padding:9px 18px;white-space:nowrap;font-weight:700}.dd .menu a:hover{color:#F5B700;background:rgba(245,183,0,.08)}
+
+/* MOBILNI MENI */
+.burger{display:none;width:48px;height:48px;border:1px solid #3A3F4E;border-radius:12px;background:rgba(5,6,8,.6);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.burger i{display:block;width:22px;height:2.5px;background:#F5F1E8;border-radius:2px;transition:transform .2s,opacity .2s}
+@media (max-width:820px){
+ header{z-index:60!important;align-items:center}
+ header .logo{margin-right:auto}
+ header .navr{display:contents}
+ .burger{display:flex}
+ header nav{display:none!important}
+ header.open nav{display:flex!important;order:5;flex-direction:column;gap:0!important;width:100%;background:#0d1426;border:1px solid #3A3F4E;border-radius:16px;padding:8px 0;margin-top:4px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+ header.open nav>a,header.open .dd>a{display:block;padding:13px 20px;font-size:17px!important}
+ header.open .dd{padding:0;margin:0}
+ header.open .dd .menu{display:block;position:static;border:0;box-shadow:none;background:transparent;padding:0 0 6px 16px;min-width:0}
+ header.open .dd .menu a{padding:9px 20px;font-size:15px;opacity:.85}
+ header.open .burger i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+ header.open .burger i:nth-child(2){opacity:0}
+ header.open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+}
 </style>
 </head>
 <body class="lang-sr">
@@ -130,6 +149,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <button type="button" data-set="en">EN</button>
 </div>
 </div>
+<button class="burger" type="button" aria-label="Meni / Menu" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button>
+<script>document.querySelectorAll('header nav a').forEach(function(a){a.addEventListener('click',function(){var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')})})</script>
 </header>
 
 <section class="gal-hero wrap">
