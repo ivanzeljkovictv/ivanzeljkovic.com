@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humans in the AI Loop – The Media and Communications AI Podcast | Ivan Zeljković</title>
+<meta name="description" content="Humans in the AI Loop: podkast o veštačkoj inteligenciji u medijima i komunikacijama. Vladimir Lelićanin i Ivan Zeljković, powered by Olympus Stack.">
+<link rel="canonical" href="https://ivanzeljkovic.com/humans-in-the-ai-loop/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Humans in the AI Loop – The Media and Communications AI Podcast">
+<meta property="og:description" content="Two humans in the loop: Vladimir Lelićanin and Ivan Zeljković on AI in media and communications. Powered by Olympus Stack.">
+<meta property="og:url" content="https://ivanzeljkovic.com/humans-in-the-ai-loop/">
+<meta property="og:image" content="https://ivanzeljkovic.com/img/hail-thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070605;--card:#14110b;--line:#3a2f15;--gold:#D9A93C;--ink:#F3ECDD;--mut:#BDB39C}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1160px,100%);margin:0 auto;padding:0 24px}
+a{color:var(--gold)}
+h1,h2,h3{line-height:1.1;margin:0 0 16px;font-weight:900}
+h2{font-size:clamp(30px,5vw,46px)}
+.tag{display:inline-block;color:var(--gold);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-bottom:16px}
+section{padding:80px 0}
+.hero{position:relative;padding:150px 0 80px;background:radial-gradient(ellipse at 75% 30%,rgba(217,169,60,.18),transparent 60%),linear-gradient(180deg,#000,#0b0905)}
+.hero .in{display:grid;gap:44px;align-items:center}
+.hero h1{font-size:clamp(42px,8vw,78px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{font-size:clamp(18px,2.4vw,22px);font-weight:800;color:var(--gold);margin:-4px 0 20px}
+.hero p{font-size:18px;color:var(--mut);max-width:560px}
+.hero img{width:100%;max-width:460px;justify-self:center;border-radius:18px;box-shadow:0 30px 80px rgba(217,169,60,.18)}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:var(--gold);color:#120d02;font-weight:900;text-decoration:none;font-size:17px;margin-top:10px}
+.mantra{background:#000;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.mantra .lines{font-size:clamp(22px,3.6vw,34px);font-weight:800;line-height:1.35}
+.mantra .lines span.g{color:var(--gold)}
+.mantra p.note{color:var(--mut);max-width:680px;margin:24px auto 0;font-size:17px}
+.grid{display:grid;gap:18px}
+.pcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:26px}
+.pcard h3{font-size:21px}
+.pcard p{color:var(--mut);margin:0;font-size:16px}
+.who{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.who span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-weight:700}
+.quote{display:grid;gap:30px;align-items:center}
+.quote img{width:100%;border-radius:18px}
+.quote blockquote{margin:0;font-size:clamp(24px,3.4vw,36px);font-weight:800;line-height:1.25}
+.quote cite{display:block;margin-top:16px;color:var(--gold);font-style:normal;font-weight:800;font-size:16px}
+.hosts{display:grid;gap:18px}
+.host{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.host b{display:block;font-size:24px;margin-bottom:4px}
+.host i{display:block;font-style:normal;color:var(--gold);font-weight:700;margin-bottom:12px}
+.host p{color:var(--mut);margin:0}
+.band{margin-top:22px;color:var(--mut);font-size:17px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.cta{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(217,169,60,.22),transparent 65%),#000;border-top:1px solid var(--line)}
+.cta p{color:var(--mut);font-size:18px;max-width:640px;margin:0 auto 18px}
+footer{text-align:center;padding:30px 0 50px;color:var(--mut)}
+footer a{color:var(--mut)}
+@media (min-width:820px){
+ .hero .in{grid-template-columns:1.15fr .85fr}
+ .grid{grid-template-columns:1fr 1fr}
+ .quote{grid-template-columns:.9fr 1.1fr}
+ .hosts{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:repeat(4,1fr)}
+}
+
+/* HEADER SAJTA */
+.sitehdr{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:24px;padding-bottom:24px}
+.sitehdr .logo{font-weight:900;font-size:22px;letter-spacing:.04em;color:#F5F1E8;text-decoration:none}
+.sitehdr nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700;font-size:16px}
+.sitehdr nav a{color:#F5F1E8;text-decoration:none}
+.sitehdr nav a:hover,.sitehdr nav a.on{color:var(--gold)}
+@media (max-width:640px){.sitehdr nav{gap:6px 14px;font-size:14px}.sitehdr .logo{font-size:19px}}
+
+.sitehdr .dd{position:relative;padding-bottom:6px;margin-bottom:-6px}.sitehdr .dd .menu{display:none;position:absolute;top:100%;left:-16px;min-width:270px;padding:10px 0;background:#0d1426;border:1px solid #3A3F4E;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:50}.sitehdr .dd:hover .menu,.dd:focus-within .menu{display:block}.sitehdr .dd .menu a{display:block;padding:9px 18px;white-space:nowrap;font-weight:700}.sitehdr .dd .menu a:hover{color:#F5B700;background:rgba(245,183,0,.08)}
+.lang-en [data-lang="sr"],.lang-sr [data-lang="en"]{display:none!important}
+.sitehdr .navr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.sitehdr .lang{display:flex;gap:4px;padding:4px;border:1px solid #3A3F4E;border-radius:999px}
+.sitehdr .lang button{min-width:48px;min-height:40px;border:0;border-radius:999px;background:transparent;color:#C8C2B4;font:800 14px Montserrat,Arial,sans-serif;cursor:pointer}
+.sitehdr .lang button.on{background:var(--gold);color:#0B1E3F}
+
+/* MOBILNI MENI */
+.burger{display:none;width:48px;height:48px;border:1px solid #3A3F4E;border-radius:12px;background:rgba(5,6,8,.6);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.burger i{display:block;width:22px;height:2.5px;background:#F5F1E8;border-radius:2px;transition:transform .2s,opacity .2s}
+@media (max-width:820px){
+ header{z-index:60!important;align-items:center}
+ header .logo{margin-right:auto}
+ header .navr,.sitehdr .navr{display:contents!important}
+ .burger{display:flex}
+ header{flex-wrap:wrap!important;gap:10px!important}
+ header .logo{order:1;font-size:18px!important}
+ header .lang{order:2}
+ header .lang button{min-width:40px!important;min-height:36px!important;font-size:13px!important}
+ .burger{order:3;width:44px;height:44px}
+ header nav{display:none!important}
+ header.open nav{display:flex!important;order:5;flex-direction:column;gap:0!important;width:100%;background:#0d1426;border:1px solid #3A3F4E;border-radius:16px;padding:8px 0;margin-top:4px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+ header.open nav>a,header.open .dd>a{display:block;padding:13px 20px;font-size:17px!important}
+ header.open .dd{padding:0;margin:0}
+ header.open .dd .menu{display:block;position:static;border:0;box-shadow:none;background:transparent;padding:0 0 6px 16px;min-width:0}
+ header.open .dd .menu a{padding:9px 20px;font-size:15px;opacity:.85}
+ header.open .burger i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+ header.open .burger i:nth-child(2){opacity:0}
+ header.open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+}
+
+.sitehdr nav a.on{color:var(--gold)}
+</style>
+</head>
+<body class="lang-sr">
+<header class="wrap sitehdr">
+<a class="logo" href="../">IVAN ZELJKOVIĆ</a>
+<div class="navr">
+<nav>
+<a href="../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span></a>
+<div class="dd"><a href="../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a><a href="../kviz/">Quizstorming</a><a href="./">Humans in the AI Loop</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a></div></div>
+<a href="../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span></a>
+<a href="../blog/">Blog</a>
+<a href="#zakazi"><span data-lang="sr">Kontakt</span><span data-lang="en">Contact</span></a>
+</nav>
+<div class="lang" role="group" aria-label="Jezik / Language"><button type="button" data-set="sr" class="on">SR</button><button type="button" data-set="en">EN</button></div>
+</div>
+<button class="burger" type="button" aria-label="Meni / Menu" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button>
+<script>document.querySelectorAll('header nav a').forEach(function(a){a.addEventListener('click',function(){var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')})})</script>
+</header>
+
+<section class="hero">
+<div class="wrap in">
+<div>
+<span class="tag"><span data-lang="sr">Podkast</span><span data-lang="en">Podcast</span> · Olympus Stack</span>
+<h1>Humans in the <em>AI Loop</em></h1>
+<div class="sub">The Media and Communications AI Podcast</div>
+<p><span data-lang="sr">Dvojica ljudi sa po 30 godina u medijima razgovaraju o tome gde smo zaista sa veštačkom inteligencijom u medijima i komunikacijama. Bez straha i bez hajpa, iz prve ruke.</span><span data-lang="en">Two people with 30 years each in media talk about where we really are with artificial intelligence in media and communications. No fear, no hype, first hand.</span></p>
+<p><span data-lang="sr">Vladimir Lelićanin i Ivan Zeljković. Snimamo uživo, na engleskom, u Poddster studiju u Dubaiju.</span><span data-lang="en">Vladimir Lelićanin and Ivan Zeljković. Recorded live, in English, at the Poddster studio in Dubai.</span></p>
+<a class="btn" href="https://olympus-stack.com" target="_blank" rel="noopener">olympus-stack.com ↗</a>
+</div>
+<img src="../img/hail-logo.jpg" alt="Humans in the AI Loop – The Media and Communications AI Podcast">
+</div>
+</section>
+
+<section class="mantra">
+<div class="wrap">
+<span class="tag"><span data-lang="sr">Zašto postoji</span><span data-lang="en">Why it exists</span></span>
+<div class="lines">We record this podcast live.<br><span class="g">This isn't AI.</span><br>We use Olympus Stack right here in the show,<br>but it doesn't work without people.<br><span class="g">Your input, your output.<br>And two humans in the loop.</span></div>
+<p class="note"><span data-lang="sr">Ovim rečima počinje svaka epizoda, i to je cela filozofija. AI je alat koji ubrzava posao, ali ukus, značenje i odgovornost ostaju ljudima. Čovek mora da ostane u petlji.</span><span data-lang="en">Every episode opens with these words, and that is the whole philosophy. AI is a tool that speeds up the work, but taste, meaning and responsibility stay with people. A human has to stay in the loop.</span></p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2><span data-lang="sr">Kako razmišljamo</span><span data-lang="en">How we think</span></h2>
+<div class="grid">
+<div class="pcard"><h3><span data-lang="sr">Ljudi u petlji</span><span data-lang="en">Humans in the loop</span></h3><p><span data-lang="sr">Mašine skaliraju posao, ljudi čuvaju smisao. Ne pitamo da li će AI zameniti novinare, nego kako da im vrati vreme za ono što samo ljudi umeju.</span><span data-lang="en">Machines scale the work, humans keep the meaning. We don't ask whether AI will replace journalists, but how it can give them back time for what only people can do.</span></p></div>
+<div class="pcard"><h3><span data-lang="sr">Priče, ne demo</span><span data-lang="en">Stories, not demos</span></h3><p><span data-lang="sr">Ovo nije tutorijal ni prezentacija softvera. Pričamo o tome šta se zaista dešava u redakcijama, agencijama i brendovima. Olympus Stack je vozilo, ne tema.</span><span data-lang="en">This is not a tutorial or a software demo. We talk about what is really happening in newsrooms, agencies and brands. Olympus Stack is the vehicle, not the topic.</span></p></div>
+<div class="pcard"><h3><span data-lang="sr">Dva sveta, pola-pola</span><span data-lang="en">Two worlds, 50/50</span></h3><p><span data-lang="sr">U svakoj epizodi Ivan pita Vladu o tehnologiji i softveru, a Vlada pita Ivana o medijima i komunikacijama. Tehnologija i priča, za istim stolom.</span><span data-lang="en">In every episode Ivan asks Vlada about technology and software, and Vlada asks Ivan about media and communications. Technology and storytelling at the same table.</span></p></div>
+<div class="pcard"><h3><span data-lang="sr">Treći učesnik</span><span data-lang="en">The third participant</span></h3><p><span data-lang="sr">U epizodama o aktuelnostima Olympus Stack donosi vesti dana koje je sam pronašao. Svaka epizoda stoji samostalno, kao da je gledate prvi put.</span><span data-lang="en">In current affairs episodes, Olympus Stack brings the news of the day it found on its own. Every episode stands alone, as if you were watching for the first time.</span></p></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:20px">
+<div class="wrap">
+<h2><span data-lang="sr">Kome se obraćamo</span><span data-lang="en">Who it's for</span></h2>
+<p style="color:var(--mut);font-size:18px;max-width:720px"><span data-lang="sr">Svima koji rade sa sadržajem i pitaju se šta AI znači za njihov posao, njihov tim i njihovu publiku.</span><span data-lang="en">Everyone who works with content and wonders what AI means for their job, their team and their audience.</span></p>
+<div class="who">
+<span><span data-lang="sr">Novinari i urednici</span><span data-lang="en">Journalists and editors</span></span>
+<span><span data-lang="sr">Radio i televizija</span><span data-lang="en">Radio and TV</span></span>
+<span><span data-lang="sr">Portali i izdavači</span><span data-lang="en">News sites and publishers</span></span>
+<span><span data-lang="sr">PR i agencije</span><span data-lang="en">PR and agencies</span></span>
+<span><span data-lang="sr">Brendovi i timovi za komunikacije</span><span data-lang="en">Brands and comms teams</span></span>
+</div>
+</div>
+</section>
+
+<section style="padding-top:20px">
+<div class="wrap quote">
+<img src="../img/hail-quote.jpg" alt="AI doesn't replace the newsroom. It gives it back its time. – Ivan Zeljkovic" loading="lazy">
+<div>
+<blockquote>“AI doesn’t replace the newsroom. It gives it back its time.”</blockquote>
+<cite>Ivan Zeljković, co-founder, Olympus Stack</cite>
+</div>
+</div>
+</section>
+
+<section style="padding-top:20px">
+<div class="wrap">
+<h2><span data-lang="sr">Voditelji</span><span data-lang="en">Hosts</span></h2>
+<div class="hosts">
+<div class="host"><b>Vladimir Lelićanin</b><i><span data-lang="sr">Co-founder i chief architect, Olympus Stack</span><span data-lang="en">Co-founder and chief architect, Olympus Stack</span></i><p><span data-lang="sr">Idejni tvorac Olympus Stacka. Oko 30 godina u medijima i tehnologiji, predaje web development na SAE institutu, a kroz njegove časove prošli su mnogi srpski developeri.</span><span data-lang="en">The mind behind Olympus Stack. Around 30 years in media and technology, he teaches web development at SAE Institute, and many Serbian developers came out of his classes.</span></p></div>
+<div class="host"><b>Ivan Zeljković</b><i><span data-lang="sr">Co-founder, Olympus Stack, medijska strana tima</span><span data-lang="en">Co-founder, Olympus Stack, the media side of the team</span></i><p><span data-lang="sr">Više od 30 godina u radiju, televiziji i digitalnim medijima, voditelj kviza „Želite li da postanete milioner?“ u Srbiji i suosnivač Poddster podkast studija u Dubaiju.</span><span data-lang="en">More than 30 years in radio, television and digital media, host of “Who Wants to Be a Millionaire?” in Serbia and co-founder of the Poddster podcast studios in Dubai.</span></p></div>
+</div>
+<p class="band"><span data-lang="sr">Pre 30 godina svirali su zajedno u bendu. Danas zajedno grade AI za medije, a u svakoj epizodi takmiče se ko će onog drugog bolje predstaviti.</span><span data-lang="en">Thirty years ago they played in a band together. Today they build AI for media together, and in every episode they compete over who introduces the other one better.</span></p>
+</div>
+</section>
+
+<section style="padding-top:20px">
+<div class="wrap">
+<div class="gal">
+<img src="../img/hail-thumb.jpg" alt="Where are we really with AI? Humans in the AI Loop EP 01" loading="lazy" style="aspect-ratio:16/9;grid-column:1/-1">
+<img src="../img/hail-post.jpg" alt="One signal. Every channel. Your output." loading="lazy">
+<img src="../img/hail-wise.jpg" alt="Machines scale the work. Humans keep the meaning." loading="lazy">
+<img src="../img/hail-quote.jpg" alt="AI doesn't replace the newsroom." loading="lazy">
+<img src="../img/hail-logo.jpg" alt="Humans in the AI Loop" loading="lazy">
+</div>
+</div>
+</section>
+
+<section class="cta" id="kontakt">
+<div class="wrap">
+<h2><span data-lang="sr">Želite ovako nešto za svoj brend?</span><span data-lang="en">Want something like this for your brand?</span></h2>
+<p><span data-lang="sr">Ako želite ovakav sadržaj za svoju medijsku kuću, agenciju ili brend, zakažite demo Olympus Stacka.</span><span data-lang="en">If you want content like this for your media house, your agency or your brand, book an Olympus Stack demo.</span></p>
+<a class="btn" href="https://olympus-stack.com" target="_blank" rel="noopener"><span data-lang="sr">Zakažite demo</span><span data-lang="en">Book a demo</span> ↗</a>
+<p style="margin-top:22px"><a href="mailto:hey@ivanzeljkovic.com">hey@ivanzeljkovic.com</a></p>
+</div>
+</section>
+
+<footer><p><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></p><a href="../">ivanzeljkovic.com</a></footer>
+
+<script>
+(function(){
+  var b=document.body, btns=document.querySelectorAll('.lang button');
+  function set(l){
+    b.className='lang-'+l; document.documentElement.lang=l;
+    btns.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-set')===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  btns.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-set'))})});
+  var s=null; try{s=localStorage.getItem('lang')}catch(e){}
+  if(!s){ s=(navigator.language||'').toLowerCase().match(/^(sr|hr|bs|me|sh)/)?'sr':'en'; }
+  set(s);
+})();
+</script>
+</body>
+</html>
