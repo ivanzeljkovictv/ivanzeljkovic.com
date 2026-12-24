@@ -144,8 +144,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
  header.open .burger i:nth-child(2){opacity:0}
  header.open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 }
+
+/* projekti po grupama */
+a.ans{color:#F5F1E8;text-decoration:none}a.ans:hover{border-color:#E9B949;background:rgba(233,185,73,.18);color:#fff}a.ans.right,a.ans.right:hover{color:#050608;background:#E9B949}
+.g{margin-bottom:44px;scroll-margin-top:30px}.g h3{margin:0 0 16px;font-size:30px;font-weight:900;color:#E9B949}
+.ts{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.g2 .ts{grid-template-columns:repeat(2,minmax(0,1fr))}.g1 .ts{grid-template-columns:minmax(0,1fr)}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}.gg .g1{margin-right:5px}.gg .g2{margin-left:-5px}
+.t{display:flex;align-items:stretch;min-height:112px;background:#0b0d12;border:1px solid #1c1f28;border-radius:18px;overflow:hidden;color:#F5F1E8;text-decoration:none}a.t:hover{border-color:#E9B949;color:#F5F1E8}
+.t img{flex:0 0 146px;width:146px;height:auto;min-height:112px;object-fit:cover;display:block}.tx{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 16px;min-width:0}.t b{font-size:20px;font-weight:900;line-height:1.15}.t .d{font-size:16px;line-height:1.35;color:#D6D0C2}
+@media (max-width:1080px){.ts,.g1 .ts,.g2 .ts{grid-template-columns:repeat(2,minmax(0,1fr))}.gg{display:block}.gg .g{margin-left:0;margin-right:0}}
+@media (max-width:820px){.ts,.g1 .ts,.g2 .ts{grid-template-columns:minmax(0,1fr);gap:12px}.t img{flex-basis:124px;width:124px}.g{margin-bottom:34px}.projects{padding-top:60px;padding-bottom:60px}}
 </style>
-</head>
+<style id="mcss">.dd .menu{max-height:calc(100vh - 110px);overflow-y:auto}.dd .menu .mg{display:block;padding:12px 18px 3px;color:#E9B949;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.dd .menu .mg:first-child{padding-top:4px}.dd .menu a{padding-top:7px!important;padding-bottom:7px!important}@media (max-width:820px){.dd .menu{max-height:none;overflow:visible}header.open .dd .menu .mg{padding:12px 20px 2px}header.open nav{max-height:calc(100vh - 90px);overflow-y:auto;flex-wrap:nowrap!important}}</style></head>
 <body class="lang-sr">
 
 <section class="hero" id="top">
@@ -157,7 +167,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <div class="navr">
 <nav>
 <a href="#prica"><span data-lang="sr">Priča</span><span data-lang="en">Story</span></a>
-<div class="dd"><a href="#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a><a href="kviz/">Quizstorming</a><a href="humans-in-the-ai-loop/">Humans in the AI Loop</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a></div></div>
+<div class="dd"><a href="#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></span><a href="galerija/#snimci"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span></a><a href="galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg">AI</span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg">Creative Strategist</span><a href="creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span></a><a href="creative-strategist/#market-entry">Market Entry</a><a href="kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a></div></div>
 <a href="galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span></a>
 <a href="blog/">Blog</a>
 <a href="#kontakt"><span data-lang="sr">Kontakt</span><span data-lang="en">Contact</span></a>
@@ -175,10 +185,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <h1><span data-lang="sr">Čime se ti, zapravo, baviš?</span><span data-lang="en">So what exactly do you do?</span></h1>
 <p class="lead"><span data-lang="sr">Ovo je stvarno pitanje za milion, jer se ponekad i sam zbunim. A za to nema pomoći.</span><span data-lang="en">This really is a $1 million question, because sometimes I even get confused. And there's no lifeline for that.</span></p>
 <div class="answers">
-<div class="ans"><b>A:</b><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></div>
-<div class="ans"><b>B:</b>AI</div>
-<div class="ans"><b>C:</b>Creative strategist</div>
-<div class="ans right"><b>D:</b><span data-lang="sr">Sve navedeno</span><span data-lang="en">All of the above</span></div>
+<a class="ans" href="#mediji"><b>A:</b><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></a>
+<a class="ans" href="#ai"><b>B:</b>AI</a>
+<a class="ans" href="#creative-strategist"><b>C:</b>Creative strategist</a>
+<a class="ans right" href="#projekti"><b>D:</b><span data-lang="sr">Sve navedeno</span><span data-lang="en">All of the above</span></a>
 </div>
 </div>
 </section>
@@ -199,82 +209,19 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
 <section class="projects wrap" id="projekti">
 <h2><span data-lang="sr">Na čemu radim</span><span data-lang="en">What I work on</span></h2>
-<div class="cards">
-
-<div class="card cut" style="--off:0s">
-<div class="media">
-<div class="slide"><img class="ph" src="img/olympus-1.jpg" alt="Olympus Stack"><span class="cap"><span data-lang="sr">Vaša redakcija, na AI pogon</span><span data-lang="en">Your newsroom, AI-powered</span></span></div><div class="slide"><img class="ph" src="img/olympus-2.jpg" alt=""><span class="cap"><span data-lang="sr">Nikad ne krećete od nule.</span><span data-lang="en">You never start from zero.</span></span></div><div class="slide"><img class="ph" src="img/olympus-3.jpg" alt=""><span class="cap"><span data-lang="sr">Za radio, TV, portale i PR</span><span data-lang="en">For radio, TV, news sites and PR</span></span></div><div class="slide"><img class="ph" src="img/olympus-4.jpg" alt=""><span class="cap"><span data-lang="sr">Mediji + AI, bez komplikacija</span><span data-lang="en">Media + AI, made simple</span></span></div>
-<div class="shade"></div>
-</div>
-<div class="card-txt"><h3>Olympus Stack</h3><p><span data-lang="sr">AI operativni sistem za medije, izdavače, PR i agencije.</span><span data-lang="en">AI operating system for media, publishers, PR and agencies.</span></p><span class="site">olympus-stack.com ↗</span></div><a class="card-link" href="https://olympus-stack.com" target="_blank" rel="noopener" aria-label="olympus-stack.com"></a>
-</div>
-
-<div class="card" style="--off:8s">
-<div class="media">
-<div class="slide"><img class="ph" src="img/evans-1.jpg" alt="Evans Media Group – Dubai International Boat Show"><span class="cap"><span data-lang="sr">Dubai International Boat Show</span><span data-lang="en">Dubai International Boat Show</span></span></div><div class="slide"><img class="ph" src="img/evans-2.jpg" alt=""><span class="cap"><span data-lang="sr">Video za najveće sajmove u Dubaiju</span><span data-lang="en">Video for Dubai's biggest shows</span></span></div><div class="slide"><img class="ph" src="img/evans-3.jpg" alt=""><span class="cap"><span data-lang="sr">Roaming reporter i daily wrap-up</span><span data-lang="en">Roaming reporter & daily wrap-ups</span></span></div><div class="slide"><img class="ph" src="img/evans-4.jpg" alt=""><span class="cap"><span data-lang="sr">GITEX · Expand North Star</span><span data-lang="en">GITEX · Expand North Star</span></span></div>
-<div class="shade"></div>
-</div>
-<div class="card-txt"><h3>Evans Media Group</h3><p><span data-lang="sr">Kreativna strategija, produkcija i brend komunikacija iz Dubaija.</span><span data-lang="en">Creative strategy, production and brand communications from Dubai.</span></p><span class="site">evansmedia.net ↗</span></div><a class="card-link" href="https://evansmedia.net" target="_blank" rel="noopener" aria-label="evansmedia.net"></a>
-</div>
-
-<div class="card" style="--off:20s">
-<div class="media">
-<div class="slide"><img class="ph" src="img/poddster-1.jpg" alt="Poddster studio"><span class="cap"><span data-lang="sr">Mreža podkast studija u Dubaiju</span><span data-lang="en">A network of podcast studios in Dubai</span></span></div><div class="slide"><img class="ph" src="img/poddster-2.jpg" alt=""><span class="cap"><span data-lang="sr">Od ideje do objavljene epizode</span><span data-lang="en">From idea to published episode</span></span></div><div class="slide"><img class="ph" src="img/poddster-3.jpg" alt=""><span class="cap"><span data-lang="sr">PodClub · 1.000+ podkastera i kreatora</span><span data-lang="en">PodClub · 1,000+ podcasters and creators</span></span></div><div class="slide"><img class="ph" src="img/poddster-4.jpg" alt=""><span class="cap"><span data-lang="sr">Snimaj. Objavi. Rasti.</span><span data-lang="en">Record. Publish. Grow.</span></span></div>
-<div class="shade"></div>
-</div>
-<div class="card-txt"><h3>Poddster &amp; PodClub</h3><p><span data-lang="sr">Mreža podkast studija i zajednica za kreatore.</span><span data-lang="en">A network of podcast studios and a creator community.</span></p><span class="site">poddster.com ↗</span></div><a class="card-link" href="https://poddster.com" target="_blank" rel="noopener" aria-label="poddster.com"></a>
-</div>
-
-<div class="card" style="--off:16s">
-<div class="media">
-<div class="slide"><img class="ph" src="img/biro-s1.jpg" alt="Naš Biro – uređivačka politika"></div><div class="slide"><img class="ph" src="img/biro-s2.jpg" alt=""></div><div class="slide"><img class="ph" src="img/biro-s3.jpg" alt=""></div><div class="slide"><img class="ph" src="img/biro-s4.jpg" alt=""></div>
-<div class="shade"></div>
-</div>
-<div class="card-txt"><h3>Naš Biro</h3><p><span data-lang="sr">Lokalne digitalne medijske platforme za zajednice.</span><span data-lang="en">Local digital media platforms serving communities.</span></p><span class="site">dubai.nasbiro.com ↗</span></div><a class="card-link" href="https://dubai.nasbiro.com" target="_blank" rel="noopener" aria-label="dubai.nasbiro.com"></a>
-</div>
-
-<div class="card" style="--off:12s">
-<div class="media">
-<div class="slide"><img class="ph" src="img/zzm-g1.jpg?v=2" alt="Zona zdravlja i mršavljenja"><span class="cap"><span data-lang="sr">Podkast sa gostima</span><span data-lang="en">Podcast with guests</span></span></div><div class="slide"><img class="ph" src="img/zzm-g2.jpg?v=2" alt="Dr Mina Milovanović"><span class="cap"><span data-lang="sr">Dr Mina Milovanović, internista</span><span data-lang="en">Dr Mina Milovanović, internal medicine specialist</span></span></div><div class="slide"><img class="ph" src="img/zzm-g3.jpg?v=2" alt=""><span class="cap"><span data-lang="sr">Dr Marko Jovašević, lekar i psihoterapeut</span><span data-lang="en">Dr Marko Jovašević, physician and psychotherapist</span></span></div><div class="slide"><img class="ph" src="img/zzm-g4.jpg?v=2" alt=""><span class="cap"><span data-lang="sr">Marija Bursić Vukadin, farmaceut specijalista</span><span data-lang="en">Marija Bursić Vukadin, specialist pharmacist</span></span></div>
-<div class="shade"></div>
-</div>
-<div class="card-txt"><h3><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></h3><p><span data-lang="sr">Zdrav život, prevencija i dugovečnost – iz ličnog iskustva.</span><span data-lang="en">Health and Weight Loss Community – prevention and longevity, from personal experience.</span></p><span class="site">mojazzm.com ↗</span></div><a class="card-link" href="https://mojazzm.com" target="_blank" rel="noopener" aria-label="mojazzm.com"></a>
-</div>
-
-<div class="card" style="--off:10s">
-<div class="media">
-<div class="slide"><img class="ph" src="img/kviz-studio.jpg" alt="Kviz uživo – Ivan Zeljković"><span class="cap"><span data-lang="sr">Design thinking na novom nivou</span><span data-lang="en">Next level design thinking</span></span></div><div class="slide"><img class="ph" src="img/kviz-1.jpg" alt=""><span class="cap"><span data-lang="sr">Radionice za firme, uživo ili online</span><span data-lang="en">Workshops for companies, live or online</span></span></div><div class="slide"><img class="ph" src="img/kviz-3.jpg" alt=""><span class="cap"><span data-lang="sr">Pokreće Olympus Stack</span><span data-lang="en">Powered by Olympus Stack</span></span></div><div class="slide"><img class="ph" src="img/kviz-voditelj.jpg" alt="" style="object-position:50% 30%"><span class="cap"><span data-lang="sr">Voditelj: Ivan Zeljković</span><span data-lang="en">Hosted by Ivan Zeljković</span></span></div>
-<div class="shade"></div>
-</div>
-<div class="card-txt"><h3>Quizstorming</h3><p><span data-lang="sr">Design thinking na novom nivou: interaktivna radionica kroz kviz, uživo ili online. Pokreće Olympus Stack.</span><span data-lang="en">Next level design thinking: an interactive quiz workshop, live or online. Powered by Olympus Stack.</span></p><span class="site"><span data-lang="sr">Više o radionici →</span><span data-lang="en">More about the workshop →</span></span></div><a class="card-link" href="kviz/" aria-label="Kviz uživo"></a>
-</div>
-
-<div class="card" style="--off:6s">
-<div class="media">
-<div class="slide"><img class="ph" src="img/hail2-thumb.jpg" alt="Humans in the AI Loop"><span class="cap"><span data-lang="sr">Gde smo zaista sa AI-jem?</span><span data-lang="en">Where are we really with AI?</span></span></div><div class="slide"><img class="ph" src="img/hail2-quotev-w.jpg" alt=""><span class="cap"><span data-lang="sr">Vladimir Lelićanin, chief architect</span><span data-lang="en">Vladimir Lelićanin, chief architect</span></span></div><div class="slide"><img class="ph" src="img/hail2-quote-w.jpg" alt=""><span class="cap"><span data-lang="sr">AI ne zamenjuje redakciju</span><span data-lang="en">AI doesn't replace the newsroom</span></span></div><div class="slide"><img class="ph" src="img/hail2-logo-w.jpg" alt=""><span class="cap"><span data-lang="sr">Powered by Olympus Stack</span><span data-lang="en">Powered by Olympus Stack</span></span></div>
-<div class="shade"></div>
-</div>
-<div class="card-txt"><h3>Humans in the AI Loop</h3><p><span data-lang="sr">Podkast o AI-ju u medijima i komunikacijama, sa Vladimirom Lelićaninom. Dva čoveka u petlji.</span><span data-lang="en">The Media and Communications AI Podcast, with Vladimir Lelićanin. Two humans in the loop.</span></p><span class="site"><span data-lang="sr">Više o podkastu →</span><span data-lang="en">More about the podcast →</span></span></div><a class="card-link" href="humans-in-the-ai-loop/" aria-label="Humans in the AI Loop"></a>
-</div>
-
-<div class="card" style="--off:14s">
-<div class="media">
-<div class="slide"><img class="ph" src="img/sand-1.jpg" alt="The Sand Club Podcast"><span class="cap">Living in the sand. Playing in the sand.</span></div><div class="slide"><img class="ph" src="img/sand-2.jpg" alt=""><span class="cap"><span data-lang="sr">Alexandra Christmas i Ivan Zeljković</span><span data-lang="en">Alexandra Christmas and Ivan Zeljković</span></span></div><div class="slide"><img class="ph" src="img/sand-3.jpg" alt=""><span class="cap"><span data-lang="sr">Golf, biznis i život u Dubaiju</span><span data-lang="en">Golf, business and life in Dubai</span></span></div><div class="slide"><img class="ph" src="img/sand-4.jpg" alt=""><span class="cap"><span data-lang="sr">Snimano u Poddster studiju</span><span data-lang="en">Recorded at Poddster</span></span></div>
-<div class="shade"></div>
-</div>
-<div class="card-txt"><h3>The Sand Club Podcast</h3><p><span data-lang="sr">Golf podkast iz Dubaija: Alexandra Christmas i Ivan Zeljković. Kratki, iskreni razgovori o golfu, biznisu i životu u UAE.</span><span data-lang="en">A golf podcast from Dubai: Alexandra Christmas and Ivan Zeljković. Short, honest conversations about golf, business and life in the UAE.</span></p><span class="site">thesandclubpodcast.com ↗</span></div><a class="card-link" href="https://thesandclubpodcast.com" target="_blank" rel="noopener" aria-label="thesandclubpodcast.com"></a>
-</div>
-
-<div class="card fit" style="--off:4s">
-<div class="media">
-<div class="slide"><img class="ph" src="img/host-1.jpg" alt="Ivan Zeljković – voditelj i predavač" style="object-position:50% 35%"><span class="cap"><span data-lang="sr">Technovation SEE 2026</span><span data-lang="en">Technovation SEE 2026</span></span></div><div class="slide"><img class="ph" src="img/host-2.jpg" alt="" style="object-position:50% 35%"><span class="cap"><span data-lang="sr">Moderacije i paneli</span><span data-lang="en">Moderation & panels</span></span></div><div class="slide"><img class="ph" src="img/host-3.jpg" alt="" style="object-position:50% 35%"><span class="cap"><span data-lang="sr">Konferencije u regionu i Zalivu</span><span data-lang="en">Conferences across the region and the Gulf</span></span></div><div class="slide"><img class="ph" src="img/host-4.jpg" alt="" style="object-position:50% 35%"><span class="cap"><span data-lang="sr">Mediji i AI u praksi</span><span data-lang="en">Media and AI in practice</span></span></div>
-<div class="shade"></div>
-</div>
-<div class="card-txt"><h3><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></h3><p><span data-lang="sr">Konferencije, moderacije, predavanja o medijima i AI u biznisu.</span><span data-lang="en">Conferences, moderation, talks on media and practical AI in business.</span></p></div>
-</div>
-
-</div>
-<p class="more"><a class="btn" href="galerija/"><span data-lang="sr">Galerija fotografija →</span><span data-lang="en">Photo gallery →</span></a> <a class="btn" href="blog/">Blog →</a></p>
+<div class="g g3" id="mediji"><h3><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></h3><div class="ts"><a class="t" href="galerija/#snimci"><img src="img/t/kviz-1.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span></b><span class="d"><span data-lang="sr">Voditelj kviza na Novoj S.</span><span data-lang="en">Quiz host on Nova S.</span></span></span></a>
+<a class="t" href="https://evansmedia.net" target="_blank" rel="noopener"><img src="img/t/evans-3.jpg" alt="" loading="lazy"><span class="tx"><b>Evans Media Group</b><span class="d"><span data-lang="sr">Video produkcija iz Dubaija.</span><span data-lang="en">Video production from Dubai.</span></span></span></a>
+<a class="t" href="https://poddster.com" target="_blank" rel="noopener"><img src="img/t/poddster-1.jpg" alt="" loading="lazy"><span class="tx"><b>Poddster &amp; PodClub</b><span class="d"><span data-lang="sr">Podkast studiji i zajednica kreatora.</span><span data-lang="en">Podcast studios and a creator community.</span></span></span></a>
+<a class="t" href="galerija/#nastupi"><img src="img/t/ivan-technovation.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></b><span class="d"><span data-lang="sr">Konferencije, paneli i predavanja.</span><span data-lang="en">Conferences, panels and talks.</span></span></span></a>
+<a class="t" href="https://dubai.nasbiro.com" target="_blank" rel="noopener"><img src="img/t/biro-foto.jpg" alt="" loading="lazy"><span class="tx"><b>Naš Biro</b><span class="d"><span data-lang="sr">Lokalni portali za zajednice.</span><span data-lang="en">Local news sites for communities.</span></span></span></a>
+<a class="t" href="https://thesandclubpodcast.com" target="_blank" rel="noopener"><img src="img/t/sand-1.jpg" alt="" loading="lazy"><span class="tx"><b>The Sand Club Podcast</b><span class="d"><span data-lang="sr">Golf podkast iz Dubaija.</span><span data-lang="en">A golf podcast from Dubai.</span></span></span></a></div></div>
+<div class="gg"><div class="g g1" id="ai"><h3>AI</h3><div class="ts"><a class="t" href="https://olympus-stack.com" target="_blank" rel="noopener"><img src="img/t/olympus-hram2.jpg" alt="" loading="lazy"><span class="tx"><b>Olympus Stack</b><span class="d"><span data-lang="sr">AI sistem za medije, izdavače i PR agencije.</span><span data-lang="en">AI system for media, publishers and PR agencies.</span></span></span></a>
+<a class="t" href="humans-in-the-ai-loop/"><img src="img/t/hail2-thumb.jpg" alt="" loading="lazy"><span class="tx"><b>Humans in the AI Loop</b><span class="d"><span data-lang="sr">Podkast o AI-ju u medijima.</span><span data-lang="en">A podcast on AI in media.</span></span></span></a></div></div>
+<div class="g g2" id="creative-strategist"><h3>Creative Strategist</h3><div class="ts"><a class="t" href="creative-strategist/"><img src="img/t/cs-4.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span></b><span class="d"><span data-lang="sr">Kreativnost koja ima poslovni cilj.</span><span data-lang="en">Creativity with a business goal.</span></span></span></a>
+<a class="t" href="creative-strategist/#market-entry"><img src="img/t/me-rukovanje.jpg" alt="" loading="lazy"><span class="tx"><b>Market Entry</b><span class="d"><span data-lang="sr">Most između Srbije i Emirata.</span><span data-lang="en">A bridge between Serbia and the Emirates.</span></span></span></a>
+<a class="t" href="kviz/"><img src="img/t/qs-publika.jpg" alt="" loading="lazy"><span class="tx"><b>Quizstorming</b><span class="d"><span data-lang="sr">Timska radionica kroz kviz.</span><span data-lang="en">A team workshop played as a quiz.</span></span></span></a>
+<a class="t" href="https://mojazzm.com" target="_blank" rel="noopener"><img src="img/t/zzm-g1.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></b><span class="d"><span data-lang="sr">Zdrav život i dugovečnost.</span><span data-lang="en">Healthy living and longevity.</span></span></span></a></div></div>
+</div><p class="more"><a class="btn" href="galerija/"><span data-lang="sr">Fotografije i snimci →</span><span data-lang="en">Photos and videos →</span></a> <a class="btn" href="blog/">Blog →</a></p>
 </section>
 
 <section class="cta" id="kontakt">
