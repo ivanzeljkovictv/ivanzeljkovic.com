@@ -64,8 +64,8 @@ def page(title, desc, img, url, up, body, lang='sr', alt=None):
 {alt or ''}
 {ICON}
 {STYLE}
-<link rel="icon" type="image/png" sizes="48x48" href="/icons/ivan-48.png">
-<link rel="apple-touch-icon" href="/icons/ivan-apple-touch.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/iz-48.png">
+<link rel="apple-touch-icon" href="/icons/iz-apple-touch.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#050608">
 </head>
