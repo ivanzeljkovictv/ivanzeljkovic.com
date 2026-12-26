@@ -1,0 +1,14 @@
+{
+  "name": "Ivan Zeljković",
+  "short_name": "Ivan Zeljković",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "icons": [
+    {"src": "/icons/ivan-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/ivan-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/ivan-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
