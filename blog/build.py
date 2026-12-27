@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 main = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 STYLE = re.search(r'<style>.*?</style>', main, re.S).group(0)
 SCRIPT = re.search(r'<script>.*?</script>', main, re.S).group(0)
-ICON = re.search(r']*>', main).group(0)
+ICON = re.search(r'<link rel="icon"[^>]*>', main).group(0)
 
 EXTRA = '''
 .bl-head{padding-top:30px;padding-bottom:30px}
@@ -64,10 +64,6 @@ def page(title, desc, img, url, up, body, lang='sr', alt=None):
 {alt or ''}
 {ICON}
 {STYLE}
-<link rel="icon" type="image/png" sizes="48x48" href="/icons/iz-48.png">
-<link rel="apple-touch-icon" href="/icons/iz-apple-touch.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#050608">
 </head>
 <body class="lang-{lang}">
 {FORCE_EN if lang=='en' else ''}
