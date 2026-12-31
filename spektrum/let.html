@@ -116,7 +116,7 @@ const top=x=>{const c=x>>3,a=gh[c],b=gh[c+1];return blk[c]||blk[c+1]?a*8:a*8+(b-
 const roof=x=>{const c=x>>3;return ce[c]*8+(ce[c+1]-ce[c])*(x&7)};
 
 // stanje
-let st='boot',t=0,score=0,lives=4,loop=1,cam=0,sec=0,fuel=100,paused=false,hi=0,nextLife=10000;
+let st=/[?&]k=1/.test(location.search)?'title':'boot',t=0,score=0,lives=4,loop=1,cam=0,sec=0,fuel=100,paused=false,hi=0,nextLife=10000;
 let ship={x:28,y:60},goal={x:28,y:60},shots=[],bombs=[],foes=[],booms=[],cool=0,bcool=0,spawn=0,msg=0,warn=0,hum=0;
 try{hi=+localStorage.getItem('let-hi')||0}catch(e){}
 const saveHi=()=>{if(score>hi){hi=score;try{localStorage.setItem('let-hi',hi)}catch(e){}}};
@@ -208,7 +208,7 @@ function startLoad(){audio();if(matchMedia('(prefers-reduced-motion:reduce)').ma
 function toTitle(){tapeOff();st='title';t=0;border(1)}
 let lastB=-1;
 function stripes(){const f=t*12|0;if(f==lastB)return;lastB=f;const pilot=t<1.5;let y=pilot?-(f%8):0,k=0;
-  while(y<96){const h=pilot?4:1+Math.random()*3|0;bx.fillStyle=CSS(pilot?(k%2?2:5):(k%2?1:6));bx.fillRect(0,y,1,h);y+=h;k++}}
+  while(y<96){const h=pilot?4:1+Math.random()*3|0;bx.fillStyle=CSS(pilot?(k%2?6:0):(k%2?2:[5,3,4,1,6][Math.random()*5|0]));bx.fillRect(0,y,1,h);y+=h;k++}}
 function drawLoad(){cls(7,0);stripes();
   if(t<1.5){text('NISKI LET',2,2,15);return}
   const p=(t-1.5)/3.5,n=Math.min(6144,p*1.12*6144|0);
@@ -229,7 +229,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   else drawGame();
   flush()}
 
-function act(){audio();if(paused){setPause(false);return}
+function act(){audio();if(st=='title'&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches)goFull();if(paused){setPause(false);return}
   if(st=='boot'){if(matchMedia('(pointer:coarse)').matches)goFull();startLoad()}
   else if(st=='load'){if(t>.4)toTitle()}else if(st=='title'){if(t>.3)newGame()}else if(st=='over'&&t>.7)toTitle()}
 const setPause=p=>{paused=p&&['play','dead','clear'].includes(st)};
@@ -259,7 +259,7 @@ $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen().catc
 $('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('off',mute);if(mute)tapeOff();else{audio();beep(800)}};
 $('pau').onclick=()=>setPause(!paused);
 if(!document.fullscreenEnabled)$('full').hidden=true;
-border(7);requestAnimationFrame(frame);
+border(st=='title'?1:7);requestAnimationFrame(frame);
 }
 </script>
 </body>

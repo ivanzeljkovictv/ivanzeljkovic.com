@@ -90,7 +90,7 @@ const tint=(x,y,w,h,c)=>{x|=0;y|=0;const a=Math.max(0,x>>3),b=Math.min(31,(x+w-1
 
 // bunar: 6 greda, površina grede k je na S(k)
 const S=k=>176-k*24,TOPK=6,LC=[7,14,10,11,14,10,12];
-let st='boot',t=0,score=0,lives=3,level=1,paused=false,hi=0;
+let st=/[?&]k=1/.test(location.search)?'title':'boot',t=0,score=0,lives=3,level=1,paused=false,hi=0;
 let beams=[],hogs=[],flies=[],water=186,f={},msg=0,combo=0;
 try{hi=+localStorage.getItem('zabac-hi')||0}catch(e){}
 const saveHi=()=>{if(score>hi){hi=score;try{localStorage.setItem('zabac-hi',hi)}catch(e){}}};
@@ -186,7 +186,7 @@ function startLoad(){audio();if(matchMedia('(prefers-reduced-motion:reduce)').ma
 function toTitle(){tapeOff();st='title';t=0;border(1)}
 let lastB=-1;
 function stripes(){const f=t*12|0;if(f==lastB)return;lastB=f;const pilot=t<1.5;let y=pilot?-(f%8):0,k=0;
-  while(y<96){const h=pilot?4:1+Math.random()*3|0;bx.fillStyle=CSS(pilot?(k%2?2:5):(k%2?1:6));bx.fillRect(0,y,1,h);y+=h;k++}}
+  while(y<96){const h=pilot?4:1+Math.random()*3|0;bx.fillStyle=CSS(pilot?(k%2?6:0):(k%2?2:[5,3,4,1,6][Math.random()*5|0]));bx.fillRect(0,y,1,h);y+=h;k++}}
 function drawLoad(){cls(7,0);stripes();
   if(t<1.5){text('ŽABAC',2,2,15);return}
   const p=(t-1.5)/3.5,n=Math.min(6144,p*1.12*6144|0);
@@ -208,7 +208,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
   if(st!='title')sang=0;
   flush()}
 
-function act(){audio();if(paused){setPause(false);return}
+function act(){audio();if(st=='title'&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches)goFull();if(paused){setPause(false);return}
   if(st=='boot'){if(matchMedia('(pointer:coarse)').matches)goFull();startLoad()}
   else if(st=='load'){if(t>.4)toTitle()}else if(st=='title'){if(t>.3)newGame()}else if(st=='over'&&t>.7)toTitle()}
 const setPause=p=>{paused=p&&['play','dead','won'].includes(st)};
@@ -244,7 +244,7 @@ $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen().catc
 $('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('off',mute);if(mute)tapeOff();else{audio();beep(800)}};
 $('pau').onclick=()=>setPause(!paused);
 if(!document.fullscreenEnabled)$('full').hidden=true;
-border(7);requestAnimationFrame(frame);
+border(st=='title'?1:7);requestAnimationFrame(frame);
 }
 </script>
 </body>

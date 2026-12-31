@@ -71,7 +71,7 @@ function tapeOn(){if(!ac||mute)return;const sr=ac.sampleRate,n=sr*5|0,b=ac.creat
 const tapeOff=()=>{try{tape&&tape.stop()}catch(e){}tape=null};
 
 // stanje
-let st='boot',t=0,score=0,lives=5,level=1,bricks=[],left=0,batX=112,ball={x:0,y:0,vx:0,vy:0},speed=100,hits=0,paused=false,hi=0;
+let st=/[?&]k=1/.test(location.search)?'title':'boot',t=0,score=0,lives=5,level=1,bricks=[],left=0,batX=112,ball={x:0,y:0,vx:0,vy:0},speed=100,hits=0,paused=false,hi=0;
 try{hi=+localStorage.getItem('zid-hi')||0}catch(e){}
 const saveHi=()=>{if(score>hi){hi=score;try{localStorage.setItem('zid-hi',hi)}catch(e){}}};
 const BW=32,BY=174,BS=6,TOP=4,COL=[2,3,6,4,5,1,7,2];
@@ -139,7 +139,7 @@ function startLoad(){audio();if(matchMedia('(prefers-reduced-motion:reduce)').ma
 function toTitle(){tapeOff();st='title';t=0;border(1)}
 let lastB=-1;
 function stripes(){const f=t*12|0;if(f==lastB)return;lastB=f;const pilot=t<1.5;let y=pilot?-(f%8):0,k=0;
-  while(y<96){const h=pilot?4:1+Math.random()*3|0;bx.fillStyle=CSS(pilot?(k%2?2:5):(k%2?1:6));bx.fillRect(0,y,1,h);y+=h;k++}}
+  while(y<96){const h=pilot?4:1+Math.random()*3|0;bx.fillStyle=CSS(pilot?(k%2?6:0):(k%2?2:[5,3,4,1,6][Math.random()*5|0]));bx.fillRect(0,y,1,h);y+=h;k++}}
 function drawLoad(){cls(7,0);stripes();
   if(t<1.5){text('ZID',2,2,15);return}
   const p=(t-1.5)/3.5,n=Math.min(6144,p*1.12*6144|0);
@@ -162,7 +162,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   flush()}
 
 const move=d=>{if(st=='play'||st=='serve'||st=='lost')batX=Math.max(8,Math.min(248-BW,batX+d))};
-function act(){audio();if(paused){setPause(false);return}
+function act(){audio();if(st=='title'&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches)goFull();if(paused){setPause(false);return}
   if(st=='boot')startLoad();else if(st=='load'){if(t>.4)toTitle()}else if(st=='title')newGame();else if(st=='serve')launch();else if(st=='over'&&t>.7)toTitle()}
 const setPause=p=>{paused=p&&['play','serve','lost','clear'].includes(st)};
 
@@ -186,7 +186,7 @@ $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen().catc
 $('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('off',mute);if(mute)tapeOff();else{audio();beep(800)}};
 $('pau').onclick=()=>setPause(!paused);
 if(!document.fullscreenEnabled)$('full').hidden=true;
-border(7);requestAnimationFrame(frame);
+border(st=='title'?1:7);requestAnimationFrame(frame);
 }
 </script>
 </body>

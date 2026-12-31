@@ -17,7 +17,8 @@ background:linear-gradient(#0000 62%,#6b3b1c 62%,#8a5029 64%,#7a4422 100%),repea
 #tv{--w:min(94vw,calc((100vh - 330px)*1.42),760px);width:var(--w);background:#d2431f;border-radius:calc(var(--w)*.05);padding:calc(var(--w)*.035);display:flex;gap:calc(var(--w)*.03);box-shadow:inset 0 -8px 0 #9c2c10,inset 0 4px 0 #ee6a40,0 10px 0 -2px #4c2611}
 #glass{flex:1;background:#0000d7;border-radius:calc(var(--w)*.045);border:calc(var(--w)*.014) solid #1c1512;padding:calc(var(--w)*.035);position:relative;overflow:hidden}
 #glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0002 2px 3px),radial-gradient(#0000 60%,#0005)}
-#scr{display:block;width:100%;image-rendering:pixelated}
+#border{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#scr{display:block;position:relative;width:100%;image-rendering:pixelated}
 #side{width:calc(var(--w)*.11);display:flex;flex-direction:column;align-items:center;gap:8%;padding:4% 0}
 #side b{width:70%;aspect-ratio:1;border-radius:50%;background:#f3e2bd;box-shadow:inset 0 -3px 0 #b89c62;position:relative}
 #side b::after{content:"";position:absolute;left:46%;top:8%;width:8%;height:40%;background:#2b1a10}
@@ -41,9 +42,8 @@ button:focus-visible{outline:3px solid #0000d7}
 </style>
 </head>
 <body>
-<canvas id="border" width="1" height="96" hidden></canvas>
-<div id="tv"><div id="glass"><canvas id="scr" width="256" height="192" role="img" aria-label="Meni: 1 Zid, 2 Niski let, 3 Žabac, 4 Leteći poštar"></canvas></div><div id="side"><b></b><b></b><i></i></div></div>
-<div id="pc"><div id="top"><h1>Zeljković ZFG 48<small>kućni računar za igru</small></h1><div id="deck"><span></span><span></span></div></div><div id="kb"></div></div>
+<div id="tv"><div id="glass"><canvas id="border" width="1" height="96"></canvas><canvas id="scr" width="256" height="192" role="img" aria-label="Meni: 1 Zid, 2 Niski let, 3 Žabac, 4 Leteći poštar"></canvas></div><div id="side"><b></b><b></b><i></i></div></div>
+<div id="pc"><div id="top"><h1>Zeljković ZFG 16K<small>kućni računar za igru</small></h1><div id="deck"><span></span><span></span></div></div><div id="kb"></div></div>
 <script>
 {
 const $=i=>document.getElementById(i), scr=$('scr'), cx=scr.getContext('2d'), bor=$('border'), bx=bor.getContext('2d');
@@ -95,15 +95,18 @@ function key(k){audio();if(go>=0)return;beep(k=='⏎'?700:1000,.02);
 $('kb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)});
 $('scr').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),y=(e.clientY-r.top)*24/r.height|0;for(let i=0;i<4;i++)if(y>=8+i*2&&y<10+i*2){audio();run(i)}});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;let k=e.key.toUpperCase();k=k=='ENTER'?'⏎':k=='BACKSPACE'?'⌫':k==' '?'␣':k;const b=[...document.querySelectorAll('#kb button')].find(x=>x.dataset.k==k);if(!b)return;e.preventDefault();b.classList.add('on');setTimeout(()=>b.classList.remove('on'),110);key(k)});
-addEventListener('pageshow',e=>{if(e.persisted){go=-1;line='';deck.classList.remove('on');tapeOff()}});
-const glass=$('glass');
+addEventListener('pageshow',e=>{if(e.persisted){go=-1;line='';lf=-1;border(1);deck.classList.remove('on');tapeOff()}});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let lf=-1;
+function stripes(q){const f=calm?(q<1.5?0:1):q*12|0;if(f===lf)return;lf=f;const pilot=q<1.5;let y=pilot?-(f%8):0,k=0;
+  while(y<96){const h=pilot?4:1+Math.random()*3|0;bx.fillStyle=CSS(pilot?(k%2?6:0):(k%2?2:[5,3,4,1,6][Math.random()*5|0]));bx.fillRect(0,y,1,h);y+=h;k++}}
+border(1);
 function frame(n){requestAnimationFrame(frame);const dt=Math.min(.05,(n-last)/1000||0);last=n;t+=dt;cls(7,1);
   if(t<.9){cls(0,0);const w=Math.min(24,t*40|0);for(let r=0;r<w;r++)for(let c=0;c<32;c++){if((c*7+r*13+(t*20|0))%5==0){box(c*8+2,r*8+2,4,4);ink[r*32+c]=9+(c+r)%6}}flush();return}
   text('ZELJKOVIĆ',-1,1,14);text('FUN GAME RESORT',-1,3,15);for(let c=0;c<30;c++)box(8+c*8,40,6,2);attr(1,5,30,1,13,1);
   text('KASETA A:',3,6,7);text('REKORD',23,6,7);
   G.forEach(([s,,c],i)=>{const on=go==i,r=8+i*2;if(on)attr(2,r,28,1,1,15);text((i+1)+'  '+s,4,r,on?1:15);if(!on){const st=HS[i];text(String(st).padStart(5,'0'),24,r,c)}});
   if(go<0){text('PRITISNI 1 2 3 ILI 4',-1,18,(t*2|0)%2?14:15);if(msg)text(msg,-1,20,14);text('>'+line,2,22,15);if((t*3|0)%2)attr(3+[...line].length,22,1,1,1,15)}
-  else{text('>'+line,2,22,15);text('UČITAVAM KASETU...',-1,18,14);const k=Math.min(1,(t-tg)/1.6);attr(6,20,20,1,14,1);box(48,161,160*k,5);if(k>=1&&t-tg<9){location.href=G[go][1];tg-=99}}
+  else{text('>'+line,2,22,15);const q=t-tg;if(q>=0)stripes(q);text('UČITAVAM: '+G[go][0],-1,18,14);const k=Math.min(1,q/4.6);attr(6,20,20,1,14,1);box(48,161,160*k,5);if(k>=1&&t-tg<9){location.href=G[go][1]+'?k=1';tg-=99}}
   flush()}
 const HS=['zid-hi','let-hi','zabac-hi','postar-hi'].map(k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}});
 requestAnimationFrame(frame);
