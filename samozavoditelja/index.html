@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Samo za voditelja | Ivan Zeljković</title>
+<meta name="theme-color" content="#0B1E3F">
+<link rel="icon" href="/icons/kviz-48.png">
+<link rel="apple-touch-icon" href="/icons/kviz-180.png">
+<style>
+/* Namerno jednostavan CSS i JS: mora da radi i u starijim TV pregledačima. */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0B1E3F;font-family:Montserrat,Arial,Helvetica,sans-serif;overflow:hidden}
+#igraj{position:absolute;top:0;right:0;bottom:0;left:0;display:block;text-decoration:none;outline:0;cursor:pointer;
+ background:#0B1E3F url(../img/kviz-5.jpg) 50% 20% no-repeat;background-size:cover;-webkit-tap-highlight-color:transparent}
+.sen{position:absolute;top:0;right:0;left:0;height:40%;background:linear-gradient(rgba(11,30,63,.95),rgba(11,30,63,0))}
+.dugme{position:absolute;left:12%;right:12%;top:3%;padding:2.6vh 2vw;border-radius:3vh;background:#19C3B1;color:#0B1E3F;
+ text-align:center;font-weight:900;font-size:11vh;line-height:1.1;border:1vh solid #19C3B1}
+#igraj:focus .dugme,#igraj:hover .dugme{background:#3FE0CE;border-color:#fff}
+.uskoro{cursor:default}
+.uskoro .dugme,.uskoro:focus .dugme,.uskoro:hover .dugme{background:#112C5C;border-color:#19C3B1;color:#F4F6FB}
+@media (orientation:portrait){
+ #igraj{background-position:62% 0}
+ .dugme{left:5%;right:5%;font-size:10vw;padding:7vw 2vw;border-width:1.2vw;border-radius:5vw}
+}
+</style>
+</head>
+<body>
+<!-- Ceo ekran je jedan link, pa radi i strelica + OK i pokazivač na daljinskom. -->
+<a id="igraj" class="uskoro" href="#"><span class="sen"></span><span class="dugme" id="tekst">Kviz uskoro</span></a>
+<script>
+(function(){
+  var a=document.getElementById('igraj'),t=document.getElementById('tekst');
+  function primeni(){
+    var l=window.KVIZ_LINK||'',ima=/^https:\/\/.+\/screen\/?$/.test(l);
+    a.href=ima?l.replace(/\/screen\/?$/,'/host'):'#';
+    a.className=ima?'':'uskoro';
+    t.innerHTML=ima?'Daljinski':'Kviz uskoro';
+  }
+  // Daljinski je za isti kviz kao igrajmokviz: /screen postaje /host, zaštićeno PIN-om voditelja.
+  // Link se čita iz ../igrajmokviz/link.js mimo keša, i ponovo na 30 s, da i već otvorena stranica dobije novi kviz.
+  function ucitaj(){
+    var s=document.createElement('script');
+    s.src='../igrajmokviz/link.js?t='+new Date().getTime();
+    s.onload=function(){primeni();document.body.removeChild(s)};
+    s.onerror=function(){document.body.removeChild(s)};
+    document.body.appendChild(s);
+  }
+  a.onclick=function(){return a.className!=='uskoro'};
+  // Bilo koja strelica prebacuje na dugme.
+  document.onkeydown=function(e){
+    var k=(e||window.event).keyCode;
+    if(k>=37&&k<=40&&document.activeElement!==a)a.focus();
+  };
+  a.focus();
+  ucitaj();
+  setInterval(ucitaj,30000);
+  window.onpageshow=function(e){if(e.persisted)ucitaj();a.focus()};
+})();
+</script>
+</body>
+</html>
