@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Niski let</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;color-scheme:dark;overscroll-behavior:none}
+body{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font:700 15px/1 "Courier New",monospace}
+canvas{image-rendering:pixelated;display:block}
+#border{position:absolute;inset:0;width:100%;height:100%}
+#scr{position:absolute;outline:none}
+nav{position:absolute;top:8px;left:8px;display:flex;gap:8px}
+#fire{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:12px}
+@media(orientation:landscape){nav{flex-direction:column}}
+@media(orientation:landscape) and (max-height:420px){nav{gap:6px}nav button{width:40px;height:40px;padding:9px}}
+@media(orientation:portrait){#fire{bottom:7vh}}
+button{width:46px;height:46px;padding:11px;border:2px solid #fff;background:#000;color:#fff;border-radius:0;cursor:pointer;touch-action:none;font:inherit}
+#fire button{width:96px;height:96px;padding:10px 6px;border-width:3px}
+#fire svg{height:46px;margin-bottom:8px}
+#las{border-color:#0ff}#las svg{fill:#0ff}#bom{border-color:#ff0}#bom svg{fill:#ff0}
+#fire button.on{background:#555}
+button svg{display:block;width:100%;height:100%;fill:#fff}
+button:focus-visible{outline:3px solid #ff0}
+button.off svg{fill:#777}
+</style>
+</head>
+<body>
+<canvas id="border" width="1" height="96"></canvas>
+<canvas id="scr" width="256" height="192" tabindex="0" role="img" aria-label="Igra Niski let: prevlači prst da pomeraš avion, dugmadima pucaš i bacaš bombe"></canvas>
+<nav>
+<button id="men" aria-label="Nazad na računar" onclick="location.href='./'"><svg viewBox="0 0 8 8"><path d="M3 1h1v2h4v2H4v2H3V6H2V5H1V3h1V2h1z"/></svg></button>
+<button id="full" aria-label="Ceo ekran"><svg viewBox="0 0 8 8"><path d="M0 0h3v1H1v2H0zM5 0h3v3H7V1H5zM0 5h1v2h2v1H0zM7 5h1v3H5V7h2z"/></svg></button>
+<button id="snd" aria-label="Zvuk"><svg viewBox="0 0 8 8"><path d="M0 3h2V2h1V1h1v6H3V6H2V5H0zM5 3h1v2H5zM6 1h1v1h1v4H7v1H6V6h1V2H6z"/></svg></button>
+<button id="pau" aria-label="Pauza"><svg viewBox="0 0 8 8"><path d="M1 1h2v6H1zM5 1h2v6H5z"/></svg></button>
+</nav>
+<div id="fire">
+<button id="las"><svg viewBox="0 0 12 8"><path d="M0 2h2v1h2v2H2v1H0zM5 3h3v2H5zM9 3h3v2H9z"/></svg>LASER</button>
+<button id="bom"><svg viewBox="0 0 12 8"><path d="M4 0h1v1h2V0h1v2H7v1h1v3H7v1H5V6H4V3h1V2H4z"/></svg>BOMBA</button>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i), scr=$('scr'), cx=scr.getContext('2d'), bor=$('border'), bx=bor.getContext('2d');
+const img=cx.createImageData(256,192), out=new Uint32Array(img.data.buffer);
+// 8 boja, dve jačine
+const rgb=(r,g,b)=>(255<<24|b<<16|g<<8|r)>>>0;
+const PAL=[];for(let b=0;b<2;b++)for(let c=0;c<8;c++){const v=b?255:215;PAL.push(rgb(c&2?v:0,c&4?v:0,c&1?v:0))}
+const CSS=c=>`rgb(${c&2?215:0},${c&4?215:0},${c&1?215:0})`;
+// ekran: 1-bitni pikseli + atributi 32x24 (boja se deli po polju 8x8)
+const px=new Uint8Array(256*192), ink=new Uint8Array(768), pap=new Uint8Array(768);
+const FONT={'0':'3E5149453E','1':'00427F4000','2':'4261514946','3':'2141454B31','4':'1814127F10','5':'2745454539','6':'3C4A494930','7':'0171090503','8':'3649494936','9':'064949291E',A:'7E1111117E',B:'7F49494936',C:'3E41414122',D:'7F4141221C',E:'7F49494941',F:'7F09090901',G:'3E4149497A',H:'7F0808087F',I:'00417F4100',J:'2040413F01',K:'7F08142241',L:'7F40404040',M:'7F020C027F',N:'7F0408107F',O:'3E4141413E',P:'7F09090906',Q:'3E4151215E',R:'7F09192946',S:'4649494931',T:'01017F0101',U:'3F4040403F',V:'1F2040201F',W:'3F4038403F',X:'6314081463',Y:'0708700807',Z:'6151494543','.':'0060600000',':':'0036360000','-':'0808080808','!':'00005F0000','"':'0007000700'};
+const bit=(ch,c,r)=>parseInt(FONT[ch].substr(c*2,2),16)>>r&1;
+const BASE={'Ž':'Z','Š':'S','Č':'C','Ć':'C'};
+const dot=(x,y,v=1)=>{x|=0;y|=0;if(x>=0&&x<256&&y>=0&&y<192)px[y*256+x]=v};
+const box=(x,y,w,h,v=1)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)dot(x+i,y+j,v)};
+const attr=(c,r,w,h,i,p=0)=>{for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++){ink[y*32+x]=i;pap[y*32+x]=p}};
+const cls=(i=7,p=0)=>{px.fill(0);ink.fill(i);pap.fill(p)};
+function text(s,c,r,i){ // c,r u poljima
+  if(c<0)c=(32-s.length)>>1;
+  if(i!==undefined)attr(c,r,s.length,1,i,pap[r*32+c]);
+  for(const o of s){const b=BASE[o]||o,x=c*8+1,y=r*8+1;
+    if(FONT[b])for(let k=0;k<5;k++)for(let q=0;q<7;q++)if(bit(b,k,q))dot(x+k,y+q);
+    if(o=='Ć'){dot(x+3,y-3);dot(x+2,y-2)}else if(BASE[o]){dot(x+1,y-3);dot(x+3,y-3);dot(x+2,y-2)}
+    c++}
+}
+function flush(){for(let y=0;y<192;y++)for(let x=0;x<256;x++){const a=(y>>3)*32+(x>>3);out[y*256+x]=PAL[px[y*256+x]?ink[a]:pap[a]]}cx.putImageData(img,0,0)}
+const border=c=>{bx.fillStyle=CSS(c);bx.fillRect(0,0,1,96)};
+
+// zvuk: jedna pištalica
+let ac,mute=false,tape;
+const audio=()=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}};
+function beep(f,d=.04,at=0,to){if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='square';o.frequency.setValueAtTime(f,t);if(to)o.frequency.linearRampToValueAtTime(to,t+d);g.gain.value=.06;o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function tapeOn(){if(!ac||mute)return;const sr=ac.sampleRate,n=sr*5|0,b=ac.createBuffer(1,n,sr),d=b.getChannelData(0);let i=0,v=.035;
+  while(i<n){const t=i/sr;let h=t<1.5?sr/1614:(Math.random()<.5?sr/4090:sr/2045);for(h=Math.round(h)*(t<1.5?1:2);h>0&&i<n;h--)d[i++]=t<1.5?v:(h%2?v:v);v=-v}
+  tape=ac.createBufferSource();tape.buffer=b;tape.connect(ac.destination);tape.start()}
+const tapeOff=()=>{try{tape&&tape.stop()}catch(e){}tape=null};
+
+
+// sličice
+const SPR=(...r)=>r;
+const SHIP=SPR('##..............','###.............','####....###.....','##########.##...','.##############.','################','..###########...','....####........','..####..........');
+const ROCK=SPR('...##...','...##...','..####..','..#..#..','..####..','..####..','..####..','..####..','.######.','##.##.##','##.##.##','#..##..#');
+const FUEL=SPR('################','#..............#','#....######....#','#...##.........#','#...##..###....#','#...##...##....#','#....#####.....#','#..............#','################','..##........##..','..##........##..');
+const RADAR=SPR('...........##...','..#......####...','...#...####.....','....#####.......','...#####........','..#####.........','.....##.........','....####........','..########......','##############..');
+const UFO=SPR('.....####.....','...########...','..##.####.##..','##############','.#.##.##.##.#.','...##....##...');
+const METEOR=SPR('...####.....#.#.','.########.#.....','.###.######..#..','######.####.#..#','###.#######.....','#########.##.#..','.#####.###......','...#####....#...');
+const TARGET=SPR('..............####..............','..............#..#..............','.............######.............','.............#.##.#.............','............########............','.....##.....########.....##.....','....####....#.####.#....####....','....####...##########...####....','...######..##.####.##..######...','...######.############.######...','..##############################','..##.##.##.##.##.##.##.##.##.###','################################','##.####.####.######.####.####.##','################################','################################');
+const spr=(s,x,y)=>{x|=0;y|=0;s.forEach((l,j)=>{for(let i=0;i<l.length;i++)if(l[i]=='#')dot(x+i,y+j)})};
+const tint=(x,y,w,h,c)=>{const a=Math.max(0,x>>3),b=Math.min(31,(x+w-1)>>3),p=Math.max(1,y>>3),q=Math.min(22,(y+h-1)>>3);if(b>=a&&q>=p)attr(a,p,b-a+1,q-p+1,c)};
+const put=(s,x,y,c)=>{x|=0;y|=0;spr(s,x,y);tint(x,y,s[0].length,s.length,c)};
+
+// svet: 6 deonica po N kolona; visine tla i plafona u poljima
+const N=88,BOT=184,NAMES=['BRDA','PEĆINA','METEORI','GRAD','TUNEL','BAZA'],GC=[4,2,6,5,3,4];
+let gh,ce,blk,objs=[],allObjs=[];
+function world(seed){
+  let s=seed*7919+13;const R=()=>{s=s+0x6D2B79F5|0;let z=Math.imul(s^s>>>15,1|s);z=z+Math.imul(z^z>>>7,61|z)^z;return((z^z>>>14)>>>0)/4294967296},ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+  gh=new Array(6*N+40).fill(2);ce=new Array(6*N+40).fill(0);blk=new Uint8Array(6*N+40);allObjs=[];
+  const walk=(a,from,to,lo,hi)=>{let h=a[from-1]||2,i=from;while(i<to){const d=h<=lo?1:h>=hi?-1:R()<.5?1:-1,n=ri(1,3);for(let k=0;k<n&&i<to&&h+d>=lo&&h+d<=hi;k++)a[i++]=h+=d;for(let k=ri(3,6);k--&&i<to;)a[i++]=h}};
+  walk(gh,12,N-4,1,8);
+  let o=N;walk(gh,o+10,o+N-8,2,7);walk(ce,o+10,o+N-8,1,6);
+  o=3*N;for(let i=o+12;i<o+N-6;){const w=ri(3,5),h=R()<.35?ri(2,4):ri(6,12);for(let k=0;k<w&&i<o+N-6;k++){gh[i]=h;blk[i++]=1}}
+  o=4*N;let m=9;for(let i=o+10;i<o+N-10;){const d=m<6?1:m>14?-1:R()<.5?1:-1;for(let k=ri(2,5);k--&&i<o+N-10&&m+d>4&&m+d<17;i++){m+=d;gh[i]=m-3;ce[i]=22-m-4}for(let k=ri(4,8);k--&&i<o+N-10;i++){gh[i]=m-3;ce[i]=22-m-4}}
+  for(let c=0;c<6*N-8;c++){const sec=c/N|0,l=c%N;if(l<14||l>N-8||(sec==5&&l>36&&l<62))continue;
+    if(gh[c]==gh[c+1]&&(blk[c]||gh[c]==gh[c+2])&&blk[c]==blk[c+1]&&R()<(sec==4?.5:.62)){
+      const q=R(),k=sec==2?(q<.5?'fuel':'radar'):sec==4?(q<.75?'fuel':'radar'):q<.33?'fuel':q<.82?'rock':'radar';
+      const S={fuel:FUEL,rock:ROCK,radar:RADAR}[k],w=S[0].length;
+      allObjs.push({k,S,x:c*8+(16-w>>1),y:BOT-gh[c]*8-S.length,w,h:S.length,go:R()<.65&&sec!=4?50+R()*130:-1,vy:0});c+=ri(2,sec==2?7:4)}}
+  allObjs.push({k:'base',S:TARGET,x:(5*N+50)*8,y:BOT-16-16,w:32,h:16,go:-1,vy:0});
+}
+const top=x=>{const c=x>>3,a=gh[c],b=gh[c+1];return blk[c]||blk[c+1]?a*8:a*8+(b-a)*(x&7)};
+const roof=x=>{const c=x>>3;return ce[c]*8+(ce[c+1]-ce[c])*(x&7)};
+
+// stanje
+let st='boot',t=0,score=0,lives=4,loop=1,cam=0,sec=0,fuel=100,paused=false,hi=0,nextLife=10000;
+let ship={x:28,y:60},goal={x:28,y:60},shots=[],bombs=[],foes=[],booms=[],cool=0,bcool=0,spawn=0,msg=0,warn=0,hum=0;
+try{hi=+localStorage.getItem('let-hi')||0}catch(e){}
+const saveHi=()=>{if(score>hi){hi=score;try{localStorage.setItem('let-hi',hi)}catch(e){}}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const held={las:0,bom:0},keys={};
+function begin(s){sec=s;cam=s*N*8;objs=allObjs.filter(o=>o.x>=cam+90).map(o=>({...o}));ship={x:28,y:56};goal={x:28,y:56};shots=[];bombs=[];foes=[];booms=[];fuel=100;spawn=.5;msg=1.1;st='play';t=0;border(1)}
+function newGame(){score=0;lives=4;loop=1;nextLife=10000;world(1);begin(0)}
+const add=n=>{score+=n;if(score>=nextLife){nextLife+=10000;lives++;[880,1175,1760].forEach((f,i)=>beep(f,.07,i*.08))}};
+function noise(d=.18,f=500){if(!ac||mute)return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);let v=.07,h=0;for(let i=0;i<n;i++){if(--h<=0){v=-v;h=ac.sampleRate/f*(.3+Math.random()*2)*(1+i/n)}a[i]=v}const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start()}
+function boom(x,y,n=16,c=14){const p=[];for(let i=0;i<n;i++){const a=Math.random()*6.28,v=12+Math.random()*50;p.push([Math.cos(a)*v,Math.sin(a)*v])}booms.push({x,y,p,t:0,c})}
+const PTS={fuel:150,rock:50,radar:100,base:1000,ufo:100};
+function kill(o){o.dead=1;const x=o.x+o.w/2,y=o.y+o.h/2;boom(x,y,o.k=='base'?70:18,o.k=='fuel'?14:10);noise(o.k=='base'?.9:.18,o.k=='base'?160:500);add(o.go==-2?80:PTS[o.k]);
+  if(o.k=='fuel'){fuel=Math.min(100,fuel+20);beep(500,.12,.05,1100)}
+  if(o.k=='base'){st='clear';t=0;add(Math.round(fuel)*10);[523,659,784,1047,784,1047].forEach((f,i)=>beep(f,.12,.7+i*.13))}}
+function die(){lives--;saveHi();st='dead';t=0;boom(cam+ship.x+8,ship.y+4,60,15);noise(.7,220);if(!calm)border(2)}
+const inBox=(x,y,o,g=0)=>x>=o.x-g&&x<o.x+o.w+g&&y>=o.y-g&&y<o.y+o.h+g;
+
+function update(dt){
+  const v=st=='play'?46+loop*5+(sec==2?14:0):0;cam+=v*dt;msg-=dt;
+  for(const b of booms)b.t+=dt;booms=booms.filter(b=>b.t<(b.p.length>30?1.1:.45));
+  if(st!='play')return;
+  const kx=(keys.r?1:0)-(keys.l?1:0),ky=(keys.d?1:0)-(keys.u?1:0);
+  if(kx||ky)steer(kx*105*dt,ky*105*dt);
+  fuel-=dt*3;
+  if(fuel<=0){fuel=0;goal.y=ship.y+60*dt+1}
+  const M=150*dt;ship.x+=Math.max(-M,Math.min(M,goal.x-ship.x));ship.y+=Math.max(-M,Math.min(M,goal.y-ship.y));
+  if(fuel<25&&(warn-=dt)<0){warn=.5;beep(1400,.06)}
+  // paljba
+  cool-=dt;bcool-=dt;
+  if((held.las||keys.f)&&cool<=0&&shots.length<5){cool=.17;shots.push({x:cam+ship.x+16,y:ship.y+5|0});beep(1900,.05,0,700)}
+  if((held.bom||keys.b)&&bcool<=0&&bombs.length<2){bcool=.32;bombs.push({x:cam+ship.x+6,y:ship.y+9,vx:v+42,vy:14});beep(900,.18,0,350)}
+  for(const s of shots){const from=s.x;s.x+=(230+v)*dt;const tg=[...objs,...foes].filter(o=>o.k!='met'&&!o.dead&&o.x<s.x+6&&o.x+o.w>from&&s.y>=o.y-1&&s.y<=o.y+o.h).sort((a,b)=>a.x-b.x)[0];
+    if(tg){kill(tg);s.dead=1}else if(s.x-cam>256||BOT-top(s.x|0)<=s.y||8+roof(s.x|0)>s.y)s.dead=1}
+  for(const b of bombs){b.vy+=120*dt;b.vx=Math.max(v*.9,b.vx-26*dt);b.x+=b.vx*dt;b.y+=b.vy*dt;
+    const o=objs.find(o=>!o.dead&&inBox(b.x+2,b.y+4,o,2));
+    if(o){kill(o);b.dead=1}else if(b.y+4>=BOT-top(b.x|0)){b.dead=1;boom(b.x,b.y,8,14);noise(.08,700)}}
+  // rakete sa zemlje
+  for(const o of objs)if(o.k=='rock'){const sx=o.x-cam;if(o.go>0&&sx<ship.x+o.go&&sx>ship.x-10){o.go=-2;beep(200,.25,0,600)}if(o.go==-2){o.vy=Math.min(78+loop*6,o.vy+110*dt);o.y-=o.vy*dt;if(o.y<8+roof(o.x+4|0))o.dead=1}}
+  // letelice i meteori
+  spawn-=dt;const l=(cam/8)%N;
+  if(spawn<0&&l<N-36&&l>2){
+    if(sec==1){spawn=Math.max(.7,1.5-loop*.12);const c=(cam+264)>>3,a=8+ce[c]*8+18,b=BOT-gh[c]*8-26;foes.push({k:'ufo',S:UFO,x:cam+258,y:0,y0:(a+b)/2+(Math.random()-.5)*(b-a)*.6,w:14,h:6,vx:-22,p:Math.random()*6})}
+    else if(sec==2){spawn=Math.max(.3,.62-loop*.06);foes.push({k:'met',S:METEOR,x:cam+258,y:14+Math.random()*125,w:16,h:8,vx:-75-Math.random()*45})}
+    else spawn=1}
+  for(const f of foes){f.x+=f.vx*dt;if(f.k=='ufo'){f.p+=dt*3;f.y=f.y0+Math.sin(f.p)*13}}
+  const alive=o=>!o.dead&&o.x+o.w>cam-8;objs=objs.filter(alive);foes=foes.filter(alive);shots=shots.filter(s=>!s.dead);bombs=bombs.filter(b=>!b.dead);
+  // sledeća deonica; baza se ponavlja dok je ne pogodiš
+  if(st=='play'){if(sec==5&&cam/8>5*N+N-34){const f=fuel,p={...ship},g={...goal};begin(5);fuel=f;ship=p;goal=g}
+    else{const n=Math.min(5,cam/8/N|0);if(n!=sec){sec=n;msg=1.1;spawn=.8;add(500);[660,880].forEach((f,i)=>beep(f,.07,i*.08))}}}
+}
+
+function drawTitle(){cls();
+  const C=[2,2,6,6,4,5,5];
+  const big=(w,c0,r0)=>[...w].forEach((ch,n)=>{for(let k=0;k<5;k++)for(let q=0;q<7;q++)if(bit(ch,k,q)){const c=c0+n*6+k,r=r0+q;box(c*8,r*8,7,7);attr(c,r,1,1,C[q]+8)}});
+  big('NISKI',2,1);big('LET',2,9);
+  SHIP.forEach((l,j)=>{for(let i=0;i<16;i++)if(l[i]=='#')box(172+i*4,82+j*4,4,4)});attr(21,10,9,5,15);
+  put(ROCK,212,124,10);
+  text('LEVI PALAC: LETI',2,17,7);text('DESNI: LASER I BOMBE',2,18,7);
+  text('REKORD '+String(hi).padStart(5,'0'),-1,20,14);
+}
+function drawGame(){cls();const C=cam|0;
+  for(let c=0;c<32;c++){const s=Math.min(5,((C>>3)+c)/N|0),k=GC[s];for(let r=1;r<23;r++)ink[r*32+c]=k}
+  for(let x=0;x<256;x++){const w=C+x,g=top(w),f=roof(w),city=blk[w>>3];
+    for(let y=BOT-g;y<BOT;y++){const d=y-(BOT-g);if(city?(d>4&&(w&7)>1&&(w&7)<5&&(y&7)>1&&(y&7)<5):(d>3&&((w+y*5)&15)==0))continue;px[y*256+x]=1}
+    for(let y=8;y<8+f;y++)if(!(8+f-y>3&&((w+y*5)&15)==0))px[y*256+x]=1}
+  for(const o of objs)if(o.x<C+256)put(o.S,o.x-C,o.y,{fuel:14,rock:10,radar:13,base:11}[o.k]);
+  for(const f of foes)put(f.S,f.x-C,f.y,f.k=='ufo'?11:14);
+  if(st=='play'){let hit=false;const X=ship.x|0,Y=ship.y|0;SHIP.forEach((l,j)=>{for(let i=0;i<16;i++)if(l[i]=='#'&&px[(Y+j)*256+X+i])hit=true});
+    if(hit)die();}
+  if(st=='play'||st=='clear'){put(SHIP,ship.x,ship.y,15);if(!((t*16|0)%2))box((ship.x|0)-4,(ship.y|0)+4,3,1)}
+  for(let i=0;i<14;i++){const x=(i*83+400-(C*.4|0)%256+512)%256,y=14+(i*47)%100;if(y<BOT-top(C+x)-2&&y>10+roof(C+x))dot(x,y)}
+  for(const s of shots)box(s.x-C,s.y,7,1);
+  for(const b of bombs){const x=b.x-C|0,y=b.y|0;if(y<178){box(x,y,3,4);dot(x+1,y-1)}}
+  for(const b of booms){const r=b.p.length>30?1.1:.45;tint(b.x-C-10|0,b.y-10|0,20,20,(b.t*20|0)%2&&!calm?b.c:14);for(const p of b.p){const x=b.x-C+p[0]*b.t,y=b.y+p[1]*b.t+20*b.t*b.t;if(y>8&&y<182&&b.t<r)box(x,y,2,2)}}
+  px.fill(0,0,2048);px.fill(0,BOT*256);
+  text('BODOVI '+String(score).padStart(5,'0'),1,0,15);text('REKORD '+String(Math.max(hi,score)).padStart(5,'0'),19,0,14);
+  const low=fuel<25;text('GORIVO',1,23,low?10:13);box(64,186,Math.ceil(fuel*.88),4);attr(8,23,11,1,low?10:12);box(152,186,1,4);
+  for(let i=0;i<Math.min(5,lives);i++){const x=172+i*15;box(x,187,9,2);box(x,185,3,2);box(x+9,188,2,1)}attr(21,23,11,1,15);
+  if(st=='play'&&msg>0)panel(NAMES[sec],1);
+  if(st=='clear'&&t>.8)panel('BAZA UNIŠTENA!',4);
+  if(st=='over')panel('KRAJ IGRE',2);
+  if(paused)panel('PAUZA',1);
+}
+function panel(s,p){box(64,80,128,24,0);attr(8,10,16,3,15,p);text(s,-1,11)}
+
+let load=null;
+function startLoad(){audio();if(matchMedia('(prefers-reduced-motion:reduce)').matches){toTitle();return}
+  drawTitle();load={px:px.slice(),ink:ink.slice(),pap:pap.slice()};text('DODIRNI ZA POČETAK',-1,22,15);st='load';t=0;lastB=-1;tapeOn()}
+function toTitle(){tapeOff();st='title';t=0;border(1)}
+let lastB=-1;
+function stripes(){const f=t*12|0;if(f==lastB)return;lastB=f;const pilot=t<1.5;let y=pilot?-(f%8):0,k=0;
+  while(y<96){const h=pilot?4:1+Math.random()*3|0;bx.fillStyle=CSS(pilot?(k%2?2:5):(k%2?1:6));bx.fillRect(0,y,1,h);y+=h;k++}}
+function drawLoad(){cls(7,0);stripes();
+  if(t<1.5){text('NISKI LET',2,2,15);return}
+  const p=(t-1.5)/3.5,n=Math.min(6144,p*1.12*6144|0);
+  for(let i=0;i<n;i++){const third=i>>11,line=i>>8&7,row=i>>5&7,col=i&31,y=third*64+row*8+line,o=y*256+col*8;for(let k=0;k<8;k++)px[o+k]=load.px[o+k]}
+  const a=Math.max(0,Math.min(768,(p-.893)/.107*768|0));for(let i=0;i<a;i++){ink[i]=load.ink[i];pap[i]=load.pap[i]}
+  if(p>=1)toTitle()}
+
+
+const steer=(dx,dy)=>{goal.x=Math.max(8,Math.min(150,goal.x+dx));goal.y=Math.max(9,Math.min(172,goal.y+dy))};
+let last=0;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  if(!paused){t+=dt;if(['play','dead','clear','over'].includes(st))update(dt);
+    if(st=='dead'&&t>1.5){if(lives>0)begin(sec);else{st='over';t=0}}
+    if(st=='clear'&&t>3.2){loop++;world(loop);begin(0)}}
+  if(st=='boot'){cls(0,7);text('NISKI LET',-1,9,0);if((now/500|0)%2)text('DODIRNI EKRAN',-1,12,1);text('OKRENI TELEFON VODORAVNO',-1,20,0);text('ZA NAJVEĆU SLIKU',-1,22,0)}
+  else if(st=='load')drawLoad();
+  else if(st=='title'){drawTitle();if((t*2|0)%2==0)text('DODIRNI ZA POČETAK',-1,22,15)}
+  else drawGame();
+  flush()}
+
+function act(){audio();if(paused){setPause(false);return}
+  if(st=='boot'){if(matchMedia('(pointer:coarse)').matches)goFull();startLoad()}
+  else if(st=='load'){if(t>.4)toTitle()}else if(st=='title'){if(t>.3)newGame()}else if(st=='over'&&t>.7)toTitle()}
+const setPause=p=>{paused=p&&['play','dead','clear'].includes(st)};
+
+let unit=1,lp=null,pid=null,moved=0;
+function size(){const d=devicePixelRatio||1,W=innerWidth,H=innerHeight,f=Math.min(W*d/256,H*d/192),k=f>=2?Math.floor(f):f;unit=k/d;
+  const w=256*unit,h=192*unit;scr.style.width=w+'px';scr.style.height=h+'px';scr.style.left=Math.round((W-w)/2*d)/d+'px';
+  scr.style.top=Math.round((H>W?Math.min((H-h)/2,Math.max(64,(H-h)*.2)):(H-h)/2)*d)/d+'px'}
+addEventListener('resize',size);size();
+
+addEventListener('pointerdown',e=>{if(e.target.closest('button')||pid!==null)return;pid=e.pointerId;lp=[e.clientX,e.clientY];moved=0});
+addEventListener('pointermove',e=>{if(pid!==e.pointerId||paused)return;const dx=e.clientX-lp[0],dy=e.clientY-lp[1];lp=[e.clientX,e.clientY];moved+=Math.abs(dx)+Math.abs(dy);if(st=='play')steer(dx/unit*1.5,dy/unit*1.5)});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===pid)pid=null});
+for(const id of['las','bom']){const b=$(id);let p=null;
+  b.addEventListener('pointerdown',e=>{p=e.pointerId;try{b.setPointerCapture(p)}catch(x){}held[id]=1;b.classList.add('on')});
+  for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,e=>{if(e.pointerId===p){held[id]=0;b.classList.remove('on')}});
+  b.addEventListener('click',()=>{if(st!='play'||paused)act()})}
+addEventListener('click',e=>{if(!e.target.closest('button')&&moved<16&&(st!='play'||paused))act()});
+addEventListener('contextmenu',e=>e.preventDefault());
+const MAP={arrowleft:'l',o:'l',arrowright:'r',p:'r',arrowup:'u',q:'u',arrowdown:'d',a:'d',' ':'f',m:'b',b:'b',enter:'b'};
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k=='escape'||k=='h'){setPause(!paused);return}if((k==' '||k=='enter')&&e.target.closest('button'))return;if(MAP[k]){e.preventDefault();keys[MAP[k]]=1}if((k==' '||k=='enter')&&!e.repeat&&(st!='play'||paused))act()});
+addEventListener('keyup',e=>{const m=MAP[e.key.toLowerCase()];if(m)keys[m]=0});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const k in keys)keys[k]=0;held.las=held.bom=0;pid=null;setPause(true);if(st=='load')toTitle();ac&&ac.suspend()}else ac&&ac.resume()});
+
+async function goFull(){try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}}
+$('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen().catch(()=>{}):goFull()};
+$('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('off',mute);if(mute)tapeOff();else{audio();beep(800)}};
+$('pau').onclick=()=>setPause(!paused);
+if(!document.fullscreenEnabled)$('full').hidden=true;
+border(7);requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
