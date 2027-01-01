@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sr">
+<html lang="sr" data-title-sr="Umesto radija, blog: kako sam supruzi pomogao da od ljubavi prema K-popu napravi medij – Ivan Zeljković" data-title-en="A blog instead of radio: how I helped my wife turn her love of K-pop into media – Ivan Zeljković" data-title-de="Blog statt Radio: wie ich meiner Frau half, aus ihrer Liebe zum K-Pop ein Medium zu machen – Ivan Zeljković" data-title-ar="مدوّنة بدلاً من الإذاعة: كيف ساعدت زوجتي على تحويل حبّها للكيبوب إلى وسيلة إعلامية – إيفان زيلكوفيتش">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +12,15 @@
 <meta property="og:locale" content="sr_RS">
 <link rel="alternate" hreflang="sr" href="https://ivanzeljkovic.com/blog/umesto-radija-blog/">
 <link rel="alternate" hreflang="en" href="https://ivanzeljkovic.com/blog/umesto-radija-blog/en/">
+<link rel="alternate" hreflang="de" href="https://ivanzeljkovic.com/blog/umesto-radija-blog/de/">
+<link rel="alternate" hreflang="ar" href="https://ivanzeljkovic.com/blog/umesto-radija-blog/ar/">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#050608;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif}
 a{color:#E9B949}a:hover{color:#FFD578}
 .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
-.lang-en [data-lang="sr"],.lang-sr [data-lang="en"]{display:none!important}
+.lang-sr [data-lang]:not([data-lang~="sr"]),.lang-en [data-lang]:not([data-lang~="en"]),.lang-de [data-lang]:not([data-lang~="de"]),.lang-ar [data-lang]:not([data-lang~="ar"]){display:none!important}
 header{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
 .logo{font-weight:900;font-size:24px;letter-spacing:.04em;color:#F5F1E8;text-decoration:none}
 .navr{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
@@ -147,6 +149,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
  header.open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 }
 
+/* projekti po grupama */
+a.ans{color:#F5F1E8;text-decoration:none}a.ans:hover{border-color:#E9B949;background:rgba(233,185,73,.18);color:#fff}a.ans.right,a.ans.right:hover{color:#050608;background:#E9B949}
+.g{margin-bottom:44px;scroll-margin-top:30px}.g h3{margin:0 0 16px;font-size:30px;font-weight:900;color:#E9B949}
+.ts{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.g2 .ts{grid-template-columns:repeat(2,minmax(0,1fr))}.g1 .ts{grid-template-columns:minmax(0,1fr)}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}.gg .g1{margin-right:5px}.gg .g2{margin-left:-5px}
+.t{display:flex;align-items:stretch;min-height:112px;background:#0b0d12;border:1px solid #1c1f28;border-radius:18px;overflow:hidden;color:#F5F1E8;text-decoration:none}a.t:hover{border-color:#E9B949;color:#F5F1E8}
+.t img{flex:0 0 146px;width:146px;height:auto;min-height:112px;object-fit:cover;display:block}.tx{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 16px;min-width:0}.t b{font-size:20px;font-weight:900;line-height:1.15}.t .d{font-size:16px;line-height:1.35;color:#D6D0C2}
+@media (max-width:1080px){.ts,.g1 .ts,.g2 .ts{grid-template-columns:repeat(2,minmax(0,1fr))}.gg{display:block}.gg .g{margin-left:0;margin-right:0}}
+@media (max-width:820px){.ts,.g1 .ts,.g2 .ts{grid-template-columns:minmax(0,1fr);gap:12px}.t img{flex-basis:124px;width:124px}.g{margin-bottom:34px}.projects{padding-top:60px;padding-bottom:60px}}
+
 .bl-head{padding-top:30px;padding-bottom:30px}
 .bl-head h1{font-size:clamp(44px,6vw,80px)}
 .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding-bottom:100px}
@@ -183,29 +195,37 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <link rel="apple-touch-icon" href="/icons/iz-apple-touch.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#050608">
+<link rel="stylesheet" href="/lang/lang.css?v=1">
 </head>
-<body class="lang-sr"><header class="wrap" style="width:100%">
+<body class="lang-sr"><script src="/lang/lang.js?v=1"></script><header class="wrap" style="width:100%">
 <a class="logo" href="../../">IVAN ZELJKOVIĆ</a>
 <div class="navr">
 <nav>
-<a href="../../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span></a>
-<div class="dd"><a href="../../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></span><a href="../../milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span></a><a href="../../galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg">AI</span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="../../humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg">Creative Strategist</span><a href="../../creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span></a><a href="../../creative-strategist/#market-entry">Market Entry</a><a href="../../kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a></div></div>
-<a href="../../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span></a>
-<a href="../../blog/">Blog</a>
-</nav>
-<div class="lang" role="group" aria-label="Jezik / Language">
-<button type="button" data-set="sr" class="on">SR</button>
+<div class="lang lang-m" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
 <button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
+</div>
+<a href="../../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span><span data-lang="de">Startseite</span><span data-lang="ar">الرئيسية</span></a>
+<div class="dd"><a href="../../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span><span data-lang="de">Projekte</span><span data-lang="ar">المشاريع</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span><span data-lang="de">Medien</span><span data-lang="ar">الإعلام</span></span><a href="../../milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span><span data-lang="de">Wer wird Millionär?</span><span data-lang="ar">من سيربح المليون؟</span></a><a href="../../galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span><span data-lang="de">Moderator &amp; Speaker</span><span data-lang="ar">مقدّم ومتحدّث</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg"><span data-lang="sr en">AI</span><span data-lang="de">KI</span><span data-lang="ar">الذكاء الاصطناعي</span></span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="../../humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg"><span data-lang="sr en">Creative Strategist</span><span data-lang="de">Kreativstratege</span><span data-lang="ar">الاستراتيجي الإبداعي</span></span><a href="../../creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span><span data-lang="de">Kreativstrategie</span><span data-lang="ar">الاستراتيجية الإبداعية</span></a><a href="../../creative-strategist/#market-entry"><span data-lang="sr en">Market Entry</span><span data-lang="de">Markteintritt</span><span data-lang="ar">دخول السوق</span></a><a href="../../kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span><span data-lang="de">Zone für Gesundheit und Abnehmen</span><span data-lang="ar">منطقة الصحة وإنقاص الوزن</span></a></div></div>
+<a href="../../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span><span data-lang="de">Galerie</span><span data-lang="ar">المعرض</span></a>
+<a href="../../blog/"><span data-lang="sr">Blog</span><span data-lang="en">Blog</span><span data-lang="de">Blog</span><span data-lang="ar">المدوّنة</span></a>
+</nav>
+<div class="lang" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
+<button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
 </div>
 </div>
 <button class="burger" type="button" aria-label="Meni / Menu" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button>
 <script>document.querySelectorAll('header nav a').forEach(function(a){a.addEventListener('click',function(){var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')})})</script>
 </header><script id="stj">(function(){var h=document.querySelector('body>header');function p(){h.classList.remove('sk','fx');var a=h.hasAttribute('data-hero')||getComputedStyle(h).position=='absolute';h.classList.add(a?'fx':'sk')}function s(){h.classList.toggle('scr',window.scrollY>20)}p();s();addEventListener('resize',p);addEventListener('scroll',s,{passive:true})})()</script>
 
-
 <article class="article">
-<div class="date"><span data-lang="sr">13. DECEMBAR 2026.</span><span data-lang="en">13 DECEMBER 2026</span></div>
-<h1><span data-lang="sr">Umesto radija, blog: kako sam supruzi pomogao da od ljubavi prema K-popu napravi medij</span><span data-lang="en">A blog instead of radio: how I helped my wife turn her love of K-pop into media</span></h1>
+<div class="date"><span data-lang="sr">13. DECEMBAR 2026.</span><span data-lang="en">13 DECEMBER 2026</span><span data-lang="de">13. DEZEMBER 2026</span><span data-lang="ar">13 ديسمبر 2026</span></div>
+<h1><span data-lang="sr">Umesto radija, blog: kako sam supruzi pomogao da od ljubavi prema K-popu napravi medij</span><span data-lang="en">A blog instead of radio: how I helped my wife turn her love of K-pop into media</span><span data-lang="de">Blog statt Radio: wie ich meiner Frau half, aus ihrer Liebe zum K-Pop ein Medium zu machen</span><span data-lang="ar">مدوّنة بدلاً من الإذاعة: كيف ساعدت زوجتي على تحويل حبّها للكيبوب إلى وسيلة إعلامية</span></h1>
 <img class="cover" src="../../img/blog-kpop-band.jpg" alt="Ivan Zeljković">
 <div data-lang="sr"><p class="lede">Moja supruga voli sve što je korejsko: K-pop, K-drame, hranu, jezik, celu tu kulturu. Kad mi je jednog dana rekla da želi da pokrene radio i da priča o tome, uradio sam isto što radim sa klijentima kao kreativni strateg. Počeo sam da postavljam pitanja.</p>
 <p>Ironija je u tome što sam ja radijski čovek. Na radiju sam počeo 1992, montirao sam na traku i u duši sam to ostao do danas. Baš zato znam koliko je radio lep medij. Znam i koliko je tradicionalan: frekvencija, oprema, dozvole, program koji mora da teče svaki dan, publika koja sluša usput, u kolima, dok radi nešto drugo.</p>
@@ -230,8 +250,7 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <li><strong>Gde?</strong> Gde ti ljudi već jesu? Tamo idi, ne čekaj da oni dođu kod tebe.</li>
 </ol>
 <p>Kad odgovoriš na ova tri pitanja, format i platforma se skoro uvek sami nameću. A ako je odgovor na prvo pitanje „zato što to volim“, na dobrom si putu.</p>
-<p>A moja supruga? Umesto radija, kreće sa blogom, Instagramom i newsletterom. I priča o onome što voli. 화이팅!</p></div>
-<div data-lang="en"><p class="lede">My wife loves everything Korean: K-pop, K-dramas, the food, the language, the whole culture. When she told me one day that she wanted to start a radio station and talk about it, I did exactly what I do with clients as a creative strategist. I started asking questions.</p>
+<p>A moja supruga? Umesto radija, kreće sa blogom, Instagramom i newsletterom. I priča o onome što voli. 화이팅!</p></div><div data-lang="en"><p class="lede">My wife loves everything Korean: K-pop, K-dramas, the food, the language, the whole culture. When she told me one day that she wanted to start a radio station and talk about it, I did exactly what I do with clients as a creative strategist. I started asking questions.</p>
 <p>The irony is that I'm a radio man. I started in radio in 1992, editing on tape, and at heart I still am one. That's exactly why I know how beautiful radio is. I also know how traditional it is: a frequency, equipment, licences, a schedule that has to run every single day, and an audience that listens on the go, in the car, while doing something else.</p>
 <h2>Where are the people who love what you love?</h2>
 <p>That's the first question I ask anyone starting a media project. K-pop and K-drama fans aren't sitting by the radio waiting for a show to start. They're on their phones. They follow bands on Instagram, watch clips, translate subtitles, run fan pages and write to each other. It's a community that lives online, around the clock.</p>
@@ -254,14 +273,59 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <li><strong>Where?</strong> Where are those people already? Go there instead of waiting for them to come to you.</li>
 </ol>
 <p>Once you've answered these three questions, the format and the platform almost always choose themselves. And if your answer to the first one is "because I love it", you're on the right track.</p>
-<p>And my wife? Instead of radio, she's starting with a blog, Instagram and a newsletter. Talking about what she loves. 화이팅!</p></div>
-<a class="back" href="../../blog/"><span data-lang="sr">← Svi tekstovi</span><span data-lang="en">← All posts</span></a>
+<p>And my wife? Instead of radio, she's starting with a blog, Instagram and a newsletter. Talking about what she loves. 화이팅!</p></div><div data-lang="de"><p class="lede">Meine Frau liebt alles Koreanische: K-Pop, K-Dramen, das Essen, die Sprache, die ganze Kultur. Als sie mir eines Tages sagte, sie wolle ein Radio starten und darüber sprechen, tat ich genau das, was ich als Kreativstratege mit Kunden tue. Ich fing an, Fragen zu stellen.</p>
+<p>Die Ironie dabei: Ich bin ein Radiomensch. 1992 habe ich beim Radio angefangen, auf Band geschnitten, und im Herzen bin ich das bis heute geblieben. Genau deshalb weiß ich, wie schön das Medium Radio ist. Ich weiß auch, wie traditionell es ist: Frequenz, Technik, Lizenzen, ein Programm, das jeden Tag laufen muss, und ein Publikum, das nebenbei zuhört, im Auto oder während es etwas anderes tut.</p>
+<h2>Wo sind die Menschen, die dasselbe lieben wie du?</h2>
+<p>Das ist die erste Frage, die ich jedem stelle, der ein Medium startet. Fans von K-Pop und K-Dramen sitzen nicht neben dem Radio und warten auf den Beginn einer Sendung. Sie sind am Handy. Sie folgen Bands auf Instagram, schauen Clips, übersetzen Untertitel, betreiben Fanseiten und schreiben einander. Es ist eine Community, die online lebt, und das 24 Stunden am Tag.</p>
+<p>Deshalb schlug ich ihr statt Radio einen anderen Weg vor:</p>
+<ul>
+<li><strong>Ein Blog</strong>, so wie dieser hier. Das ist ihr Zuhause im Internet, der Ort, an dem Texte bleiben, an dem Google sie findet und an dem sie ihre eigene Stimme aufbaut.</li>
+<li><strong>Eine Instagram-Seite</strong>. Das ist das Schaufenster: Fotos, Clips, Empfehlungen und der Ort, an dem Menschen sie entdecken.</li>
+<li><strong>Ein Newsletter</strong>. Das ist der direkte Draht zu den Menschen, die ihr ihre Adresse gegeben haben. Kein Algorithmus kann sie ihr wegnehmen.</li>
+</ul>
+<p>Und das Wichtigste: um das, was sie liebt, Menschen zu versammeln. Nicht ins Leere zu sprechen, sondern eine Community von Menschen aufzubauen, die dieselbe Leidenschaft teilen.</p>
+<h2>Mach, was du liebst</h2>
+<p>Das ist für mich die wichtigste Lektion für alle, die in den Medien arbeiten, und zwar aus zwei Gründen.</p>
+<p><strong>Erstens: Medien sind ein Marathon.</strong> Ein Medium baut man nicht in einem Monat auf. Das Publikum wächst langsam, das Vertrauen noch langsamer. Wer in kurzen Strecken denkt, gibt nach drei Monaten auf, genau dann, wenn sich etwas zu bewegen beginnt.</p>
+<p><strong>Zweitens: Du hältst nur durch, wenn du liebst, was du tust.</strong> Wenn du über etwas schreibst, das dich wirklich begeistert, fällt dir der zehnte Text leichter als der erste, und der hundertste ist eine Freude. Wenn du etwas nur tust, weil du glaubst, es tun zu müssen, gibst du nach dem zehnten auf.</p>
+<p>Das habe ich auch an mir selbst gesehen. Nach mehr als 30 Jahren in Radio, Fernsehen und digitalen Medien bin ich immer bei dem am längsten geblieben, was ich geliebt habe. Die Zone für Gesundheit und Abnehmen entstand aus meiner persönlichen Geschichte, die Podcast-Studios aus der Liebe zum Gespräch und diese Website aus dem Wunsch, ein für alle Mal die Frage zu beantworten, was ich eigentlich genau mache.</p>
+<h2>Drei Fragen, bevor du dein eigenes Medium startest</h2>
+<ol>
+<li><strong>Warum?</strong> Was willst du erreichen, und was treibt dich an?</li>
+<li><strong>Für wen?</strong> Wer sind die Menschen, an die du dich wendest, und was lieben sie?</li>
+<li><strong>Wo?</strong> Wo sind diese Menschen schon? Geh dorthin, warte nicht, bis sie zu dir kommen.</li>
+</ol>
+<p>Wenn du diese drei Fragen beantwortet hast, ergeben sich Format und Plattform fast immer von selbst. Und wenn die Antwort auf die erste Frage „weil ich es liebe“ lautet, bist du auf einem guten Weg.</p>
+<p>Und meine Frau? Statt mit Radio startet sie mit Blog, Instagram und Newsletter. Und spricht über das, was sie liebt. 화이팅!</p></div><div data-lang="ar"><p class="lede">زوجتي تحب كل ما هو كوري: الكيبوب والدراما والطعام واللغة وتلك الثقافة كلها. وحين قالت لي ذات يوم إنها تريد أن تطلق إذاعة وتتحدث عن ذلك، فعلت ما أفعله مع عملائي بصفتي استراتيجياً إبداعياً. بدأت أطرح الأسئلة.</p>
+<p>المفارقة أنني ابن الإذاعة. بدأت فيها عام 1992، وكنت أُمنتج على الشريط، وما زلت كذلك في أعماقي حتى اليوم. ولهذا بالذات أعرف كم هي وسيلة جميلة. وأعرف أيضاً كم هي تقليدية: تردّد ومعدّات وتراخيص وبرنامج يجب أن يستمر كل يوم، وجمهور يستمع على الهامش، في السيارة أو أثناء قيامه بشيء آخر.</p>
+<h2>أين هم الذين يحبون ما تحب؟</h2>
+<p>هذا أول سؤال أطرحه على كل من يطلق وسيلة إعلامية. محبّو الكيبوب والدراما الكورية لا يجلسون بجانب المذياع بانتظار موعد البرنامج. إنهم على الهاتف. يتابعون الفرق على إنستغرام، ويشاهدون المقاطع، ويترجمون النصوص، وينشئون صفحات للمعجبين، ويتراسلون. إنه مجتمع يعيش على الإنترنت على مدار الساعة.</p>
+<p>لذلك اقترحت عليها طريقاً آخر بدلاً من الإذاعة:</p>
+<ul>
+<li><strong>مدوّنة</strong> مثل مدوّنتي هذه. إنها بيتها على الإنترنت، المكان الذي تبقى فيه النصوص، ويجدها فيه Google، وتبني فيه صوتها الخاص.</li>
+<li><strong>صفحة على إنستغرام</strong>. إنها واجهة العرض: صور ومقاطع وتوصيات، والمكان الذي يكتشفها فيه الناس.</li>
+<li><strong>نشرة بريدية</strong>. إنها الخط المباشر مع من أعطوها عناوينهم. ولا تستطيع أي خوارزمية أن تأخذهم منها.</li>
+</ul>
+<p>والأهم: أن تجمع الناس حول ما تحب. لا أن تتحدث في الفراغ، بل أن تبني مجتمعاً من أشخاص يشاركونها الشغف نفسه.</p>
+<h2>افعل ما تحب</h2>
+<p>هذا في نظري هو الدرس الأهم لكل من يعمل في الإعلام، ولسببين.</p>
+<p><strong>الأول: الإعلام ماراثون.</strong> لا تُبنى وسيلة إعلامية في شهر. الجمهور ينمو ببطء، والثقة أبطأ منه. ومن يفكّر بالمسافات القصيرة يستسلم بعد ثلاثة أشهر، في اللحظة التي تبدأ فيها الأمور بالتحرّك.</p>
+<p><strong>الثاني: لن تستمر إلا إذا أحببت ما تفعل.</strong> حين تكتب عن شيء يشعل حماسك حقاً، يكون النص العاشر أسهل من الأول، والنص المئة متعة. وحين تفعل شيئاً لأنك تظن فقط أن عليك فعله، تستسلم بعد العاشر.</p>
+<p>رأيت ذلك في نفسي أيضاً. بعد أكثر من 30 عاماً في الإذاعة والتلفزيون والإعلام الرقمي، كنت دائماً أستمر أطول فيما أحببته. وُلدت منطقة الصحة وإنقاص الوزن من قصتي الشخصية، واستوديوهات البودكاست من حبي للحوار، وهذا الموقع من رغبتي في أن أجيب مرة واحدة وإلى الأبد عن سؤال: ماذا أعمل بالضبط؟</p>
+<h2>ثلاثة أسئلة قبل أن تطلق وسيلتك الإعلامية</h2>
+<ol>
+<li><strong>لماذا؟</strong> ماذا تريد أن تحقق وما الذي يحرّكك؟</li>
+<li><strong>لمن؟</strong> من هم الذين تخاطبهم وماذا يحبون؟</li>
+<li><strong>أين؟</strong> أين يوجد هؤلاء الناس الآن؟ اذهب إليهم، ولا تنتظر أن يأتوا إليك.</li>
+</ol>
+<p>حين تجيب عن هذه الأسئلة الثلاثة، يفرض القالب والمنصة نفسيهما دائماً تقريباً. وإذا كان جوابك عن السؤال الأول «لأنني أحب ذلك»، فأنت على الطريق الصحيح.</p>
+<p>وزوجتي؟ بدلاً من الإذاعة، تبدأ بمدوّنة وإنستغرام ونشرة بريدية. وتتحدث عمّا تحب. 화이팅!</p></div>
+<a class="back" href="../../blog/"><span data-lang="sr">← Svi tekstovi</span><span data-lang="en">← All posts</span><span data-lang="de">← Alle Beiträge</span><span data-lang="ar">→ كل المقالات</span></a>
 </article>
-<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></div>
+<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span><span data-lang="de">Nach oben</span><span data-lang="ar">إلى الأعلى</span></a></div>
 <footer class="wrap">
 <div>© 2026 Ivan Zeljković · ivanzeljkovic.com</div>
-<div class="fmail">hey@ivanzeljkovic.com</div><div>Dubai · Beograd</div>
+<div class="fmail">hey@ivanzeljkovic.com</div><div><span data-lang="sr en">Dubai · Beograd</span><span data-lang="de">Dubai · Belgrad</span><span data-lang="ar">دبي · بلغراد</span></div>
 </footer>
-<script>document.querySelectorAll('header nav a').forEach(function(a){a.addEventListener('click',function(){var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')})})</script>
 </body>
 </html>

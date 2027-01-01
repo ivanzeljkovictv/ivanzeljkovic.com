@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-title-sr="Blog – Ivan Zeljković" data-title-en="Blog – Ivan Zeljković" data-title-de="Blog – Ivan Zeljković" data-title-ar="المدوّنة – إيفان زيلكوفيتش">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +12,15 @@
 <meta property="og:locale" content="en_US">
 <link rel="alternate" hreflang="sr" href="https://ivanzeljkovic.com/blog/">
 <link rel="alternate" hreflang="en" href="https://ivanzeljkovic.com/blog/en/">
+<link rel="alternate" hreflang="de" href="https://ivanzeljkovic.com/blog/de/">
+<link rel="alternate" hreflang="ar" href="https://ivanzeljkovic.com/blog/ar/">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#050608;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif}
 a{color:#E9B949}a:hover{color:#FFD578}
 .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
-.lang-en [data-lang="sr"],.lang-sr [data-lang="en"]{display:none!important}
+.lang-sr [data-lang]:not([data-lang~="sr"]),.lang-en [data-lang]:not([data-lang~="en"]),.lang-de [data-lang]:not([data-lang~="de"]),.lang-ar [data-lang]:not([data-lang~="ar"]){display:none!important}
 header{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
 .logo{font-weight:900;font-size:24px;letter-spacing:.04em;color:#F5F1E8;text-decoration:none}
 .navr{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
@@ -147,6 +149,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
  header.open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 }
 
+/* projekti po grupama */
+a.ans{color:#F5F1E8;text-decoration:none}a.ans:hover{border-color:#E9B949;background:rgba(233,185,73,.18);color:#fff}a.ans.right,a.ans.right:hover{color:#050608;background:#E9B949}
+.g{margin-bottom:44px;scroll-margin-top:30px}.g h3{margin:0 0 16px;font-size:30px;font-weight:900;color:#E9B949}
+.ts{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.g2 .ts{grid-template-columns:repeat(2,minmax(0,1fr))}.g1 .ts{grid-template-columns:minmax(0,1fr)}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}.gg .g1{margin-right:5px}.gg .g2{margin-left:-5px}
+.t{display:flex;align-items:stretch;min-height:112px;background:#0b0d12;border:1px solid #1c1f28;border-radius:18px;overflow:hidden;color:#F5F1E8;text-decoration:none}a.t:hover{border-color:#E9B949;color:#F5F1E8}
+.t img{flex:0 0 146px;width:146px;height:auto;min-height:112px;object-fit:cover;display:block}.tx{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 16px;min-width:0}.t b{font-size:20px;font-weight:900;line-height:1.15}.t .d{font-size:16px;line-height:1.35;color:#D6D0C2}
+@media (max-width:1080px){.ts,.g1 .ts,.g2 .ts{grid-template-columns:repeat(2,minmax(0,1fr))}.gg{display:block}.gg .g{margin-left:0;margin-right:0}}
+@media (max-width:820px){.ts,.g1 .ts,.g2 .ts{grid-template-columns:minmax(0,1fr);gap:12px}.t img{flex-basis:124px;width:124px}.g{margin-bottom:34px}.projects{padding-top:60px;padding-bottom:60px}}
+
 .bl-head{padding-top:30px;padding-bottom:30px}
 .bl-head h1{font-size:clamp(44px,6vw,80px)}
 .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding-bottom:100px}
@@ -183,45 +195,52 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <link rel="apple-touch-icon" href="/icons/iz-apple-touch.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#050608">
+<link rel="stylesheet" href="/lang/lang.css?v=1">
 </head>
-<body class="lang-en"><header class="wrap" style="width:100%">
+<body class="lang-en" data-force="en"><script src="/lang/lang.js?v=1"></script><header class="wrap" style="width:100%">
 <a class="logo" href="../../">IVAN ZELJKOVIĆ</a>
 <div class="navr">
 <nav>
-<a href="../../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span></a>
-<div class="dd"><a href="../../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></span><a href="../../milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span></a><a href="../../galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg">AI</span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="../../humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg">Creative Strategist</span><a href="../../creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span></a><a href="../../creative-strategist/#market-entry">Market Entry</a><a href="../../kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a></div></div>
-<a href="../../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span></a>
-<a href="../../blog/">Blog</a>
-</nav>
-<div class="lang" role="group" aria-label="Jezik / Language">
-<button type="button" data-set="sr" class="on">SR</button>
+<div class="lang lang-m" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
 <button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
+</div>
+<a href="../../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span><span data-lang="de">Startseite</span><span data-lang="ar">الرئيسية</span></a>
+<div class="dd"><a href="../../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span><span data-lang="de">Projekte</span><span data-lang="ar">المشاريع</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span><span data-lang="de">Medien</span><span data-lang="ar">الإعلام</span></span><a href="../../milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span><span data-lang="de">Wer wird Millionär?</span><span data-lang="ar">من سيربح المليون؟</span></a><a href="../../galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span><span data-lang="de">Moderator &amp; Speaker</span><span data-lang="ar">مقدّم ومتحدّث</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg"><span data-lang="sr en">AI</span><span data-lang="de">KI</span><span data-lang="ar">الذكاء الاصطناعي</span></span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="../../humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg"><span data-lang="sr en">Creative Strategist</span><span data-lang="de">Kreativstratege</span><span data-lang="ar">الاستراتيجي الإبداعي</span></span><a href="../../creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span><span data-lang="de">Kreativstrategie</span><span data-lang="ar">الاستراتيجية الإبداعية</span></a><a href="../../creative-strategist/#market-entry"><span data-lang="sr en">Market Entry</span><span data-lang="de">Markteintritt</span><span data-lang="ar">دخول السوق</span></a><a href="../../kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span><span data-lang="de">Zone für Gesundheit und Abnehmen</span><span data-lang="ar">منطقة الصحة وإنقاص الوزن</span></a></div></div>
+<a href="../../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span><span data-lang="de">Galerie</span><span data-lang="ar">المعرض</span></a>
+<a href="../../blog/"><span data-lang="sr">Blog</span><span data-lang="en">Blog</span><span data-lang="de">Blog</span><span data-lang="ar">المدوّنة</span></a>
+</nav>
+<div class="lang" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
+<button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
 </div>
 </div>
 <button class="burger" type="button" aria-label="Meni / Menu" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button>
 <script>document.querySelectorAll('header nav a').forEach(function(a){a.addEventListener('click',function(){var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')})})</script>
 </header><script id="stj">(function(){var h=document.querySelector('body>header');function p(){h.classList.remove('sk','fx');var a=h.hasAttribute('data-hero')||getComputedStyle(h).position=='absolute';h.classList.add(a?'fx':'sk')}function s(){h.classList.toggle('scr',window.scrollY>20)}p();s();addEventListener('resize',p);addEventListener('scroll',s,{passive:true})})()</script>
-<script>try{localStorage.setItem('lang','en')}catch(e){}</script>
 
 <section class="bl-head wrap">
-<div class="kicker">BLOG</div>
-<h1><span data-lang="sr">Priče, ideje, iskustva</span><span data-lang="en">Stories, ideas, experience</span></h1>
+<div class="kicker"><span data-lang="sr">BLOG</span><span data-lang="en">BLOG</span><span data-lang="de">BLOG</span><span data-lang="ar">المدوّنة</span></div>
+<h1><span data-lang="sr">Priče, ideje, iskustva</span><span data-lang="en">Stories, ideas, experience</span><span data-lang="de">Geschichten, Ideen, Erfahrungen</span><span data-lang="ar">قصص وأفكار وتجارب</span></h1>
 </section>
 <section class="wrap"><div class="posts"><a class="post-card" href="../umesto-radija-blog/en/"><img src="../../img/blog-kpop-band.jpg" alt="" loading="lazy"><div class="in">
-<div class="date"><span data-lang="sr">13. DECEMBAR 2026.</span><span data-lang="en">13 DECEMBER 2026</span></div>
-<h2><span data-lang="sr">Umesto radija, blog: kako sam supruzi pomogao da od ljubavi prema K-popu napravi medij</span><span data-lang="en">A blog instead of radio: how I helped my wife turn her love of K-pop into media</span></h2>
-<p><span data-lang="sr">Supruga je htela da pokrene radio o korejskoj kulturi. Kao kreativni strateg, predložio sam joj blog, Instagram i newsletter. I jednu lekciju za sve u medijima: radi ono što voliš.</span><span data-lang="en">My wife wanted to launch a radio show about Korean culture. As a creative strategist, I suggested a blog, Instagram and a newsletter. Plus one lesson for everyone in media: do what you love.</span></p></div></a><a class="post-card" href="../prvi-video-montiran-u-ai/en/"><img src="../../img/evans-4.jpg" alt="" loading="lazy"><div class="in">
-<div class="date"><span data-lang="sr">8. DECEMBAR 2026.</span><span data-lang="en">8 DECEMBER 2026</span></div>
-<h2><span data-lang="sr">Klijent je iz prve odobrio video koji je montirao AI</span><span data-lang="en">A client approved an AI-edited video on the first pass</span></h2>
-<p><span data-lang="sr">Expand North Star, prvi dan, haos. Umesto da čekam montažera, dao sam Claude-u da izmontira video. Posle devet internih verzija, klijent ga je odobrio iz prve.</span><span data-lang="en">Expand North Star, day one, chaos. Instead of waiting for the editor, I had Claude edit the video. After nine internal versions, the client approved it on the first pass.</span></p></div></a><a class="post-card" href="../cime-se-ja-zapravo-bavim/en/"><img src="../../img/milioner-2026-1.jpg" alt="" loading="lazy"><div class="in">
-<div class="date"><span data-lang="sr">5. DECEMBAR 2026.</span><span data-lang="en">5 DECEMBER 2026</span></div>
-<h2><span data-lang="sr">Čime se ja, zapravo, bavim?</span><span data-lang="en">So what exactly do I do?</span></h2>
-<p><span data-lang="sr">Trideset godina, tri ere i jedan odgovor: sve navedeno. Od Milionera, preko Microsofta i GITEX-a, do AI redakcije.</span><span data-lang="en">Thirty years, three eras and one answer: all of the above. From Millionaire to Microsoft and GITEX, all the way to an AI newsroom.</span></p></div></a></div></section>
-<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></div>
+<div class="date"><span data-lang="sr">13. DECEMBAR 2026.</span><span data-lang="en">13 DECEMBER 2026</span><span data-lang="de">13. DEZEMBER 2026</span><span data-lang="ar">13 ديسمبر 2026</span></div>
+<h2><span data-lang="sr">Umesto radija, blog: kako sam supruzi pomogao da od ljubavi prema K-popu napravi medij</span><span data-lang="en">A blog instead of radio: how I helped my wife turn her love of K-pop into media</span><span data-lang="de">Blog statt Radio: wie ich meiner Frau half, aus ihrer Liebe zum K-Pop ein Medium zu machen</span><span data-lang="ar">مدوّنة بدلاً من الإذاعة: كيف ساعدت زوجتي على تحويل حبّها للكيبوب إلى وسيلة إعلامية</span></h2>
+<p><span data-lang="sr">Supruga je htela da pokrene radio o korejskoj kulturi. Kao kreativni strateg, predložio sam joj blog, Instagram i newsletter. I jednu lekciju za sve u medijima: radi ono što voliš.</span><span data-lang="en">My wife wanted to launch a radio show about Korean culture. As a creative strategist, I suggested a blog, Instagram and a newsletter. Plus one lesson for everyone in media: do what you love.</span><span data-lang="de">Meine Frau wollte ein Radio über koreanische Kultur starten. Als Kreativstratege schlug ich ihr Blog, Instagram und Newsletter vor. Und eine Lektion für alle in den Medien: Mach, was du liebst.</span><span data-lang="ar">أرادت زوجتي إطلاق إذاعة عن الثقافة الكورية. وبصفتي استراتيجياً إبداعياً، اقترحت عليها مدوّنة وإنستغرام ونشرة بريدية. ومعها درس لكل من يعمل في الإعلام: افعل ما تحب.</span></p></div></a><a class="post-card" href="../prvi-video-montiran-u-ai/en/"><img src="../../img/evans-4.jpg" alt="" loading="lazy"><div class="in">
+<div class="date"><span data-lang="sr">8. DECEMBAR 2026.</span><span data-lang="en">8 DECEMBER 2026</span><span data-lang="de">8. DEZEMBER 2026</span><span data-lang="ar">8 ديسمبر 2026</span></div>
+<h2><span data-lang="sr">Klijent je iz prve odobrio video koji je montirao AI</span><span data-lang="en">A client approved an AI-edited video on the first pass</span><span data-lang="de">Der Kunde hat ein von KI geschnittenes Video auf Anhieb freigegeben</span><span data-lang="ar">العميل اعتمد من المرة الأولى فيديو مونتاجه بالذكاء الاصطناعي</span></h2>
+<p><span data-lang="sr">Expand North Star, prvi dan, haos. Umesto da čekam montažera, dao sam Claude-u da izmontira video. Posle devet internih verzija, klijent ga je odobrio iz prve.</span><span data-lang="en">Expand North Star, day one, chaos. Instead of waiting for the editor, I had Claude edit the video. After nine internal versions, the client approved it on the first pass.</span><span data-lang="de">Expand North Star, erster Tag, Chaos. Statt auf den Cutter zu warten, habe ich Claude das Video schneiden lassen. Nach neun internen Versionen gab der Kunde es auf Anhieb frei.</span><span data-lang="ar">Expand North Star، اليوم الأول، فوضى. بدلاً من انتظار المونتير، تركت Claude يقوم بمونتاج الفيديو. وبعد تسع نسخ داخلية، اعتمده العميل من المرة الأولى.</span></p></div></a><a class="post-card" href="../cime-se-ja-zapravo-bavim/en/"><img src="../../img/milioner-2026-1.jpg" alt="" loading="lazy"><div class="in">
+<div class="date"><span data-lang="sr">5. DECEMBAR 2026.</span><span data-lang="en">5 DECEMBER 2026</span><span data-lang="de">5. DEZEMBER 2026</span><span data-lang="ar">5 ديسمبر 2026</span></div>
+<h2><span data-lang="sr">Čime se ja, zapravo, bavim?</span><span data-lang="en">So what exactly do I do?</span><span data-lang="de">Was mache ich eigentlich genau?</span><span data-lang="ar">ماذا أعمل بالضبط؟</span></h2>
+<p><span data-lang="sr">Trideset godina, tri ere i jedan odgovor: sve navedeno. Od Milionera, preko Microsofta i GITEX-a, do AI redakcije.</span><span data-lang="en">Thirty years, three eras and one answer: all of the above. From Millionaire to Microsoft and GITEX, all the way to an AI newsroom.</span><span data-lang="de">Dreißig Jahre, drei Ären und eine Antwort: alles davon. Von „Wer wird Millionär?“ über Microsoft und GITEX bis zur KI-Redaktion.</span><span data-lang="ar">ثلاثون عاماً وثلاث حقب وإجابة واحدة: كل ما سبق. من «من سيربح المليون؟» مروراً بـ Microsoft وGITEX، وصولاً إلى غرفة أخبار بالذكاء الاصطناعي.</span></p></div></a></div></section>
+<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span><span data-lang="de">Nach oben</span><span data-lang="ar">إلى الأعلى</span></a></div>
 <footer class="wrap">
 <div>© 2026 Ivan Zeljković · ivanzeljkovic.com</div>
-<div class="fmail">hey@ivanzeljkovic.com</div><div>Dubai · Beograd</div>
+<div class="fmail">hey@ivanzeljkovic.com</div><div><span data-lang="sr en">Dubai · Beograd</span><span data-lang="de">Dubai · Belgrad</span><span data-lang="ar">دبي · بلغراد</span></div>
 </footer>
-<script>document.querySelectorAll('header nav a').forEach(function(a){a.addEventListener('click',function(){var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')})})</script>
 </body>
 </html>

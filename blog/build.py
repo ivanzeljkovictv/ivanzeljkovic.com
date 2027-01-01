@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 """Blog generator for ivanzeljkovic.com.
 
-Pattern: one JSON file per post in blog/_src/ (slug, date, image, sr{title,excerpt,body}, en{...}).
-Run `python3 blog/build.py` from the repo root: it writes blog/index.html and blog/<slug>/index.html,
-reusing the main site's styles, header and SR/EN switch.
+Pattern: one JSON file per post in blog/_src/ (slug, date, image, sr{title,excerpt,body}, en{...}, de{...}, ar{...}).
+Run `python3 blog/build.py` from the repo root: it writes blog/index.html and blog/<slug>/index.html (Serbian),
+plus en/, de/ and ar/ next to each, reusing the main page's styles, menu, language switch and scripts.
 """
 import json, re, glob, os, html, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 main = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-STYLE = re.search(r'<style>.*?</style>', main, re.S).group(0)
-SCRIPT = re.search(r'<script>.*?</script>', main, re.S).group(0)
-ICON = re.search(r'<link rel="icon"[^>]*>', main).group(0)
-
+LANGS = ('sr', 'en', 'de', 'ar')
 EXTRA = '''
 .bl-head{padding-top:30px;padding-bottom:30px}
 .bl-head h1{font-size:clamp(44px,6vw,80px)}
@@ -34,108 +31,128 @@ EXTRA = '''
 .back{display:inline-block;margin-top:40px;font-weight:900}
 @media (max-width:820px){header.wrap{position:relative}nav{display:flex!important;gap:16px;font-size:15px}.article p{font-size:18px}}
 '''
-STYLE = STYLE.replace('</style>', EXTRA + '</style>')
-
-FORCE_EN = "<script>try{localStorage.setItem('lang','en')}catch(e){}</script>"
+# Everything the main page has in <head> from its first <style> on (styles, icons, manifest, lang.css)
+HEAD = main[main.index('<style>'):main.index('</head>')].replace('</style>', EXTRA + '</style>', 1)
+LANGJS = re.search(r'<script src="/lang/lang\.js[^>]*></script>', main).group(0)
+LANG_MOBILE = re.search(r'<div class="lang lang-m".*?</div>', main, re.S).group(0)
+LANG = re.search(r'<div class="lang" .*?</div>', main, re.S).group(0)
+PROJECTS = re.search(r'<div class="dd">.*?</div></div>', main, re.S).group(0)
+AFTER_NAV = main[main.index('<button class="burger"'):main.index('<section class="hero"')].rstrip()
+BACK_TO_TOP = re.search(r'<div [^>]*><a class="totop".*?</a></div>', main, re.S).group(0)
+CITIES = re.search(r'<footer.*?<div>(<span.*?)</div>\s*</footer>', main, re.S).group(1)
 
 MONTHS = {'sr': ['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'],
-          'en': ['January','February','March','April','May','June','July','August','September','October','November','December']}
+          'en': ['January','February','March','April','May','June','July','August','September','October','November','December'],
+          'de': ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+          'ar': ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']}
+LOCALE = {'sr': 'sr_RS', 'en': 'en_US', 'de': 'de_DE', 'ar': 'ar_AE'}
+NAME = {'sr': 'Ivan Zeljković', 'en': 'Ivan Zeljković', 'de': 'Ivan Zeljković', 'ar': 'إيفان زيلكوفيتش'}
+BLOG = {'sr': 'Blog', 'en': 'Blog', 'de': 'Blog', 'ar': 'المدوّنة'}
+DESC = {'sr': 'Blog Ivana Zeljkovića: mediji, AI, kreativna strategija.',
+        'en': "Ivan Zeljković's blog: media, AI and creative strategy.",
+        'de': 'Der Blog von Ivan Zeljković: Medien, KI und Kreativstrategie.',
+        'ar': 'مدوّنة إيفان زيلكوفيتش: الإعلام والذكاء الاصطناعي والاستراتيجية الإبداعية.'}
+
+def sub(l):
+    """URL folder of a language: Serbian is the root, the others have their own."""
+    return '' if l == 'sr' else l + '/'
 
 def fdate(d, l):
     d = datetime.date.fromisoformat(d)
-    return f"{d.day}. {MONTHS['sr'][d.month-1]} {d.year}." if l == 'sr' else f"{d.day} {MONTHS['en'][d.month-1]} {d.year}"
+    m = MONTHS[l][d.month-1]
+    return {'sr': f'{d.day}. {m} {d.year}.', 'de': f'{d.day}. {m} {d.year}'}.get(l, f'{d.day} {m} {d.year}')
 
-def both(sr, en, tag='span'):
-    return f'<{tag} data-lang="sr">{sr}</{tag}><{tag} data-lang="en">{en}</{tag}>'
+def ml(t, tag='span'):
+    return ''.join(f'<{tag} data-lang="{l}">{t[l]}</{tag}>' for l in LANGS)
 
-def page(title, desc, img, url, up, body, lang='sr', alt=None):
+def words(sr, en, de, ar):
+    return ml(dict(sr=sr, en=en, de=de, ar=ar))
+
+def page(titles, desc, img, path, up, body, lang):
+    esc = html.escape
+    menu = re.sub(r'href="(?!https?:)', f'href="{up}', PROJECTS)
+    alt = '\n'.join(f'<link rel="alternate" hreflang="{l}" href="https://ivanzeljkovic.com/{path}{sub(l)}">' for l in LANGS)
+    tattr = ' '.join(f'data-title-{l}="{esc(titles[l])}"' for l in LANGS)
+    force = '' if lang == 'sr' else f' data-force="{lang}"'
     return f'''<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}"{' dir="rtl"' if lang == 'ar' else ''} {tattr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(desc)}">
-<meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}">
+<title>{esc(titles[lang])}</title>
+<meta name="description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(titles[lang])}">
+<meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="https://ivanzeljkovic.com/img/{img}">
-<meta property="og:url" content="https://ivanzeljkovic.com/{url}">
-<meta property="og:locale" content="{'en_US' if lang=='en' else 'sr_RS'}">
-{alt or ''}
-{ICON}
-{STYLE}
-</head>
-<body class="lang-{lang}">
-{FORCE_EN if lang=='en' else ''}
-<header class="wrap" style="width:100%">
+<meta property="og:url" content="https://ivanzeljkovic.com/{path}{sub(lang)}">
+<meta property="og:locale" content="{LOCALE[lang]}">
+{alt}
+{HEAD}</head>
+<body class="lang-{lang}"{force}>{LANGJS}<header class="wrap" style="width:100%">
 <a class="logo" href="{up}">IVAN ZELJKOVIĆ</a>
 <div class="navr">
 <nav>
-<a href="{up}">{both('Početna','Home')}</a>
-<div class="dd"><a href="{up}#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a><a href="{up}kviz/">Quizstorming</a><a href="{up}humans-in-the-ai-loop/">Humans in the AI Loop</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a></div></div>
-<a href="{up}galerija/">{both('Galerija','Gallery')}</a>
-<a href="{up}blog/">Blog</a>
+{LANG_MOBILE}
+<a href="{up}">{words('Početna', 'Home', 'Startseite', 'الرئيسية')}</a>
+{menu}
+<a href="{up}galerija/">{words('Galerija', 'Gallery', 'Galerie', 'المعرض')}</a>
+<a href="{up}blog/">{ml(BLOG)}</a>
 </nav>
-<div class="lang" role="group" aria-label="Jezik / Language">
-<button type="button" data-set="sr" class="on">SR</button>
-<button type="button" data-set="en">EN</button>
+{LANG}
 </div>
-</div>
-<button class="burger" type="button" aria-label="Meni / Menu" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button>
-<script>document.querySelectorAll('header nav a').forEach(function(a){{a.addEventListener('click',function(){{var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')}})}})</script>
-</header>
+{AFTER_NAV}
+
 {body}
-<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></div>
+{BACK_TO_TOP}
 <footer class="wrap">
 <div>© 2026 Ivan Zeljković · ivanzeljkovic.com</div>
-<div>Dubai · Beograd</div>
+<div class="fmail">hey@ivanzeljkovic.com</div><div>{CITIES}</div>
 </footer>
-{SCRIPT}
 </body>
 </html>
 '''
 
+def write(path, text):
+    d = os.path.join(ROOT, path)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(text)
+
 posts = [json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(ROOT, 'blog/_src/*.json'))]
 posts.sort(key=lambda p: p['date'], reverse=True)
 
-def hreflang(path):
-    u='https://ivanzeljkovic.com/'+path
-    return f'<link rel="alternate" hreflang="sr" href="{u}">\n<link rel="alternate" hreflang="en" href="{u}en/">'
+def field(p, k):
+    return {l: p[l][k] for l in LANGS}
+
+def date(p):
+    return ml({l: fdate(p['date'], l).upper() for l in LANGS})
 
 for p in posts:
-    sr, en = p['sr'], p['en']
-    for lang in ('sr', 'en'):
+    path = f"blog/{p['slug']}/"
+    for lang in LANGS:
         up = '../../' if lang == 'sr' else '../../../'
         body = f'''<article class="article">
-<div class="date">{both(fdate(p['date'],'sr').upper(), fdate(p['date'],'en').upper())}</div>
-<h1>{both(sr['title'], en['title'])}</h1>
+<div class="date">{date(p)}</div>
+<h1>{ml(field(p, 'title'))}</h1>
 <img class="cover" src="{up}img/{p['image']}" alt="Ivan Zeljković">
-<div data-lang="sr">{sr['body']}</div>
-<div data-lang="en">{en['body']}</div>
-<a class="back" href="{up}blog/{'' if lang=='sr' else 'en/'}">{both('← Svi tekstovi','← All posts')}</a>
+{ml(field(p, 'body'), 'div')}
+<a class="back" href="{up}blog/{sub(lang)}">{words('← Svi tekstovi', '← All posts', '← Alle Beiträge', '→ كل المقالات')}</a>
 </article>'''
-        d = os.path.join(ROOT, 'blog', p['slug'], '' if lang == 'sr' else 'en')
-        os.makedirs(d, exist_ok=True)
-        t = p[lang]
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
-            page(f"{t['title']} – Ivan Zeljković", t['excerpt'], p['image'],
-                 f"blog/{p['slug']}/" + ('' if lang == 'sr' else 'en/'), up, body, lang, hreflang(f"blog/{p['slug']}/")))
+        titles = {l: f"{p[l]['title']} – {NAME[l]}" for l in LANGS}
+        write(path + sub(lang), page(titles, p[lang]['excerpt'], p['image'], path, up, body, lang))
 
-for lang in ('sr', 'en'):
+for lang in LANGS:
     up = '../' if lang == 'sr' else '../../'
     pre = '' if lang == 'sr' else '../'
-    cards = ''.join(f'''<a class="post-card" href="{pre}{p['slug']}/{'' if lang=='sr' else 'en/'}"><img src="{up}img/{p['image']}" alt="" loading="lazy"><div class="in">
-<div class="date">{both(fdate(p['date'],'sr').upper(), fdate(p['date'],'en').upper())}</div>
-<h2>{both(p['sr']['title'], p['en']['title'])}</h2>
-<p>{both(p['sr']['excerpt'], p['en']['excerpt'])}</p></div></a>''' for p in posts)
-    index_body = f'''<section class="bl-head wrap">
-<div class="kicker">BLOG</div>
-<h1>{both('Priče, ideje, iskustva','Stories, ideas, experience')}</h1>
+    cards = ''.join(f'''<a class="post-card" href="{pre}{p['slug']}/{sub(lang)}"><img src="{up}img/{p['image']}" alt="" loading="lazy"><div class="in">
+<div class="date">{date(p)}</div>
+<h2>{ml(field(p, 'title'))}</h2>
+<p>{ml(field(p, 'excerpt'))}</p></div></a>''' for p in posts)
+    body = f'''<section class="bl-head wrap">
+<div class="kicker">{words('BLOG', 'BLOG', 'BLOG', BLOG['ar'])}</div>
+<h1>{words('Priče, ideje, iskustva', 'Stories, ideas, experience', 'Geschichten, Ideen, Erfahrungen', 'قصص وأفكار وتجارب')}</h1>
 </section>
 <section class="wrap"><div class="posts">{cards}</div></section>'''
-    d = os.path.join(ROOT, 'blog', '' if lang == 'sr' else 'en')
-    os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
-        page('Blog – Ivan Zeljković', 'Blog Ivana Zeljkovića: mediji, AI, kreativna strategija.' if lang == 'sr' else "Ivan Zeljković's blog: media, AI and creative strategy.",
-             posts[0]['image'] if posts else 'ivan-milioner.jpg', 'blog/' + ('' if lang == 'sr' else 'en/'), up, index_body, lang, hreflang('blog/')))
-print('built', len(posts), 'posts')
+    write('blog/' + sub(lang), page({l: f'{BLOG[l]} – {NAME[l]}' for l in LANGS}, DESC[lang],
+          posts[0]['image'] if posts else 'ivan-milioner.jpg', 'blog/', up, body, lang))
+print('built', len(posts), 'posts in', len(LANGS), 'languages')

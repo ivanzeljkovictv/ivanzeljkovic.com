@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-title-sr="Čime se ja, zapravo, bavim? – Ivan Zeljković" data-title-en="So what exactly do I do? – Ivan Zeljković" data-title-de="Was mache ich eigentlich genau? – Ivan Zeljković" data-title-ar="ماذا أعمل بالضبط؟ – إيفان زيلكوفيتش">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +12,15 @@
 <meta property="og:locale" content="en_US">
 <link rel="alternate" hreflang="sr" href="https://ivanzeljkovic.com/blog/cime-se-ja-zapravo-bavim/">
 <link rel="alternate" hreflang="en" href="https://ivanzeljkovic.com/blog/cime-se-ja-zapravo-bavim/en/">
+<link rel="alternate" hreflang="de" href="https://ivanzeljkovic.com/blog/cime-se-ja-zapravo-bavim/de/">
+<link rel="alternate" hreflang="ar" href="https://ivanzeljkovic.com/blog/cime-se-ja-zapravo-bavim/ar/">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#050608;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif}
 a{color:#E9B949}a:hover{color:#FFD578}
 .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
-.lang-en [data-lang="sr"],.lang-sr [data-lang="en"]{display:none!important}
+.lang-sr [data-lang]:not([data-lang~="sr"]),.lang-en [data-lang]:not([data-lang~="en"]),.lang-de [data-lang]:not([data-lang~="de"]),.lang-ar [data-lang]:not([data-lang~="ar"]){display:none!important}
 header{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
 .logo{font-weight:900;font-size:24px;letter-spacing:.04em;color:#F5F1E8;text-decoration:none}
 .navr{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
@@ -147,6 +149,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
  header.open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 }
 
+/* projekti po grupama */
+a.ans{color:#F5F1E8;text-decoration:none}a.ans:hover{border-color:#E9B949;background:rgba(233,185,73,.18);color:#fff}a.ans.right,a.ans.right:hover{color:#050608;background:#E9B949}
+.g{margin-bottom:44px;scroll-margin-top:30px}.g h3{margin:0 0 16px;font-size:30px;font-weight:900;color:#E9B949}
+.ts{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.g2 .ts{grid-template-columns:repeat(2,minmax(0,1fr))}.g1 .ts{grid-template-columns:minmax(0,1fr)}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}.gg .g1{margin-right:5px}.gg .g2{margin-left:-5px}
+.t{display:flex;align-items:stretch;min-height:112px;background:#0b0d12;border:1px solid #1c1f28;border-radius:18px;overflow:hidden;color:#F5F1E8;text-decoration:none}a.t:hover{border-color:#E9B949;color:#F5F1E8}
+.t img{flex:0 0 146px;width:146px;height:auto;min-height:112px;object-fit:cover;display:block}.tx{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 16px;min-width:0}.t b{font-size:20px;font-weight:900;line-height:1.15}.t .d{font-size:16px;line-height:1.35;color:#D6D0C2}
+@media (max-width:1080px){.ts,.g1 .ts,.g2 .ts{grid-template-columns:repeat(2,minmax(0,1fr))}.gg{display:block}.gg .g{margin-left:0;margin-right:0}}
+@media (max-width:820px){.ts,.g1 .ts,.g2 .ts{grid-template-columns:minmax(0,1fr);gap:12px}.t img{flex-basis:124px;width:124px}.g{margin-bottom:34px}.projects{padding-top:60px;padding-bottom:60px}}
+
 .bl-head{padding-top:30px;padding-bottom:30px}
 .bl-head h1{font-size:clamp(44px,6vw,80px)}
 .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding-bottom:100px}
@@ -183,29 +195,37 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <link rel="apple-touch-icon" href="/icons/iz-apple-touch.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#050608">
+<link rel="stylesheet" href="/lang/lang.css?v=1">
 </head>
-<body class="lang-en"><header class="wrap" style="width:100%">
+<body class="lang-en" data-force="en"><script src="/lang/lang.js?v=1"></script><header class="wrap" style="width:100%">
 <a class="logo" href="../../../">IVAN ZELJKOVIĆ</a>
 <div class="navr">
 <nav>
-<a href="../../../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span></a>
-<div class="dd"><a href="../../../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></span><a href="../../../milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span></a><a href="../../../galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg">AI</span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="../../../humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg">Creative Strategist</span><a href="../../../creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span></a><a href="../../../creative-strategist/#market-entry">Market Entry</a><a href="../../../kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a></div></div>
-<a href="../../../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span></a>
-<a href="../../../blog/">Blog</a>
-</nav>
-<div class="lang" role="group" aria-label="Jezik / Language">
-<button type="button" data-set="sr" class="on">SR</button>
+<div class="lang lang-m" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
 <button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
+</div>
+<a href="../../../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span><span data-lang="de">Startseite</span><span data-lang="ar">الرئيسية</span></a>
+<div class="dd"><a href="../../../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span><span data-lang="de">Projekte</span><span data-lang="ar">المشاريع</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span><span data-lang="de">Medien</span><span data-lang="ar">الإعلام</span></span><a href="../../../milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span><span data-lang="de">Wer wird Millionär?</span><span data-lang="ar">من سيربح المليون؟</span></a><a href="../../../galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span><span data-lang="de">Moderator &amp; Speaker</span><span data-lang="ar">مقدّم ومتحدّث</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg"><span data-lang="sr en">AI</span><span data-lang="de">KI</span><span data-lang="ar">الذكاء الاصطناعي</span></span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="../../../humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg"><span data-lang="sr en">Creative Strategist</span><span data-lang="de">Kreativstratege</span><span data-lang="ar">الاستراتيجي الإبداعي</span></span><a href="../../../creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span><span data-lang="de">Kreativstrategie</span><span data-lang="ar">الاستراتيجية الإبداعية</span></a><a href="../../../creative-strategist/#market-entry"><span data-lang="sr en">Market Entry</span><span data-lang="de">Markteintritt</span><span data-lang="ar">دخول السوق</span></a><a href="../../../kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span><span data-lang="de">Zone für Gesundheit und Abnehmen</span><span data-lang="ar">منطقة الصحة وإنقاص الوزن</span></a></div></div>
+<a href="../../../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span><span data-lang="de">Galerie</span><span data-lang="ar">المعرض</span></a>
+<a href="../../../blog/"><span data-lang="sr">Blog</span><span data-lang="en">Blog</span><span data-lang="de">Blog</span><span data-lang="ar">المدوّنة</span></a>
+</nav>
+<div class="lang" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
+<button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
 </div>
 </div>
 <button class="burger" type="button" aria-label="Meni / Menu" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button>
 <script>document.querySelectorAll('header nav a').forEach(function(a){a.addEventListener('click',function(){var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')})})</script>
 </header><script id="stj">(function(){var h=document.querySelector('body>header');function p(){h.classList.remove('sk','fx');var a=h.hasAttribute('data-hero')||getComputedStyle(h).position=='absolute';h.classList.add(a?'fx':'sk')}function s(){h.classList.toggle('scr',window.scrollY>20)}p();s();addEventListener('resize',p);addEventListener('scroll',s,{passive:true})})()</script>
-<script>try{localStorage.setItem('lang','en')}catch(e){}</script>
 
 <article class="article">
-<div class="date"><span data-lang="sr">5. DECEMBAR 2026.</span><span data-lang="en">5 DECEMBER 2026</span></div>
-<h1><span data-lang="sr">Čime se ja, zapravo, bavim?</span><span data-lang="en">So what exactly do I do?</span></h1>
+<div class="date"><span data-lang="sr">5. DECEMBAR 2026.</span><span data-lang="en">5 DECEMBER 2026</span><span data-lang="de">5. DEZEMBER 2026</span><span data-lang="ar">5 ديسمبر 2026</span></div>
+<h1><span data-lang="sr">Čime se ja, zapravo, bavim?</span><span data-lang="en">So what exactly do I do?</span><span data-lang="de">Was mache ich eigentlich genau?</span><span data-lang="ar">ماذا أعمل بالضبط؟</span></h1>
 <img class="cover" src="../../../img/milioner-2026-1.jpg" alt="Ivan Zeljković">
 <div data-lang="sr"><p class="lede">Ljudi me često pitaju čime se, zapravo, bavim. Iskreno, to je pitanje za milion. Pa evo, jednom da zapišem sve na jednom mestu.</p>
 <p>Više od trideset godina radim u medijima: radio, televizija, pa digitalni mediji, otprilike decenija svaki. Za to vreme sam bio voditelj, producent, reditelj, vlasnik licenci, osnivač kompanija i, poslednjih godina, neko ko spaja medije sa veštačkom inteligencijom.</p>
@@ -235,8 +255,7 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <p>Osnovao sam <strong>Naš Biro</strong>, lokalne digitalne medije za naše ljude na Bliskom istoku, i <strong>Zonu zdravlja i mršavljenja</strong>, zajednicu za zdrav život, prevenciju i dugovečnost. Zona je nastala iz moje lične priče: smršao sam više od 50 kilograma.</p>
 
 <h2>Pa, čime se bavim?</h2>
-<p>Pričom, strategijom i komunikacijom, a uvek na raskršću kreativnosti, tehnologije i biznisa. Ako me pitate da odaberem između medija, AI-ja i kreativne strategije, moj konačan odgovor je: <strong>D – sve navedeno.</strong></p></div>
-<div data-lang="en"><p class="lede">People often ask me what I actually do. Honestly, that's a $1 million question. So here it is, all in one place.</p>
+<p>Pričom, strategijom i komunikacijom, a uvek na raskršću kreativnosti, tehnologije i biznisa. Ako me pitate da odaberem između medija, AI-ja i kreativne strategije, moj konačan odgovor je: <strong>D – sve navedeno.</strong></p></div><div data-lang="en"><p class="lede">People often ask me what I actually do. Honestly, that's a $1 million question. So here it is, all in one place.</p>
 <p>I have worked in media for more than thirty years: radio, then television, then digital, roughly a decade each. Along the way I have been a host, producer, director, license owner, company founder and, more recently, someone who brings media and artificial intelligence together.</p>
 
 <h2>Television</h2>
@@ -264,14 +283,69 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <p>I founded <strong>Naš Biro</strong>, local digital media for our people in the Middle East, and the <strong>Health and Weight Loss Zone</strong>, a community for healthy living, prevention and longevity. The Zone grew out of my own story: I lost more than 50 kilograms.</p>
 
 <h2>So, what do I do?</h2>
-<p>Story, strategy and communication, always where creativity, technology and business meet. If you ask me to choose between media, AI and creative strategy, my final answer is: <strong>D – all of the above.</strong></p></div>
-<a class="back" href="../../../blog/en/"><span data-lang="sr">← Svi tekstovi</span><span data-lang="en">← All posts</span></a>
+<p>Story, strategy and communication, always where creativity, technology and business meet. If you ask me to choose between media, AI and creative strategy, my final answer is: <strong>D – all of the above.</strong></p></div><div data-lang="de"><p class="lede">Ich werde oft gefragt, was ich eigentlich mache. Ehrlich gesagt ist das die Millionenfrage. Also schreibe ich es hier einmal auf, alles an einem Ort.</p>
+<p>Seit mehr als dreißig Jahren arbeite ich in den Medien: Radio, Fernsehen, dann digitale Medien, jeweils rund ein Jahrzehnt. In dieser Zeit war ich Moderator, Produzent, Regisseur, Lizenzinhaber, Gründer von Unternehmen und in den letzten Jahren jemand, der Medien und künstliche Intelligenz zusammenbringt.</p>
+
+<h2>Fernsehen</h2>
+<p><strong>Wer wird Millionär?</strong> Ich war Moderator, Produzent, Regisseur und Promo-Regisseur der serbischen Ausgabe des beliebtesten Quiz der Welt. Sie wurde zur meistgesehenen Sendung in der Geschichte des serbischen Fernsehens und brachte mir mehrere nationale Preise für Moderation und Produktion ein.</p>
+<p><strong>Cash Taxi.</strong> Ich habe die weltweite Lizenz Cash Cab erworben und als Executive Producer die serbische Version konzipiert und inszeniert. Wir haben mehr als 400 Folgen gedreht und eines der erfolgreichsten Vorabendformate der Region geschaffen.</p>
+<p><strong>Late Night mit Ivan Zeljković.</strong> Als Executive Producer und Kreativdirektor verantwortete ich Inhalt, Bühnenbild und Sponsoring einer der einflussreichsten Late-Night-Talkshows Serbiens.</p>
+<p><strong>Traumhaus (100 Tage).</strong> Eine Reality-Show, in der 12 Paare gemeinsam ein Haus bauten und darum kämpften, es zu gewinnen. Das Format mit dem wertvollsten Preis in der Geschichte des serbischen Fernsehens: mehr als 150 Menschen im Projekt und 27 Sponsoren, die zu langjährigen Partnern wurden.</p>
+<p><strong>Renovierungen für den guten Zweck.</strong> Ein Format mit gesellschaftlicher Wirkung, das auch nach zwei Jahrzehnten noch läuft und mehrere regionale Adaptionen hervorgebracht hat.</p>
+
+<h2>Dubai, Singapur und große Marken</h2>
+<p><strong>Microsoft Singapur.</strong> Als Kreativdirektor und Executive Producer habe ich die Inhalte für das Microsoft Experience Center in Singapur entwickelt, das einzige seiner Art außerhalb der USA, und während der Covid-Zeit die Produktion von mehr als 100 Videos geleitet. Ich habe die regionale virtuelle Konferenz Re-Envision konzipiert und inszeniert, die mehr als zwei Millionen Menschen in ganz Asien verfolgten, sowie die Kampagne Get Ready SG, die später von der Regierung Singapurs übernommen wurde. Mit Microsoft-Ingenieuren in Seattle habe ich an Teams Studio gearbeitet, einem System zur Produktion virtueller Events.</p>
+<p><strong>Dubai World Trade Centre und GITEX Global.</strong> Mehr als 100 Videos für Aussteller, der GITEX Roaming Reporter, die offizielle GITEX-Podcastserie und Content Nation X, die Initiative für die Creator Economy im Rahmen der GITEX.</p>
+<p><strong>Evans Media Group.</strong> Mein Produktionsunternehmen in Dubai macht Video- und Podcast-Kampagnen für Institutionen und Marken wie Dubai Chamber, Virtuzone und GITEX Global. Ich habe auch mit Empower, Google, Mastercard und Visa sowie bei TEDx gearbeitet, mit Strategien, Workshops und Vorträgen über Storytelling, Medieninnovation und die Kommunikation von Führungskräften.</p>
+
+<h2>Podcasts</h2>
+<p><strong>Poddster.</strong> Als Mitgründer, Konzeptautor und Mediendirektor habe ich eines der meistgebuchten Podcast-Studio-Systeme der Welt mit aufgebaut, mit sieben Studios in Dubai: Arbeitsabläufe, Formate und Markenidentität.</p>
+<p><strong>PodClub.</strong> Eine globale Community von mehr als tausend Podcastern und Creatorn in Dubai, Singapur und darüber hinaus, mit Bildungsprogrammen und Partnerschaften weltweit.</p>
+
+<h2>KI und neue Technologien</h2>
+<p><strong>Apex Fusion.</strong> Als Chefstratege für Kommunikation und Kreativdirektor habe ich den kompletten kommunikativen und kreativen Rahmen für ein Blockchain-Projekt im Wert von 380 Millionen Dollar aufgebaut.</p>
+<p><strong>The Fuse.</strong> Eine KI-Redaktion, die Nachrichten, soziale Netzwerke und Videoquellen sammelt, analysiert und daraus originale, veröffentlichungsreife Inhalte macht.</p>
+<p><strong>Olympus Stack.</strong> Aus The Fuse wurde eine skalierbare Plattform: ein KI-Ökosystem, das für Unternehmen, Medien und Agenturen Recherche, Erstellung und Veröffentlichung von Inhalten übernimmt.</p>
+
+<h2>Und noch etwas</h2>
+<p>Ich habe <strong>Naš Biro</strong> gegründet, lokale digitale Medien für unsere Leute im Nahen Osten, und die <strong>Zone für Gesundheit und Abnehmen</strong>, eine Community für gesundes Leben, Prävention und Langlebigkeit. Die Zone entstand aus meiner eigenen Geschichte: Ich habe mehr als 50 Kilogramm abgenommen.</p>
+
+<h2>Also, was mache ich?</h2>
+<p>Geschichten, Strategie und Kommunikation, immer dort, wo sich Kreativität, Technologie und Business treffen. Wenn Sie mich bitten, zwischen Medien, KI und Kreativstrategie zu wählen, lautet meine letzte Antwort: <strong>D – alles davon.</strong></p></div><div data-lang="ar"><p class="lede">كثيراً ما يسألني الناس ماذا أعمل بالضبط. بصراحة، هذا سؤال المليون. لذلك أكتب هنا كل شيء مرة واحدة وفي مكان واحد.</p>
+<p>أعمل في الإعلام منذ أكثر من ثلاثين عاماً: الإذاعة ثم التلفزيون ثم الإعلام الرقمي، نحو عقد لكلٍّ منها. خلال هذه السنوات كنت مقدّماً ومنتجاً ومخرجاً ومالكاً لتراخيص برامج ومؤسساً لشركات، وفي السنوات الأخيرة شخصاً يجمع بين الإعلام والذكاء الاصطناعي.</p>
+
+<h2>التلفزيون</h2>
+<p><strong>من سيربح المليون؟</strong> كنت مقدّم النسخة الصربية من أشهر مسابقة في العالم ومنتجها ومخرجها ومخرج إعلاناتها الترويجية. أصبحت البرنامج الأكثر مشاهدة في تاريخ التلفزيون الصربي، ومنحتني عدة جوائز وطنية في التقديم والإنتاج.</p>
+<p><strong>Cash Taxi.</strong> اشتريت الترخيص العالمي لبرنامج Cash Cab، وبصفتي منتجاً تنفيذياً صمّمت النسخة الصربية وأخرجتها. صوّرنا أكثر من 400 حلقة وصنعنا واحداً من أنجح برامج ما قبل وقت الذروة في المنطقة.</p>
+<p><strong>Late Night مع إيفان زيلكوفيتش.</strong> بصفتي منتجاً تنفيذياً ومديراً إبداعياً، أشرفت على المحتوى والديكور والرعايات لواحد من أكثر البرامج الحوارية الليلية تأثيراً في صربيا.</p>
+<p><strong>بيت الأحلام (100 يوم).</strong> برنامج واقع بنى فيه 12 زوجاً بيتاً معاً وتنافسوا على الفوز به. إنه البرنامج صاحب أثمن جائزة في تاريخ التلفزيون الصربي: أكثر من 150 شخصاً في المشروع و27 راعياً أصبحوا شركاء لسنوات طويلة.</p>
+<p><strong>تجديد المنازل الخيري.</strong> برنامج ذو أثر اجتماعي ما زال يُعرض بعد عقدين، وألهم عدة نسخ إقليمية.</p>
+
+<h2>دبي وسنغافورة والعلامات التجارية الكبرى</h2>
+<p><strong>Microsoft سنغافورة.</strong> بصفتي مديراً إبداعياً ومنتجاً تنفيذياً، صمّمت محتوى مركز Microsoft Experience Center في سنغافورة، وهو الوحيد من نوعه خارج الولايات المتحدة، وأشرفت خلال فترة كوفيد على إنتاج أكثر من 100 فيديو. كما صمّمت وأخرجت المؤتمر الافتراضي الإقليمي Re-Envision الذي تابعه أكثر من مليوني شخص في أنحاء آسيا، وحملة Get Ready SG التي تبنّتها لاحقاً حكومة سنغافورة. وعملت مع مهندسي Microsoft في سياتل على Teams Studio، وهو نظام لإنتاج الفعاليات الافتراضية.</p>
+<p><strong>مركز دبي التجاري العالمي وGITEX Global.</strong> أكثر من 100 فيديو للعارضين، ومراسل GITEX المتجوّل، وسلسلة بودكاست GITEX الرسمية، وContent Nation X، مبادرة اقتصاد صنّاع المحتوى ضمن GITEX.</p>
+<p><strong>Evans Media Group.</strong> شركتي للإنتاج في دبي تصنع حملات فيديو وبودكاست لمؤسسات وعلامات تجارية مثل Dubai Chamber وVirtuzone وGITEX Global. كما عملت مع Empower وGoogle وMastercard وVisa، ومع TEDx، من خلال استراتيجيات وورش عمل ومحاضرات عن سرد القصص والابتكار الإعلامي وتواصل القادة.</p>
+
+<h2>البودكاست</h2>
+<p><strong>Poddster.</strong> بصفتي شريكاً مؤسساً وصاحب الفكرة ومديراً إعلامياً، طوّرت واحداً من أكثر أنظمة استوديوهات البودكاست ازدحاماً في العالم، بسبعة استوديوهات في دبي: سير العمل والقوالب وهوية العلامة التجارية.</p>
+<p><strong>PodClub.</strong> مجتمع عالمي يضم أكثر من ألف من صنّاع البودكاست والمحتوى في دبي وسنغافورة وخارجهما، مع برامج تعليمية وشراكات حول العالم.</p>
+
+<h2>الذكاء الاصطناعي والتقنيات الجديدة</h2>
+<p><strong>Apex Fusion.</strong> بصفتي كبير استراتيجيي الاتصال ومديراً إبداعياً، بنيت الإطار الاتصالي والإبداعي الكامل لمشروع بلوك تشين بقيمة 380 مليون دولار.</p>
+<p><strong>The Fuse.</strong> غرفة أخبار بالذكاء الاصطناعي تجمع الأخبار ومواقع التواصل ومصادر الفيديو، وتحلّلها وتحوّلها إلى محتوى أصلي جاهز للنشر.</p>
+<p><strong>Olympus Stack.</strong> نما The Fuse ليصبح منصة قابلة للتوسّع: منظومة ذكاء اصطناعي تتولّى البحث وصناعة المحتوى والنشر للشركات ووسائل الإعلام والوكالات.</p>
+
+<h2>وشيء آخر</h2>
+<p>أسّست <strong>Naš Biro</strong>، وهو إعلام رقمي محلي لأبناء جاليتنا في الشرق الأوسط، و<strong>منطقة الصحة وإنقاص الوزن</strong>، وهي مجتمع للحياة الصحية والوقاية وطول العمر. وقد وُلدت المنطقة من قصتي الشخصية: فقدت أكثر من 50 كيلوغراماً.</p>
+
+<h2>إذن، ماذا أعمل؟</h2>
+<p>القصة والاستراتيجية والتواصل، ودائماً عند ملتقى الإبداع والتقنية والأعمال. وإن طلبت مني أن أختار بين الإعلام والذكاء الاصطناعي والاستراتيجية الإبداعية، فجوابي النهائي هو: <strong>د – كل ما سبق.</strong></p></div>
+<a class="back" href="../../../blog/en/"><span data-lang="sr">← Svi tekstovi</span><span data-lang="en">← All posts</span><span data-lang="de">← Alle Beiträge</span><span data-lang="ar">→ كل المقالات</span></a>
 </article>
-<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></div>
+<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span><span data-lang="de">Nach oben</span><span data-lang="ar">إلى الأعلى</span></a></div>
 <footer class="wrap">
 <div>© 2026 Ivan Zeljković · ivanzeljkovic.com</div>
-<div class="fmail">hey@ivanzeljkovic.com</div><div>Dubai · Beograd</div>
+<div class="fmail">hey@ivanzeljkovic.com</div><div><span data-lang="sr en">Dubai · Beograd</span><span data-lang="de">Dubai · Belgrad</span><span data-lang="ar">دبي · بلغراد</span></div>
 </footer>
-<script>document.querySelectorAll('header nav a').forEach(function(a){a.addEventListener('click',function(){var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')})})</script>
 </body>
 </html>

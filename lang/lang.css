@@ -1,0 +1,108 @@
+/* Zajedničko za sve strane: prekidač SR / EN / DE / AR, arapski font i raspored zdesna nalevo. */
+@font-face{font-family:"Alexandria AR";font-style:normal;font-display:swap;font-weight:100 900;src:url(/lang/alexandria-arabic.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+60C, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+658, U+660-671, U+679, U+67E, U+686, U+688, U+691, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6BA, U+6BE, U+6C1-6C3, U+6CC, U+6D2-6D4, U+6F0-6F9, U+2010, U+FB51, U+FB57-FB59, U+FB67-FB69, U+FB6B-FB6D, U+FB7B-FB7D, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95, U+FB9F, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBB9, U+FBBD-FBBE, U+FBFD-FBFF, U+FC64-FC65, U+FC67, U+FC6A-FC6B, U+FC6D, U+FC70-FC71, U+FC73, U+FC76-FC77, U+FC79, U+FC8A-FC8B, U+FC8D, U+FC91-FC92, U+FC94, U+FD0D-FD10, U+FD29-FD2C, U+FD3E-FD3F, U+FDF2, U+FE82, U+FE84, U+FE86, U+FE88, U+FE8A-FE8C, U+FE8E, U+FE90-FE92, U+FE94, U+FE96-FE98, U+FE9A-FE9C, U+FE9E-FEA0, U+FEA2-FEA4, U+FEA6-FEA8, U+FEAA, U+FEAC, U+FEAE, U+FEB0, U+FEB2-FEB4, U+FEB6-FEB8, U+FEBA-FEBC, U+FEBE-FEC0, U+FEC2-FEC4, U+FEC6-FEC8, U+FECA-FECC, U+FECE-FED0, U+FED2-FED4, U+FED6-FED8, U+FEDA-FEDC, U+FEDE-FEE0, U+FEE2-FEE4, U+FEE6-FEE8, U+FEEA-FEEC, U+FEEE, U+FEF0, U+FEF2-FEFC}
+/* PREKIDAČ */
+header .lang button,.sitehdr .lang button{min-width:44px;padding:0 6px}
+.lang-m{display:none!important}
+@media (max-width:820px){
+ header .lang:not(.lang-m){gap:0;padding:3px}
+ header .lang:not(.lang-m) button{min-width:31px!important;padding:0!important;font-size:12.5px!important}
+ body>header .logo{font-size:16px!important;letter-spacing:.02em}
+ header.open .lang-m{display:flex!important;order:-1;margin:8px 16px 10px;border-radius:14px}
+ header.open .lang-m button{flex:1;min-width:0!important;min-height:46px!important;font-size:16px!important;border-radius:10px}
+}
+@media (max-width:379px){body>header .logo{font-size:13.5px!important}body>header.wrap{padding-left:14px;padding-right:14px}header .lang:not(.lang-m) button{min-width:28px!important}}
+
+/* NEMAČKI: duge reči */
+.lang-de h1,.lang-de h2,.lang-de h3{overflow-wrap:break-word}
+@media (max-width:820px){.lang-de h1,.lang-de h2,.lang-de p{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 5}}
+
+/* ARAPSKI: font */
+body.lang-ar,.lang-ar button:not(.rdnav):not(.rdx),.lang-ar .rd .cap,.lang-ar .mast{font-family:"Alexandria AR",Arial,Helvetica,sans-serif!important}
+.lang-ar main *,.lang-ar section *,.lang-ar nav *,.lang-ar .kicker,.lang-ar .tag,.lang-ar .date{letter-spacing:0!important}
+.lang-ar h1{line-height:1.28!important}
+.lang-ar h2{line-height:1.32!important}
+.lang-ar h3,.lang-ar .t b,.lang-ar .v b,.lang-ar .vg b,.lang-ar .nxb b,.lang-ar .ph h3{line-height:1.45!important}
+.lang-ar p,.lang-ar .lead,.lang-ar .article li{line-height:1.8}
+.lang-ar .hero h1{font-size:clamp(40px,5.2vw,76px)}
+.lang-ar .mh h1{font-size:clamp(38px,4.6vw,70px)}
+
+/* ARAPSKI: raspored zdesna nalevo */
+[dir=rtl] .shade,[dir=rtl] .mh .sh,[dir=rtl] .olymp .oshade{transform:scaleX(-1)}
+[dir=rtl] .dd .menu{left:auto;right:-16px}
+[dir=rtl] .gg .g1{margin-right:0;margin-left:5px}[dir=rtl] .gg .g2{margin-left:0;margin-right:-5px}
+[dir=rtl] .stat b,[dir=rtl] .where .total b{direction:ltr;text-align:right}
+[dir=rtl] .stats .row .stat b{text-align:center}
+[dir=rtl] svg{direction:ltr}
+/* engleski i srpski originali ostaju s leva nadesno unutar arapske strane */
+[dir=rtl] .v b,[dir=rtl] .vg b,[dir=rtl] .vg small,[dir=rtl] .quotes figcaption,[dir=rtl] .hero .sub,[dir=rtl] .motto,[dir=rtl] .rd .cap i{unicode-bidi:plaintext;text-align:right}
+[dir=rtl] .mantra .lines{direction:ltr}
+@media (min-width:821px){
+ [dir=rtl] .hero>img,[dir=rtl] .cta>img{right:auto;left:0}
+ [dir=rtl] .hero>img{-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 45%);mask-image:linear-gradient(270deg,transparent 0%,#000 45%)}
+ [dir=rtl] .cta>img{-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 40%);mask-image:linear-gradient(270deg,transparent 0%,#000 40%)}
+ [dir=rtl] .era>img{left:auto;right:0}
+ [dir=rtl] .era-in{margin-left:0;margin-right:auto}
+ [dir=rtl] .mh>img{right:auto;left:0;-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,transparent,#000 12%,#000 88%,transparent)}
+}
+@media (max-width:1080px){[dir=rtl] .gg .g{margin-left:0;margin-right:0}}
+@media (max-width:820px){
+ [dir=rtl] header .logo{margin-right:0;margin-left:auto}
+ [dir=rtl] header.open .dd .menu{padding:0 16px 6px 0}
+}
+/* hronologija Milionera */
+[dir=rtl] .tlt:before,[dir=rtl] .tlb{left:auto;right:0}
+[dir=rtl].js .mlv.act{animation-name:mi-rtl}@keyframes mi-rtl{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+[dir=rtl] .pvb i,[dir=rtl] .pilebtn b{display:inline-block;transform:scaleX(-1)}
+[dir=rtl] .pvb em{margin-left:0;margin-right:10px}
+[dir=rtl] .mlv .nxb{text-align:right;margin-left:0;margin-right:auto;padding-right:30px;padding-left:64px}
+[dir=rtl] .mlv .nxb .ar{right:auto;left:28px;transform:translateY(-50%) scaleX(-1)}
+@media (max-width:820px){[dir=rtl] .mlv .nxb{padding-right:24px;padding-left:56px}}
+/* kvizić */
+[dir=rtl] .qa button{text-align:right}
+/* gomila isečaka i čitač */
+[dir=rtl] .clip{left:auto;right:calc(6% + var(--x)*0.74%)}
+[dir=rtl] .pilebtn{right:auto;left:22px}
+[dir=rtl] .web li{border-left:0;border-right:4px solid #E9B949;padding:6px 14px 6px 0}
+[dir=rtl] .mast em{margin-left:0;margin-right:auto;direction:ltr}
+[dir=rtl] .pg{transform-origin:right center}
+[dir=rtl] .fr{animation-name:pfl}[dir=rtl] .fl{animation-name:pfr;transform-origin:left center}
+[dir=rtl] .rdp{left:auto;right:-84px}[dir=rtl] .rdn{right:auto;left:-84px}
+[dir=rtl] .rdnav{transform:translateY(-50%) scaleX(-1)}
+[dir=rtl] .rdx{right:auto;left:-58px}
+@media (max-width:900px){[dir=rtl] .rdp{right:8px}[dir=rtl] .rdn{left:8px}[dir=rtl] .rdnav{transform:scaleX(-1)}[dir=rtl] .rdx{left:6px}[dir=rtl] .mast{padding-right:22px;padding-left:64px}}
+@media (max-width:820px){[dir=rtl] .clip{right:calc(2% + var(--x)*0.62%)}[dir=rtl] .pilebtn{left:16px;right:16px}}
+/* galerija */
+[dir=rtl] .lb .x{right:auto;left:20px}[dir=rtl] .lb .p{left:auto;right:20px}[dir=rtl] .lb .n{right:auto;left:20px}
+[dir=rtl] .th i{left:auto;right:12px}[dir=rtl] .first .th i{transform-origin:100% 100%}
+/* Quizstorming i Humans in the AI Loop */
+[dir=rtl] .phone .a b{margin-right:0;margin-left:6px}
+[dir=rtl] .where div{border-left:1px solid #1f3d73;border-right:5px solid var(--gold)}[dir=rtl] .where .total{border-right-color:var(--teal)}
+[dir=rtl] .olymp .obg{transform:scaleX(-1)}
+/* redosled prekidača ostaje SR / EN / DE / AR i kad je strana zdesna nalevo */
+[dir=rtl] .lang{direction:ltr}
+/* naslov na početnoj ne sme preko lica */
+@media (min-width:821px){.lang-ar .hero:not(.vh) .hero-in h1{max-width:min(39vw,560px)}}
+/* Quizstorming i Humans in the AI Loop: latinica ostaje u Montserratu */
+body.lang-ar:has(>.sitehdr),body.lang-ar:has(>.sitehdr) button{font-family:"Alexandria AR",Montserrat,Arial,sans-serif!important}
+@media (max-width:820px){body>header.sitehdr .logo{font-size:13.5px!important}}
+@media (max-width:379px){body>header.sitehdr .logo{font-size:12px!important}}
+.lang-ar .hero h1 em{display:inline-block}
+.lang-ar .cbtn,.lang-ar .btn,.lang-ar .web a{line-height:1.6}
+.lang-ar .cbtn{padding-top:8px;padding-bottom:8px}
+.lang-ar .mlv .nxb small{display:block;line-height:1.5}
+[dir=rtl] .rd .cap span{direction:ltr;unicode-bidi:isolate}
+/* uži ekrani računara: četiri jezika i meni u jednom redu */
+@media (min-width:821px) and (max-width:1020px){
+ body>header .logo{font-size:17px!important;letter-spacing:.01em}
+ body>header .navr{gap:12px!important;flex-wrap:nowrap}
+ body>header nav{gap:12px!important;font-size:14px!important;flex-wrap:nowrap}
+ body>header .lang button{min-width:32px!important;min-height:36px!important;padding:0!important;font-size:13px!important}
+}
+/* niži ekrani računara: nemački i arapski tekst hronologije mora ceo da stane */
+@media (min-width:1101px) and (max-height:860px){
+ .lang-de .mlv .lt h2,.lang-ar .mlv .lt h2{font-size:30px!important}
+ .lang-de .mlv .lt p,.lang-ar .mlv .lt p{font-size:16px;line-height:1.5;margin-top:10px}
+ .lang-de .mlv .yr,.lang-ar .mlv .yr{font-size:20px;margin-bottom:4px}
+}
+@media (min-width:1101px) and (max-width:1250px){.lang-de .mlv figcaption{-webkit-line-clamp:3}.lang-de .mlv .lt p,.lang-ar .mlv .lt p{font-size:16px}}
+@media (min-width:821px) and (max-width:1100px){.lang-de .hero:not(.vh) .hero-in h1{max-width:44vw;font-size:44px}}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sr">
+<html lang="sr" data-title-de="Ivan Zeljković" data-title-ar="إيفان زيلكوفيتش">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#050608;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif}
 a{color:#E9B949}a:hover{color:#FFD578}
 .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
-.lang-en [data-lang="sr"],.lang-sr [data-lang="en"]{display:none!important}
+.lang-sr [data-lang]:not([data-lang~="sr"]),.lang-en [data-lang]:not([data-lang~="en"]),.lang-de [data-lang]:not([data-lang~="de"]),.lang-ar [data-lang]:not([data-lang~="ar"]){display:none!important}
 header{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
 .logo{font-weight:900;font-size:24px;letter-spacing:.04em;color:#F5F1E8;text-decoration:none}
 .navr{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
@@ -170,20 +170,29 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <link rel="apple-touch-icon" href="/icons/iz-apple-touch.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#050608">
+<link rel="stylesheet" href="/lang/lang.css?v=1">
 </head>
-<body class="lang-sr"><header data-hero class="wrap" style="width:100%">
+<body class="lang-sr"><script src="/lang/lang.js?v=1"></script><header data-hero class="wrap" style="width:100%">
 <a class="logo" href="#top">IVAN ZELJKOVIĆ</a>
 <div class="navr">
 <nav>
-<a href="#prica"><span data-lang="sr">Priča</span><span data-lang="en">Story</span></a>
-<div class="dd"><a href="#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></span><a href="milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span></a><a href="galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg">AI</span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg">Creative Strategist</span><a href="creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span></a><a href="creative-strategist/#market-entry">Market Entry</a><a href="kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a></div></div>
-<a href="galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span></a>
-<a href="blog/">Blog</a>
-<a href="#kontakt"><span data-lang="sr">Kontakt</span><span data-lang="en">Contact</span></a>
-</nav>
-<div class="lang" role="group" aria-label="Jezik / Language">
-<button type="button" data-set="sr" class="on">SR</button>
+<div class="lang lang-m" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
 <button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
+</div>
+<a href="#prica"><span data-lang="sr">Priča</span><span data-lang="en">Story</span><span data-lang="de">Story</span><span data-lang="ar">القصة</span></a>
+<div class="dd"><a href="#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span><span data-lang="de">Projekte</span><span data-lang="ar">المشاريع</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span><span data-lang="de">Medien</span><span data-lang="ar">الإعلام</span></span><a href="milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span><span data-lang="de">Wer wird Millionär?</span><span data-lang="ar">من سيربح المليون؟</span></a><a href="galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span><span data-lang="de">Moderator &amp; Speaker</span><span data-lang="ar">مقدّم ومتحدّث</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg"><span data-lang="sr en">AI</span><span data-lang="de">KI</span><span data-lang="ar">الذكاء الاصطناعي</span></span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg"><span data-lang="sr en">Creative Strategist</span><span data-lang="de">Kreativstratege</span><span data-lang="ar">الاستراتيجي الإبداعي</span></span><a href="creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span><span data-lang="de">Kreativstrategie</span><span data-lang="ar">الاستراتيجية الإبداعية</span></a><a href="creative-strategist/#market-entry"><span data-lang="sr en">Market Entry</span><span data-lang="de">Markteintritt</span><span data-lang="ar">دخول السوق</span></a><a href="kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span><span data-lang="de">Zone für Gesundheit und Abnehmen</span><span data-lang="ar">منطقة الصحة وإنقاص الوزن</span></a></div></div>
+<a href="galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span><span data-lang="de">Galerie</span><span data-lang="ar">المعرض</span></a>
+<a href="blog/"><span data-lang="sr en de">Blog</span><span data-lang="ar">المدوّنة</span></a>
+<a href="#kontakt"><span data-lang="sr">Kontakt</span><span data-lang="en">Contact</span><span data-lang="de">Kontakt</span><span data-lang="ar">تواصل</span></a>
+</nav>
+<div class="lang" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
+<button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
 </div>
 </div>
 <button class="burger" type="button" aria-label="Meni / Menu" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button>
@@ -196,14 +205,14 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <div class="shade" style="background:linear-gradient(0deg,#050608 0%,rgba(5,6,8,0) 30%)"></div>
 
 <div class="hero-in wrap">
-<div class="kicker"><span data-lang="sr">PITANJE ZA MILION</span><span data-lang="en">THE $1 MILLION QUESTION</span></div>
-<h1><span data-lang="sr">Čime se ti, zapravo, baviš?</span><span data-lang="en">So what exactly do you do?</span></h1>
-<p class="lead"><span data-lang="sr">Ovo je stvarno pitanje za milion, jer se ponekad i sam zbunim. A za to nema pomoći.</span><span data-lang="en">This really is a $1 million question, because sometimes I even get confused. And there's no lifeline for that.</span></p>
+<div class="kicker"><span data-lang="sr">PITANJE ZA MILION</span><span data-lang="en">THE $1 MILLION QUESTION</span><span data-lang="de">DIE MILLIONENFRAGE</span><span data-lang="ar">سؤال المليون</span></div>
+<h1><span data-lang="sr">Čime se ti, zapravo, baviš?</span><span data-lang="en">So what exactly do you do?</span><span data-lang="de">Was machst du eigentlich genau?</span><span data-lang="ar">ماذا تعمل بالضبط؟</span></h1>
+<p class="lead"><span data-lang="sr">Ovo je stvarno pitanje za milion, jer se ponekad i sam zbunim. A za to nema pomoći.</span><span data-lang="en">This really is a $1 million question, because sometimes I even get confused. And there's no lifeline for that.</span><span data-lang="de">Das ist wirklich die Millionenfrage, denn manchmal komme ich selbst durcheinander. Und dafür gibt es keinen Joker.</span><span data-lang="ar">هذا فعلاً سؤال المليون، لأنني أحتار أنا نفسي أحياناً. ولا توجد وسيلة مساعدة لهذا السؤال.</span></p>
 <div class="answers">
-<a class="ans" href="#mediji"><b>A:</b><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></a>
-<a class="ans" href="#ai"><b>B:</b>AI</a>
-<a class="ans" href="#creative-strategist"><b>C:</b><span data-lang="sr">Kreativni strateg</span><span data-lang="en">Creative strategist</span></a>
-<a class="ans right" href="#projekti"><b>D:</b><span data-lang="sr">Sve navedeno</span><span data-lang="en">All of the above</span></a>
+<a class="ans" href="#mediji"><b><span data-lang="sr en de">A:</span><span data-lang="ar">أ:</span></b><span data-lang="sr">Mediji</span><span data-lang="en">Media</span><span data-lang="de">Medien</span><span data-lang="ar">الإعلام</span></a>
+<a class="ans" href="#ai"><b><span data-lang="sr en de">B:</span><span data-lang="ar">ب:</span></b><span data-lang="sr en">AI</span><span data-lang="de">KI</span><span data-lang="ar">الذكاء الاصطناعي</span></a>
+<a class="ans" href="#creative-strategist"><b><span data-lang="sr en de">C:</span><span data-lang="ar">ج:</span></b><span data-lang="sr">Kreativni strateg</span><span data-lang="en">Creative strategist</span><span data-lang="de">Kreativstratege</span><span data-lang="ar">استراتيجي إبداعي</span></a>
+<a class="ans right" href="#projekti"><b><span data-lang="sr en de">D:</span><span data-lang="ar">د:</span></b><span data-lang="sr">Sve navedeno</span><span data-lang="en">All of the above</span><span data-lang="de">Alles davon</span><span data-lang="ar">كل ما سبق</span></a>
 </div>
 </div>
 </section>
@@ -212,39 +221,39 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <img src="img/ivan-technovation.jpg" alt="Ivan Zeljković na bini, Technovation SEE 2026">
 <div class="shade" style="background:linear-gradient(270deg,#050608 0%,#050608 38%,rgba(5,6,8,.4) 62%,rgba(5,6,8,0) 85%)"></div>
 <div class="era-in">
-<h2><span data-lang="sr">Tri ere. Trideset godina.</span><span data-lang="en">Three eras. Thirty years.</span></h2>
-<p><span data-lang="sr">Radio, televizija, digitalni mediji – otprilike decenija svaki. Iako dolazim sa televizije, u duši sam radijski čovek. Poslednjih deset i kusur godina gradim medijske i tech priče iz Dubaija.</span><span data-lang="en">Radio, television, digital media – roughly a decade each. I come from TV, but I am a radio man at heart. For over ten years I have been building media and tech ventures from Dubai.</span></p>
+<h2><span data-lang="sr">Tri ere. Trideset godina.</span><span data-lang="en">Three eras. Thirty years.</span><span data-lang="de">Drei Ären. Dreißig Jahre.</span><span data-lang="ar">ثلاث حقب. ثلاثون عاماً.</span></h2>
+<p><span data-lang="sr">Radio, televizija, digitalni mediji – otprilike decenija svaki. Iako dolazim sa televizije, u duši sam radijski čovek. Poslednjih deset i kusur godina gradim medijske i tech priče iz Dubaija.</span><span data-lang="en">Radio, television, digital media – roughly a decade each. I come from TV, but I am a radio man at heart. For over ten years I have been building media and tech ventures from Dubai.</span><span data-lang="de">Radio, Fernsehen, digitale Medien – jeweils rund ein Jahrzehnt. Ich komme zwar vom Fernsehen, aber im Herzen bin ich ein Radiomensch. Seit über zehn Jahren baue ich von Dubai aus Medien- und Tech-Projekte auf.</span><span data-lang="ar">الإذاعة والتلفزيون والإعلام الرقمي، نحو عقد لكلٍّ منها. جئتُ من التلفزيون، لكنني في أعماقي ابن الإذاعة. ومنذ أكثر من عشر سنوات أبني من دبي مشاريع في الإعلام والتقنية.</span></p>
 <div class="stats">
-<div class="stat"><b>30+</b><span data-lang="sr">godina u medijima</span><span data-lang="en">years in media</span></div>
-<div class="stat"><b>3</b><span data-lang="sr">ere: radio, TV, digital</span><span data-lang="en">eras: radio, TV, digital</span></div>
-<div class="stat"><b>10+</b><span data-lang="sr">godina u Dubaiju</span><span data-lang="en">years in Dubai</span></div>
+<div class="stat"><b>30+</b><span data-lang="sr">godina u medijima</span><span data-lang="en">years in media</span><span data-lang="de">Jahre in den Medien</span><span data-lang="ar">عاماً في الإعلام</span></div>
+<div class="stat"><b>3</b><span data-lang="sr">ere: radio, TV, digital</span><span data-lang="en">eras: radio, TV, digital</span><span data-lang="de">Ären: Radio, TV, digital</span><span data-lang="ar">حقب: إذاعة، تلفزيون، رقمي</span></div>
+<div class="stat"><b>10+</b><span data-lang="sr">godina u Dubaiju</span><span data-lang="en">years in Dubai</span><span data-lang="de">Jahre in Dubai</span><span data-lang="ar">سنوات في دبي</span></div>
 </div>
 </div>
 </section>
 
 <section class="projects wrap" id="projekti">
-<h2><span data-lang="sr">Na čemu radim</span><span data-lang="en">What I work on</span></h2>
-<div class="g g3" id="mediji"><h3><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></h3><div class="ts"><a class="t" href="milioner/"><img src="img/t/kviz-1.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span></b><span class="d"><span data-lang="sr">Voditelj kviza na Novoj S.</span><span data-lang="en">Quiz host on Nova S.</span></span></span></a>
-<a class="t" href="https://evansmedia.net" target="_blank" rel="noopener"><img src="img/t/evans-3.jpg" alt="" loading="lazy"><span class="tx"><b>Evans Media Group</b><span class="d"><span data-lang="sr">Video produkcija iz Dubaija.</span><span data-lang="en">Video production from Dubai.</span></span></span></a>
-<a class="t" href="https://poddster.com" target="_blank" rel="noopener"><img src="img/t/poddster-1.jpg" alt="" loading="lazy"><span class="tx"><b>Poddster &amp; PodClub</b><span class="d"><span data-lang="sr">Podkast studiji i zajednica kreatora.</span><span data-lang="en">Podcast studios and a creator community.</span></span></span></a>
-<a class="t" href="galerija/#nastupi"><img src="img/t/ivan-technovation.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></b><span class="d"><span data-lang="sr">Konferencije, paneli i predavanja.</span><span data-lang="en">Conferences, panels and talks.</span></span></span></a>
-<a class="t" href="https://dubai.nasbiro.com" target="_blank" rel="noopener"><img src="img/t/biro-foto.jpg" alt="" loading="lazy"><span class="tx"><b>Naš Biro</b><span class="d"><span data-lang="sr">Lokalni portali za zajednice.</span><span data-lang="en">Local news sites for communities.</span></span></span></a>
-<a class="t" href="https://thesandclubpodcast.com" target="_blank" rel="noopener"><img src="img/t/sand-1.jpg" alt="" loading="lazy"><span class="tx"><b>The Sand Club Podcast</b><span class="d"><span data-lang="sr">Golf podkast iz Dubaija.</span><span data-lang="en">A golf podcast from Dubai.</span></span></span></a></div></div>
-<div class="gg"><div class="g g1" id="ai"><h3>AI</h3><div class="ts"><a class="t" href="https://olympus-stack.com" target="_blank" rel="noopener"><img src="img/t/olympus-hram2.jpg" alt="" loading="lazy"><span class="tx"><b>Olympus Stack</b><span class="d"><span data-lang="sr">AI sistem za medije, izdavače i PR agencije.</span><span data-lang="en">AI system for media, publishers and PR agencies.</span></span></span></a>
-<a class="t" href="humans-in-the-ai-loop/"><img src="img/t/hail2-thumb.jpg" alt="" loading="lazy"><span class="tx"><b>Humans in the AI Loop</b><span class="d"><span data-lang="sr">Podkast o AI-ju u medijima.</span><span data-lang="en">A podcast on AI in media.</span></span></span></a></div></div>
-<div class="g g2" id="creative-strategist"><h3><span data-lang="sr">Kreativni strateg</span><span data-lang="en">Creative Strategist</span></h3><div class="ts"><a class="t" href="creative-strategist/"><img src="img/t/cs-4.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span></b><span class="d"><span data-lang="sr">Kreativnost koja ima poslovni cilj.</span><span data-lang="en">Creativity with a business goal.</span></span></span></a>
-<a class="t" href="creative-strategist/#market-entry"><img src="img/t/me-rukovanje.jpg" alt="" loading="lazy"><span class="tx"><b>Market Entry</b><span class="d"><span data-lang="sr">Most između Srbije i Emirata.</span><span data-lang="en">A bridge between Serbia and the Emirates.</span></span></span></a>
-<a class="t" href="kviz/"><img src="img/t/qs-publika.jpg" alt="" loading="lazy"><span class="tx"><b>Quizstorming</b><span class="d"><span data-lang="sr">Timska radionica kroz kviz.</span><span data-lang="en">A team workshop played as a quiz.</span></span></span></a>
-<a class="t" href="https://mojazzm.com" target="_blank" rel="noopener"><img src="img/t/zzm-g1.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></b><span class="d"><span data-lang="sr">Zdrav život i dugovečnost.</span><span data-lang="en">Healthy living and longevity.</span></span></span></a></div></div>
-</div><p class="more"><a class="btn" href="galerija/"><span data-lang="sr">Fotografije i snimci →</span><span data-lang="en">Photos and videos →</span></a> <a class="btn" href="blog/">Blog →</a></p>
+<h2><span data-lang="sr">Na čemu radim</span><span data-lang="en">What I work on</span><span data-lang="de">Woran ich arbeite</span><span data-lang="ar">ما أعمل عليه</span></h2>
+<div class="g g3" id="mediji"><h3><span data-lang="sr">Mediji</span><span data-lang="en">Media</span><span data-lang="de">Medien</span><span data-lang="ar">الإعلام</span></h3><div class="ts"><a class="t" href="milioner/"><img src="img/t/kviz-1.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span><span data-lang="de">Wer wird Millionär?</span><span data-lang="ar">من سيربح المليون؟</span></b><span class="d"><span data-lang="sr">Voditelj kviza na Novoj S.</span><span data-lang="en">Quiz host on Nova S.</span><span data-lang="de">Quizmoderator bei Nova&nbsp;S.</span><span data-lang="ar">مقدّم البرنامج على Nova&nbsp;S.</span></span></span></a>
+<a class="t" href="https://evansmedia.net" target="_blank" rel="noopener"><img src="img/t/evans-3.jpg" alt="" loading="lazy"><span class="tx"><b>Evans Media Group</b><span class="d"><span data-lang="sr">Video produkcija iz Dubaija.</span><span data-lang="en">Video production from Dubai.</span><span data-lang="de">Videoproduktion aus Dubai.</span><span data-lang="ar">إنتاج فيديو من دبي.</span></span></span></a>
+<a class="t" href="https://poddster.com" target="_blank" rel="noopener"><img src="img/t/poddster-1.jpg" alt="" loading="lazy"><span class="tx"><b>Poddster &amp; PodClub</b><span class="d"><span data-lang="sr">Podkast studiji i zajednica kreatora.</span><span data-lang="en">Podcast studios and a creator community.</span><span data-lang="de">Podcast-Studios und eine Creator-Community.</span><span data-lang="ar">استوديوهات بودكاست ومجتمع لصنّاع المحتوى.</span></span></span></a>
+<a class="t" href="galerija/#nastupi"><img src="img/t/ivan-technovation.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span><span data-lang="de">Moderator &amp; Speaker</span><span data-lang="ar">مقدّم ومتحدّث</span></b><span class="d"><span data-lang="sr">Konferencije, paneli i predavanja.</span><span data-lang="en">Conferences, panels and talks.</span><span data-lang="de">Konferenzen, Panels und Vorträge.</span><span data-lang="ar">مؤتمرات وجلسات حوارية ومحاضرات.</span></span></span></a>
+<a class="t" href="https://dubai.nasbiro.com" target="_blank" rel="noopener"><img src="img/t/biro-foto.jpg" alt="" loading="lazy"><span class="tx"><b>Naš Biro</b><span class="d"><span data-lang="sr">Lokalni portali za zajednice.</span><span data-lang="en">Local news sites for communities.</span><span data-lang="de">Lokale Nachrichtenportale für Communitys.</span><span data-lang="ar">منصات إخبارية محلية للجاليات.</span></span></span></a>
+<a class="t" href="https://thesandclubpodcast.com" target="_blank" rel="noopener"><img src="img/t/sand-1.jpg" alt="" loading="lazy"><span class="tx"><b>The Sand Club Podcast</b><span class="d"><span data-lang="sr">Golf podkast iz Dubaija.</span><span data-lang="en">A golf podcast from Dubai.</span><span data-lang="de">Ein Golf-Podcast aus Dubai.</span><span data-lang="ar">بودكاست غولف من دبي.</span></span></span></a></div></div>
+<div class="gg"><div class="g g1" id="ai"><h3><span data-lang="sr en">AI</span><span data-lang="de">KI</span><span data-lang="ar">الذكاء الاصطناعي</span></h3><div class="ts"><a class="t" href="https://olympus-stack.com" target="_blank" rel="noopener"><img src="img/t/olympus-hram2.jpg" alt="" loading="lazy"><span class="tx"><b>Olympus Stack</b><span class="d"><span data-lang="sr">AI sistem za medije, izdavače i PR agencije.</span><span data-lang="en">AI system for media, publishers and PR agencies.</span><span data-lang="de">KI-System für Medien, Verlage und PR-Agenturen.</span><span data-lang="ar">نظام ذكاء اصطناعي للإعلام والناشرين ووكالات العلاقات العامة.</span></span></span></a>
+<a class="t" href="humans-in-the-ai-loop/"><img src="img/t/hail2-thumb.jpg" alt="" loading="lazy"><span class="tx"><b>Humans in the AI Loop</b><span class="d"><span data-lang="sr">Podkast o AI-ju u medijima.</span><span data-lang="en">A podcast on AI in media.</span><span data-lang="de">Ein Podcast über KI in den Medien.</span><span data-lang="ar">بودكاست عن الذكاء الاصطناعي في الإعلام.</span></span></span></a></div></div>
+<div class="g g2" id="creative-strategist"><h3><span data-lang="sr">Kreativni strateg</span><span data-lang="en">Creative Strategist</span><span data-lang="de">Kreativstratege</span><span data-lang="ar">الاستراتيجي الإبداعي</span></h3><div class="ts"><a class="t" href="creative-strategist/"><img src="img/t/cs-4.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span><span data-lang="de">Kreativstrategie</span><span data-lang="ar">الاستراتيجية الإبداعية</span></b><span class="d"><span data-lang="sr">Kreativnost koja ima poslovni cilj.</span><span data-lang="en">Creativity with a business goal.</span><span data-lang="de">Kreativität mit Geschäftsziel.</span><span data-lang="ar">إبداع له هدف تجاري.</span></span></span></a>
+<a class="t" href="creative-strategist/#market-entry"><img src="img/t/me-rukovanje.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr en">Market Entry</span><span data-lang="de">Markteintritt</span><span data-lang="ar">دخول السوق</span></b><span class="d"><span data-lang="sr">Most između Srbije i Emirata.</span><span data-lang="en">A bridge between Serbia and the Emirates.</span><span data-lang="de">Eine Brücke zwischen Serbien und den Emiraten.</span><span data-lang="ar">جسر بين صربيا والإمارات.</span></span></span></a>
+<a class="t" href="kviz/"><img src="img/t/qs-publika.jpg" alt="" loading="lazy"><span class="tx"><b>Quizstorming</b><span class="d"><span data-lang="sr">Timska radionica kroz kviz.</span><span data-lang="en">A team workshop played as a quiz.</span><span data-lang="de">Ein Team-Workshop als Quiz.</span><span data-lang="ar">ورشة عمل للفرق على شكل مسابقة.</span></span></span></a>
+<a class="t" href="https://mojazzm.com" target="_blank" rel="noopener"><img src="img/t/zzm-g1.jpg" alt="" loading="lazy"><span class="tx"><b><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span><span data-lang="de">Zone für Gesundheit und Abnehmen</span><span data-lang="ar">منطقة الصحة وإنقاص الوزن</span></b><span class="d"><span data-lang="sr">Zdrav život i dugovečnost.</span><span data-lang="en">Healthy living and longevity.</span><span data-lang="de">Gesundes Leben und Langlebigkeit.</span><span data-lang="ar">حياة صحية وعمر مديد.</span></span></span></a></div></div>
+</div><p class="more"><a class="btn" href="galerija/"><span data-lang="sr">Fotografije i snimci →</span><span data-lang="en">Photos and videos →</span><span data-lang="de">Fotos und Videos →</span><span data-lang="ar">صور وفيديوهات ←</span></a> <a class="btn" href="blog/"><span data-lang="sr en de">Blog →</span><span data-lang="ar">المدوّنة ←</span></a></p>
 </section>
 
 <section class="cta" id="kontakt">
 <img src="img/ivan-bina.jpg" alt="Ivan Zeljković na bini, Technovation SEE 2026">
 <div class="shade"></div>
 <div class="cta-in wrap">
-<h2><span data-lang="sr">Konačan odgovor? Javite se.</span><span data-lang="en">Final answer? Get in touch.</span></h2>
-<p><span data-lang="sr">Sve novo je na mrežama.</span><span data-lang="en">Everything new is on social.</span></p><p class="fmail" style="font-size:clamp(20px,2.4vw,28px);margin:0 0 22px;color:#E9B949">hey@ivanzeljkovic.com</p>
+<h2><span data-lang="sr">Konačan odgovor? Javite se.</span><span data-lang="en">Final answer? Get in touch.</span><span data-lang="de">Letzte Antwort? Melden Sie sich.</span><span data-lang="ar">جواب نهائي؟ تواصل معي.</span></h2>
+<p><span data-lang="sr">Sve novo je na mrežama.</span><span data-lang="en">Everything new is on social.</span><span data-lang="de">Alles Neue gibt es auf Social Media.</span><span data-lang="ar">كل جديد تجده على مواقع التواصل.</span></p><p class="fmail" style="font-size:clamp(20px,2.4vw,28px);margin:0 0 22px;color:#E9B949">hey@ivanzeljkovic.com</p>
 <div class="soc">
 <a href="https://www.instagram.com/ivanzeljkovic" target="_blank" rel="noopener">Instagram</a>
 <a href="https://www.linkedin.com/in/ivanzeljkovic" target="_blank" rel="noopener">LinkedIn</a>
@@ -255,25 +264,11 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 </div>
 </section>
 
-<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></div>
+<div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span><span data-lang="de">Nach oben</span><span data-lang="ar">إلى الأعلى</span></a></div>
 <footer class="wrap">
 <div>© 2026 Ivan Zeljković · ivanzeljkovic.com</div>
-<div>Dubai · Beograd</div>
+<div><span data-lang="sr en">Dubai · Beograd</span><span data-lang="de">Dubai · Belgrad</span><span data-lang="ar">دبي · بلغراد</span></div>
 </footer>
 
-<script>
-(function(){
-  var b=document.body, btns=document.querySelectorAll('.lang button');
-  function set(l){
-    b.className='lang-'+l; document.documentElement.lang=l;
-    btns.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-set')===l)});
-    try{localStorage.setItem('lang',l)}catch(e){}
-  }
-  btns.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-set'))})});
-  var s=null; try{s=localStorage.getItem('lang')}catch(e){}
-  if(!s){ s=(navigator.language||'').toLowerCase().match(/^(sr|hr|bs|me|sh)/)?'sr':'en'; }
-  set(s);
-})();
-</script>
 </body>
 </html>

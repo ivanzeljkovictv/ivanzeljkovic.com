@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sr">
+<html lang="sr" data-title-de="Humans in the AI Loop – The Media and Communications AI Podcast | Ivan Zeljković" data-title-ar="Humans in the AI Loop – بودكاست الذكاء الاصطناعي في الإعلام والاتصال | إيفان زيلكوفيتش">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -81,7 +81,7 @@ footer a{color:var(--mut)}
 @media (max-width:640px){.sitehdr nav{gap:6px 14px;font-size:14px}.sitehdr .logo{font-size:19px}}
 
 .sitehdr .dd{position:relative;padding-bottom:6px;margin-bottom:-6px}.sitehdr .dd .menu{display:none;position:absolute;top:100%;left:-16px;min-width:270px;padding:10px 0;background:#0d1426;border:1px solid #3A3F4E;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:50}.sitehdr .dd:hover .menu,.dd:focus-within .menu{display:block}.sitehdr .dd .menu a{display:block;padding:9px 18px;white-space:nowrap;font-weight:700}.sitehdr .dd .menu a:hover{color:#F5B700;background:rgba(245,183,0,.08)}
-.lang-en [data-lang="sr"],.lang-sr [data-lang="en"]{display:none!important}
+.lang-sr [data-lang]:not([data-lang~="sr"]),.lang-en [data-lang]:not([data-lang~="en"]),.lang-de [data-lang]:not([data-lang~="de"]),.lang-ar [data-lang]:not([data-lang~="ar"]){display:none!important}
 .sitehdr .navr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
 .sitehdr .lang{display:flex;gap:4px;padding:4px;border:1px solid #3A3F4E;border-radius:999px}
 .sitehdr .lang button{min-width:48px;min-height:40px;border:0;border-radius:999px;background:transparent;color:#C8C2B4;font:800 14px Montserrat,Arial,sans-serif;cursor:pointer}
@@ -129,18 +129,30 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <link rel="apple-touch-icon" href="/icons/iz-apple-touch.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#050608">
+<link rel="stylesheet" href="/lang/lang.css?v=1">
 </head>
-<body class="lang-sr"><header class="wrap sitehdr">
+<body class="lang-sr"><script src="/lang/lang.js?v=1"></script><header class="wrap sitehdr">
 <a class="logo" href="../">IVAN ZELJKOVIĆ</a>
 <div class="navr">
 <nav>
-<a href="../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span></a>
-<div class="dd"><a href="../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span></span><a href="../milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span></a><a href="../galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg">AI</span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="../humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg">Creative Strategist</span><a href="../creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span></a><a href="../creative-strategist/#market-entry">Market Entry</a><a href="../kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span></a></div></div>
-<a href="../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span></a>
-<a href="../blog/">Blog</a>
-<a href="#zakazi"><span data-lang="sr">Kontakt</span><span data-lang="en">Contact</span></a>
+<div class="lang lang-m" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
+<button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
+</div>
+<a href="../"><span data-lang="sr">Početna</span><span data-lang="en">Home</span><span data-lang="de">Startseite</span><span data-lang="ar">الرئيسية</span></a>
+<div class="dd"><a href="../#projekti"><span data-lang="sr">Projekti</span><span data-lang="en">Projects</span><span data-lang="de">Projekte</span><span data-lang="ar">المشاريع</span> ▾</a><div class="menu"><span class="mg"><span data-lang="sr">Mediji</span><span data-lang="en">Media</span><span data-lang="de">Medien</span><span data-lang="ar">الإعلام</span></span><a href="../milioner/"><span data-lang="sr">Milioner</span><span data-lang="en">Millionaire</span><span data-lang="de">Wer wird Millionär?</span><span data-lang="ar">من سيربح المليون؟</span></a><a href="../galerija/#nastupi"><span data-lang="sr">Voditelj i predavač</span><span data-lang="en">Host &amp; speaker</span><span data-lang="de">Moderator &amp; Speaker</span><span data-lang="ar">مقدّم ومتحدّث</span></a><a href="https://evansmedia.net" target="_blank" rel="noopener">Evans Media Group</a><a href="https://poddster.com" target="_blank" rel="noopener">Poddster &amp; PodClub</a><a href="https://dubai.nasbiro.com" target="_blank" rel="noopener">Naš Biro</a><a href="https://thesandclubpodcast.com" target="_blank" rel="noopener">The Sand Club Podcast</a><span class="mg"><span data-lang="sr en">AI</span><span data-lang="de">KI</span><span data-lang="ar">الذكاء الاصطناعي</span></span><a href="https://olympus-stack.com" target="_blank" rel="noopener">Olympus Stack</a><a href="../humans-in-the-ai-loop/">Humans in the AI Loop</a><span class="mg"><span data-lang="sr en">Creative Strategist</span><span data-lang="de">Kreativstratege</span><span data-lang="ar">الاستراتيجي الإبداعي</span></span><a href="../creative-strategist/"><span data-lang="sr">Kreativna strategija</span><span data-lang="en">Creative strategy</span><span data-lang="de">Kreativstrategie</span><span data-lang="ar">الاستراتيجية الإبداعية</span></a><a href="../creative-strategist/#market-entry"><span data-lang="sr en">Market Entry</span><span data-lang="de">Markteintritt</span><span data-lang="ar">دخول السوق</span></a><a href="../kviz/">Quizstorming</a><a href="https://mojazzm.com" target="_blank" rel="noopener"><span data-lang="sr">Zona zdravlja i mršavljenja</span><span data-lang="en">Health and Weight Loss Zone</span><span data-lang="de">Zone für Gesundheit und Abnehmen</span><span data-lang="ar">منطقة الصحة وإنقاص الوزن</span></a></div></div>
+<a href="../galerija/"><span data-lang="sr">Galerija</span><span data-lang="en">Gallery</span><span data-lang="de">Galerie</span><span data-lang="ar">المعرض</span></a>
+<a href="../blog/"><span data-lang="sr en de">Blog</span><span data-lang="ar">المدوّنة</span></a>
+<a href="#zakazi"><span data-lang="sr">Kontakt</span><span data-lang="en">Contact</span><span data-lang="de">Kontakt</span><span data-lang="ar">تواصل</span></a>
 </nav>
-<div class="lang" role="group" aria-label="Jezik / Language"><button type="button" data-set="sr" class="on">SR</button><button type="button" data-set="en">EN</button></div>
+<div class="lang" role="group" aria-label="Jezik / Language / Sprache / اللغة">
+<button type="button" data-set="sr">SR</button>
+<button type="button" data-set="en">EN</button>
+<button type="button" data-set="de">DE</button>
+<button type="button" data-set="ar">AR</button>
+</div>
 </div>
 <button class="burger" type="button" aria-label="Meni / Menu" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button>
 <script>document.querySelectorAll('header nav a').forEach(function(a){a.addEventListener('click',function(){var h=a.closest('header');if(!a.parentNode.classList.contains('dd'))h.classList.remove('open')})})</script>
@@ -150,11 +162,11 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 <section class="hero">
 <div class="wrap in">
 <div>
-<span class="tag"><span data-lang="sr">Podkast</span><span data-lang="en">Podcast</span> · Olympus Stack</span>
+<span class="tag"><span data-lang="sr">Podkast</span><span data-lang="en">Podcast</span><span data-lang="de">Podcast</span><span data-lang="ar">بودكاست</span> · Olympus Stack</span>
 <h1>Humans in the <em>AI Loop</em></h1>
 <div class="sub">The Media and Communications AI Podcast</div>
-<p><span data-lang="sr">Dvojica ljudi sa po 30 godina u medijima razgovaraju o tome gde smo zaista sa veštačkom inteligencijom u medijima i komunikacijama. Bez straha i bez hajpa, iz prve ruke.</span><span data-lang="en">Two people with 30 years each in media talk about where we really are with artificial intelligence in media and communications. No fear, no hype, first hand.</span></p>
-<p><span data-lang="sr">Vladimir Lelićanin i Ivan Zeljković. Snimamo uživo, na engleskom, u Poddster studiju u Dubaiju.</span><span data-lang="en">Vladimir Lelićanin and Ivan Zeljković. Recorded live, in English, at the Poddster studio in Dubai.</span></p>
+<p><span data-lang="sr">Dvojica ljudi sa po 30 godina u medijima razgovaraju o tome gde smo zaista sa veštačkom inteligencijom u medijima i komunikacijama. Bez straha i bez hajpa, iz prve ruke.</span><span data-lang="en">Two people with 30 years each in media talk about where we really are with artificial intelligence in media and communications. No fear, no hype, first hand.</span><span data-lang="de">Zwei Menschen mit je 30 Jahren Medienerfahrung sprechen darüber, wo wir mit künstlicher Intelligenz in Medien und Kommunikation wirklich stehen. Ohne Angst, ohne Hype, aus erster Hand.</span><span data-lang="ar">شخصان لكلٍّ منهما 30 عاماً في الإعلام يتحدثان عن موقعنا الحقيقي من الذكاء الاصطناعي في الإعلام والاتصال. بلا خوف وبلا مبالغة، ومن التجربة المباشرة.</span></p>
+<p><span data-lang="sr">Vladimir Lelićanin i Ivan Zeljković. Snimamo uživo, na engleskom, u Poddster studiju u Dubaiju.</span><span data-lang="en">Vladimir Lelićanin and Ivan Zeljković. Recorded live, in English, at the Poddster studio in Dubai.</span><span data-lang="de">Vladimir Lelićanin und Ivan Zeljković. Live aufgenommen, auf Englisch, im Poddster-Studio in Dubai.</span><span data-lang="ar">فلاديمير ليليتشانين وإيفان زيلكوفيتش. نسجّل مباشرةً، بالإنجليزية، في استوديو Poddster في دبي.</span></p>
 <a class="btn" href="https://olympus-stack.com" target="_blank" rel="noopener">olympus-stack.com ↗</a>
 </div>
 <img src="../img/hail2-logo.jpg" alt="Humans in the AI Loop – The Media and Communications AI Podcast">
@@ -163,34 +175,34 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 
 <section class="mantra">
 <div class="wrap">
-<span class="tag"><span data-lang="sr">Zašto postoji</span><span data-lang="en">Why it exists</span></span>
+<span class="tag"><span data-lang="sr">Zašto postoji</span><span data-lang="en">Why it exists</span><span data-lang="de">Warum es ihn gibt</span><span data-lang="ar">لماذا وُجد</span></span>
 <div class="lines">We record this podcast live.<br><span class="g">This isn't AI.</span><br>We use Olympus Stack right here in the show,<br>but it doesn't work without people.<br><span class="g">Your input, your output.<br>And two humans in the loop.</span></div>
-<p class="note"><span data-lang="sr">Ovim rečima počinje svaka epizoda, i to je cela filozofija. AI je alat koji ubrzava posao, ali ukus, značenje i odgovornost ostaju ljudima. Čovek mora da ostane u petlji.</span><span data-lang="en">Every episode opens with these words, and that is the whole philosophy. AI is a tool that speeds up the work, but taste, meaning and responsibility stay with people. A human has to stay in the loop.</span></p>
+<p class="note"><span data-lang="sr">Ovim rečima počinje svaka epizoda, i to je cela filozofija. AI je alat koji ubrzava posao, ali ukus, značenje i odgovornost ostaju ljudima. Čovek mora da ostane u petlji.</span><span data-lang="en">Every episode opens with these words, and that is the whole philosophy. AI is a tool that speeds up the work, but taste, meaning and responsibility stay with people. A human has to stay in the loop.</span><span data-lang="de">Mit diesen Worten beginnt jede Folge, und das ist die ganze Philosophie. KI ist ein Werkzeug, das die Arbeit beschleunigt, aber Geschmack, Bedeutung und Verantwortung bleiben beim Menschen. Der Mensch muss in der Schleife bleiben.</span><span data-lang="ar">بهذه الكلمات تبدأ كل حلقة، وهذه هي الفلسفة كلها. الذكاء الاصطناعي أداة تسرّع العمل، لكن الذوق والمعنى والمسؤولية تبقى للإنسان. يجب أن يبقى الإنسان داخل الحلقة.</span></p>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2><span data-lang="sr">Kako razmišljamo</span><span data-lang="en">How we think</span></h2>
+<h2><span data-lang="sr">Kako razmišljamo</span><span data-lang="en">How we think</span><span data-lang="de">Wie wir denken</span><span data-lang="ar">كيف نفكّر</span></h2>
 <div class="grid">
-<div class="pcard"><h3><span data-lang="sr">Ljudi u petlji</span><span data-lang="en">Humans in the loop</span></h3><p><span data-lang="sr">Mašine skaliraju posao, ljudi čuvaju smisao. Ne pitamo da li će AI zameniti novinare, nego kako da im vrati vreme za ono što samo ljudi umeju.</span><span data-lang="en">Machines scale the work, humans keep the meaning. We don't ask whether AI will replace journalists, but how it can give them back time for what only people can do.</span></p></div>
-<div class="pcard"><h3><span data-lang="sr">Priče, ne demo</span><span data-lang="en">Stories, not demos</span></h3><p><span data-lang="sr">Ovo nije tutorijal ni prezentacija softvera. Pričamo o tome šta se zaista dešava u redakcijama, agencijama i brendovima. Olympus Stack je vozilo, ne tema.</span><span data-lang="en">This is not a tutorial or a software demo. We talk about what is really happening in newsrooms, agencies and brands. Olympus Stack is the vehicle, not the topic.</span></p></div>
-<div class="pcard"><h3><span data-lang="sr">Dva sveta, pola-pola</span><span data-lang="en">Two worlds, 50/50</span></h3><p><span data-lang="sr">U svakoj epizodi Ivan pita Vladu o tehnologiji i softveru, a Vlada pita Ivana o medijima i komunikacijama. Tehnologija i priča, za istim stolom.</span><span data-lang="en">In every episode Ivan asks Vlada about technology and software, and Vlada asks Ivan about media and communications. Technology and storytelling at the same table.</span></p></div>
-<div class="pcard"><h3><span data-lang="sr">Treći učesnik</span><span data-lang="en">The third participant</span></h3><p><span data-lang="sr">U epizodama o aktuelnostima Olympus Stack donosi vesti dana koje je sam pronašao. Svaka epizoda stoji samostalno, kao da je gledate prvi put.</span><span data-lang="en">In current affairs episodes, Olympus Stack brings the news of the day it found on its own. Every episode stands alone, as if you were watching for the first time.</span></p></div>
+<div class="pcard"><h3><span data-lang="sr">Ljudi u petlji</span><span data-lang="en">Humans in the loop</span><span data-lang="de">Menschen in der Schleife</span><span data-lang="ar">البشر داخل الحلقة</span></h3><p><span data-lang="sr">Mašine skaliraju posao, ljudi čuvaju smisao. Ne pitamo da li će AI zameniti novinare, nego kako da im vrati vreme za ono što samo ljudi umeju.</span><span data-lang="en">Machines scale the work, humans keep the meaning. We don't ask whether AI will replace journalists, but how it can give them back time for what only people can do.</span><span data-lang="de">Maschinen skalieren die Arbeit, Menschen bewahren den Sinn. Wir fragen nicht, ob KI Journalisten ersetzt, sondern wie sie ihnen Zeit für das zurückgibt, was nur Menschen können.</span><span data-lang="ar">الآلات توسّع نطاق العمل، والبشر يحفظون المعنى. لا نسأل إن كان الذكاء الاصطناعي سيحلّ محل الصحفيين، بل كيف يعيد إليهم الوقت لما لا يجيده إلا البشر.</span></p></div>
+<div class="pcard"><h3><span data-lang="sr">Priče, ne demo</span><span data-lang="en">Stories, not demos</span><span data-lang="de">Geschichten statt Demos</span><span data-lang="ar">قصص لا عروض توضيحية</span></h3><p><span data-lang="sr">Ovo nije tutorijal ni prezentacija softvera. Pričamo o tome šta se zaista dešava u redakcijama, agencijama i brendovima. Olympus Stack je vozilo, ne tema.</span><span data-lang="en">This is not a tutorial or a software demo. We talk about what is really happening in newsrooms, agencies and brands. Olympus Stack is the vehicle, not the topic.</span><span data-lang="de">Das ist weder ein Tutorial noch eine Software-Präsentation. Wir sprechen darüber, was in Redaktionen, Agenturen und Marken wirklich passiert. Olympus Stack ist das Fahrzeug, nicht das Thema.</span><span data-lang="ar">هذا ليس درساً تعليمياً ولا عرضاً لبرنامج. نتحدث عمّا يحدث فعلاً في غرف الأخبار والوكالات والعلامات التجارية. Olympus Stack هو المركبة، لا الموضوع.</span></p></div>
+<div class="pcard"><h3><span data-lang="sr">Dva sveta, pola-pola</span><span data-lang="en">Two worlds, 50/50</span><span data-lang="de">Zwei Welten, halb und halb</span><span data-lang="ar">عالمان، مناصفةً</span></h3><p><span data-lang="sr">U svakoj epizodi Ivan pita Vladu o tehnologiji i softveru, a Vlada pita Ivana o medijima i komunikacijama. Tehnologija i priča, za istim stolom.</span><span data-lang="en">In every episode Ivan asks Vlada about technology and software, and Vlada asks Ivan about media and communications. Technology and storytelling at the same table.</span><span data-lang="de">In jeder Folge fragt Ivan Vlada nach Technologie und Software, und Vlada fragt Ivan nach Medien und Kommunikation. Technologie und Storytelling an einem Tisch.</span><span data-lang="ar">في كل حلقة يسأل إيفان فلادا عن التقنية والبرمجيات، ويسأل فلادا إيفان عن الإعلام والاتصال. التقنية والقصة على طاولة واحدة.</span></p></div>
+<div class="pcard"><h3><span data-lang="sr">Treći učesnik</span><span data-lang="en">The third participant</span><span data-lang="de">Der dritte Teilnehmer</span><span data-lang="ar">المشارك الثالث</span></h3><p><span data-lang="sr">U epizodama o aktuelnostima Olympus Stack donosi vesti dana koje je sam pronašao. Svaka epizoda stoji samostalno, kao da je gledate prvi put.</span><span data-lang="en">In current affairs episodes, Olympus Stack brings the news of the day it found on its own. Every episode stands alone, as if you were watching for the first time.</span><span data-lang="de">In den Folgen über Aktuelles bringt Olympus Stack die Nachrichten des Tages mit, die es selbst gefunden hat. Jede Folge steht für sich, als würden Sie zum ersten Mal zuschauen.</span><span data-lang="ar">في حلقات الشؤون الراهنة يقدّم Olympus Stack أخبار اليوم التي وجدها بنفسه. وكل حلقة قائمة بذاتها، كأنك تشاهد للمرة الأولى.</span></p></div>
 </div>
 </div>
 </section>
 
 <section style="padding-top:20px">
 <div class="wrap">
-<h2><span data-lang="sr">Kome se obraćamo</span><span data-lang="en">Who it's for</span></h2>
-<p style="color:var(--mut);font-size:18px;max-width:720px"><span data-lang="sr">Svima koji rade sa sadržajem i pitaju se šta AI znači za njihov posao, njihov tim i njihovu publiku.</span><span data-lang="en">Everyone who works with content and wonders what AI means for their job, their team and their audience.</span></p>
+<h2><span data-lang="sr">Kome se obraćamo</span><span data-lang="en">Who it's for</span><span data-lang="de">Für wen wir das machen</span><span data-lang="ar">لمن نتوجّه</span></h2>
+<p style="color:var(--mut);font-size:18px;max-width:720px"><span data-lang="sr">Svima koji rade sa sadržajem i pitaju se šta AI znači za njihov posao, njihov tim i njihovu publiku.</span><span data-lang="en">Everyone who works with content and wonders what AI means for their job, their team and their audience.</span><span data-lang="de">Für alle, die mit Inhalten arbeiten und sich fragen, was KI für ihren Job, ihr Team und ihr Publikum bedeutet.</span><span data-lang="ar">لكل من يعمل في المحتوى ويتساءل عمّا يعنيه الذكاء الاصطناعي لعمله وفريقه وجمهوره.</span></p>
 <div class="who">
-<span><span data-lang="sr">Novinari i urednici</span><span data-lang="en">Journalists and editors</span></span>
-<span><span data-lang="sr">Radio i televizija</span><span data-lang="en">Radio and TV</span></span>
-<span><span data-lang="sr">Portali i izdavači</span><span data-lang="en">News sites and publishers</span></span>
-<span><span data-lang="sr">PR i agencije</span><span data-lang="en">PR and agencies</span></span>
-<span><span data-lang="sr">Brendovi i timovi za komunikacije</span><span data-lang="en">Brands and comms teams</span></span>
+<span><span data-lang="sr">Novinari i urednici</span><span data-lang="en">Journalists and editors</span><span data-lang="de">Journalisten und Redakteure</span><span data-lang="ar">الصحفيون والمحرّرون</span></span>
+<span><span data-lang="sr">Radio i televizija</span><span data-lang="en">Radio and TV</span><span data-lang="de">Radio und Fernsehen</span><span data-lang="ar">الإذاعة والتلفزيون</span></span>
+<span><span data-lang="sr">Portali i izdavači</span><span data-lang="en">News sites and publishers</span><span data-lang="de">Portale und Verlage</span><span data-lang="ar">المواقع الإخبارية والناشرون</span></span>
+<span><span data-lang="sr">PR i agencije</span><span data-lang="en">PR and agencies</span><span data-lang="de">PR und Agenturen</span><span data-lang="ar">العلاقات العامة والوكالات</span></span>
+<span><span data-lang="sr">Brendovi i timovi za komunikacije</span><span data-lang="en">Brands and comms teams</span><span data-lang="de">Marken und Kommunikationsteams</span><span data-lang="ar">العلامات التجارية وفرق الاتصال</span></span>
 </div>
 </div>
 </section>
@@ -204,12 +216,12 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 
 <section style="padding-top:20px">
 <div class="wrap">
-<h2><span data-lang="sr">Voditelji</span><span data-lang="en">Hosts</span></h2>
+<h2><span data-lang="sr">Voditelji</span><span data-lang="en">Hosts</span><span data-lang="de">Hosts</span><span data-lang="ar">المقدّمان</span></h2>
 <div class="hosts">
-<div class="host"><b>Vladimir Lelićanin</b><i><span data-lang="sr">Co-founder i chief architect, Olympus Stack</span><span data-lang="en">Co-founder and chief architect, Olympus Stack</span></i><p><span data-lang="sr">Idejni tvorac Olympus Stacka. Oko 30 godina u medijima i tehnologiji, predaje web development na SAE institutu, a kroz njegove časove prošli su mnogi srpski developeri.</span><span data-lang="en">The mind behind Olympus Stack. Around 30 years in media and technology, he teaches web development at SAE Institute, and many Serbian developers came out of his classes.</span></p></div>
-<div class="host"><b>Ivan Zeljković</b><i><span data-lang="sr">Co-founder, Olympus Stack, medijska strana tima</span><span data-lang="en">Co-founder, Olympus Stack, the media side of the team</span></i><p><span data-lang="sr">Više od 30 godina u radiju, televiziji i digitalnim medijima, voditelj kviza „Želite li da postanete milioner?“ u Srbiji i suosnivač Poddster podkast studija u Dubaiju.</span><span data-lang="en">More than 30 years in radio, television and digital media, host of “Who Wants to Be a Millionaire?” in Serbia and co-founder of the Poddster podcast studios in Dubai.</span></p></div>
+<div class="host"><b>Vladimir Lelićanin</b><i><span data-lang="sr">Co-founder i chief architect, Olympus Stack</span><span data-lang="en">Co-founder and chief architect, Olympus Stack</span><span data-lang="de">Co-Founder und Chief Architect, Olympus Stack</span><span data-lang="ar">شريك مؤسس وكبير معماريي الأنظمة، Olympus Stack</span></i><p><span data-lang="sr">Idejni tvorac Olympus Stacka. Oko 30 godina u medijima i tehnologiji, predaje web development na SAE institutu, a kroz njegove časove prošli su mnogi srpski developeri.</span><span data-lang="en">The mind behind Olympus Stack. Around 30 years in media and technology, he teaches web development at SAE Institute, and many Serbian developers came out of his classes.</span><span data-lang="de">Der geistige Vater von Olympus Stack. Seit rund 30 Jahren in Medien und Technologie, unterrichtet er Webentwicklung am SAE Institute, und viele serbische Entwickler haben seine Kurse besucht.</span><span data-lang="ar">صاحب فكرة Olympus Stack. نحو 30 عاماً في الإعلام والتقنية، يدرّس تطوير الويب في معهد SAE، وقد تخرّج في دروسه كثير من المطوّرين الصرب.</span></p></div>
+<div class="host"><b>Ivan Zeljković</b><i><span data-lang="sr">Co-founder, Olympus Stack, medijska strana tima</span><span data-lang="en">Co-founder, Olympus Stack, the media side of the team</span><span data-lang="de">Co-Founder, Olympus Stack, die Medienseite des Teams</span><span data-lang="ar">شريك مؤسس، Olympus Stack، الجانب الإعلامي في الفريق</span></i><p><span data-lang="sr">Više od 30 godina u radiju, televiziji i digitalnim medijima, voditelj kviza „Želite li da postanete milioner?“ u Srbiji i suosnivač Poddster podkast studija u Dubaiju.</span><span data-lang="en">More than 30 years in radio, television and digital media, host of “Who Wants to Be a Millionaire?” in Serbia and co-founder of the Poddster podcast studios in Dubai.</span><span data-lang="de">Mehr als 30 Jahre in Radio, Fernsehen und digitalen Medien, Moderator des Quiz „Wer wird Millionär?“ in Serbien und Mitgründer der Poddster Podcast-Studios in Dubai.</span><span data-lang="ar">أكثر من 30 عاماً في الإذاعة والتلفزيون والإعلام الرقمي، مقدّم «من سيربح المليون؟» في صربيا وشريك مؤسس في استوديوهات Poddster للبودكاست في دبي.</span></p></div>
 </div>
-<p class="band"><span data-lang="sr">Pre 30 godina svirali su zajedno u bendu. Danas zajedno grade AI za medije, a u svakoj epizodi takmiče se ko će onog drugog bolje predstaviti.</span><span data-lang="en">Thirty years ago they played in a band together. Today they build AI for media together, and in every episode they compete over who introduces the other one better.</span></p>
+<p class="band"><span data-lang="sr">Pre 30 godina svirali su zajedno u bendu. Danas zajedno grade AI za medije, a u svakoj epizodi takmiče se ko će onog drugog bolje predstaviti.</span><span data-lang="en">Thirty years ago they played in a band together. Today they build AI for media together, and in every episode they compete over who introduces the other one better.</span><span data-lang="de">Vor 30 Jahren spielten sie zusammen in einer Band. Heute entwickeln sie gemeinsam KI für Medien, und in jeder Folge wetteifern sie darum, wer den anderen besser vorstellt.</span><span data-lang="ar">قبل 30 عاماً عزفا معاً في فرقة موسيقية. واليوم يبنيان معاً الذكاء الاصطناعي للإعلام، وفي كل حلقة يتنافسان على من يقدّم الآخر بشكل أفضل.</span></p>
 </div>
 </section>
 
@@ -227,28 +239,14 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 
 <section class="cta" id="kontakt">
 <div class="wrap">
-<h2><span data-lang="sr">Želite ovako nešto za svoj brend?</span><span data-lang="en">Want something like this for your brand?</span></h2>
-<p><span data-lang="sr">Ako želite ovakav sadržaj za svoju medijsku kuću, agenciju ili brend, zakažite demo Olympus Stacka.</span><span data-lang="en">If you want content like this for your media house, your agency or your brand, book an Olympus Stack demo.</span></p>
-<a class="btn" href="https://olympus-stack.com" target="_blank" rel="noopener"><span data-lang="sr">Zakažite demo</span><span data-lang="en">Book a demo</span> ↗</a>
+<h2><span data-lang="sr">Želite ovako nešto za svoj brend?</span><span data-lang="en">Want something like this for your brand?</span><span data-lang="de">Möchten Sie so etwas für Ihre Marke?</span><span data-lang="ar">هل تريد شيئاً كهذا لعلامتك التجارية؟</span></h2>
+<p><span data-lang="sr">Ako želite ovakav sadržaj za svoju medijsku kuću, agenciju ili brend, zakažite demo Olympus Stacka.</span><span data-lang="en">If you want content like this for your media house, your agency or your brand, book an Olympus Stack demo.</span><span data-lang="de">Wenn Sie solche Inhalte für Ihr Medienhaus, Ihre Agentur oder Ihre Marke möchten, buchen Sie eine Demo von Olympus Stack.</span><span data-lang="ar">إذا أردت محتوى كهذا لمؤسستك الإعلامية أو وكالتك أو علامتك التجارية، فاحجز عرضاً توضيحياً لـ Olympus Stack.</span></p>
+<a class="btn" href="https://olympus-stack.com" target="_blank" rel="noopener"><span data-lang="sr">Zakažite demo</span><span data-lang="en">Book a demo</span><span data-lang="de">Demo buchen</span><span data-lang="ar">احجز عرضاً توضيحياً</span> ↗</a>
 <p style="margin-top:22px"><a href="mailto:hey@ivanzeljkovic.com">hey@ivanzeljkovic.com</a></p>
 </div>
 </section>
 
-<footer><p><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span></a></p><a href="../">ivanzeljkovic.com</a><p class="fmail">hey@ivanzeljkovic.com</p></footer>
+<footer><p><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span><span data-lang="de">Nach oben</span><span data-lang="ar">إلى الأعلى</span></a></p><a href="../">ivanzeljkovic.com</a><p class="fmail">hey@ivanzeljkovic.com</p></footer>
 
-<script>
-(function(){
-  var b=document.body, btns=document.querySelectorAll('.lang button');
-  function set(l){
-    b.className='lang-'+l; document.documentElement.lang=l;
-    btns.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-set')===l)});
-    try{localStorage.setItem('lang',l)}catch(e){}
-  }
-  btns.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-set'))})});
-  var s=null; try{s=localStorage.getItem('lang')}catch(e){}
-  if(!s){ s=(navigator.language||'').toLowerCase().match(/^(sr|hr|bs|me|sh)/)?'sr':'en'; }
-  set(s);
-})();
-</script>
 </body>
 </html>
