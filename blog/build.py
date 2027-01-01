@@ -96,6 +96,7 @@ def page(titles, desc, img, path, up, body, lang):
 <a href="{up}">{words('Početna', 'Home', 'Startseite', 'الرئيسية')}</a>
 {menu}
 <a href="{up}galerija/">{words('Galerija', 'Gallery', 'Galerie', 'المعرض')}</a>
+<a href="{up}drustvene-mreze/">{words('Mreže', 'Social', 'Social', 'التواصل')}</a>
 <a href="{up}blog/">{ml(BLOG)}</a>
 </nav>
 {LANG}
