@@ -28,6 +28,7 @@ button{width:46px;height:46px;padding:11px;border:2px solid #fff;background:#000
 button svg{display:block;width:100%;height:100%;fill:#fff}
 button:focus-visible{outline:3px solid #ff0}
 button.off svg{fill:#777}
+.emb nav,.emb #fire,.emb #pad,.emb #jump,.emb #ab{display:none}
 </style>
 </head>
 <body>
@@ -44,8 +45,9 @@ button.off svg{fill:#777}
 <button id="bom"><svg viewBox="0 0 12 8"><path d="M4 0h1v1h2V0h1v2H7v1h1v3H7v1H5V6H4V3h1V2H4z"/></svg>BOMBA</button>
 </div>
 <script>
+if(/[?&]e=1/.test(location.search))document.documentElement.classList.add('emb');
 {
-const $=i=>document.getElementById(i), scr=$('scr'), cx=scr.getContext('2d'), bor=$('border'), bx=bor.getContext('2d');
+const EM=document.documentElement.classList.contains('emb'), $=i=>document.getElementById(i), scr=$('scr'), cx=scr.getContext('2d'), bor=$('border'), bx=bor.getContext('2d');
 const img=cx.createImageData(256,192), out=new Uint32Array(img.data.buffer);
 // 8 boja, dve jačine
 const rgb=(r,g,b)=>(255<<24|b<<16|g<<8|r)>>>0;
@@ -174,7 +176,7 @@ function drawTitle(){cls();
   big('NISKI',2,1);big('LET',2,9);
   SHIP.forEach((l,j)=>{for(let i=0;i<16;i++)if(l[i]=='#')box(172+i*4,82+j*4,4,4)});attr(21,10,9,5,15);
   put(ROCK,212,124,10);
-  text('LEVI PALAC: LETI',2,17,7);text('DESNI: LASER I BOMBE',2,18,7);
+  text(EM?'Z X Q A  LETI':'LEVI PALAC: LETI',2,17,7);text(EM?'P LASER   L BOMBA':'DESNI: LASER I BOMBE',2,18,7);
   text('REKORD '+String(hi).padStart(5,'0'),-1,20,14);
 }
 function drawGame(){cls();const C=cam|0;
@@ -204,7 +206,7 @@ function panel(s,p){box(64,80,128,24,0);attr(8,10,16,3,15,p);text(s,-1,11)}
 
 let load=null;
 function startLoad(){audio();if(matchMedia('(prefers-reduced-motion:reduce)').matches){toTitle();return}
-  drawTitle();load={px:px.slice(),ink:ink.slice(),pap:pap.slice()};text('DODIRNI ZA POČETAK',-1,22,15);st='load';t=0;lastB=-1;tapeOn()}
+  drawTitle();load={px:px.slice(),ink:ink.slice(),pap:pap.slice()};text(EM?'PRITISNI P ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15);st='load';t=0;lastB=-1;tapeOn()}
 function toTitle(){tapeOff();st='title';t=0;border(1)}
 let lastB=-1;
 function stripes(){const f=t*12|0;if(f==lastB)return;lastB=f;const pilot=t<1.5;let y=pilot?-(f%8):0,k=0;
@@ -225,17 +227,17 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
     if(st=='clear'&&t>3.2){loop++;world(loop);begin(0)}}
   if(st=='boot'){cls(0,7);text('NISKI LET',-1,9,0);if((now/500|0)%2)text('DODIRNI EKRAN',-1,12,1);text('OKRENI TELEFON VODORAVNO',-1,20,0);text('ZA NAJVEĆU SLIKU',-1,22,0)}
   else if(st=='load')drawLoad();
-  else if(st=='title'){drawTitle();if((t*2|0)%2==0)text('DODIRNI ZA POČETAK',-1,22,15)}
+  else if(st=='title'){drawTitle();if((t*2|0)%2==0)text(EM?'PRITISNI P ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15)}
   else drawGame();
   flush()}
 
-function act(){audio();if(st=='title'&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches)goFull();if(paused){setPause(false);return}
+function act(){audio();if(st=='title'&&!document.fullscreenElement&&!EM&&matchMedia('(pointer:coarse)').matches)goFull();if(paused){setPause(false);return}
   if(st=='boot'){if(matchMedia('(pointer:coarse)').matches)goFull();startLoad()}
   else if(st=='load'){if(t>.4)toTitle()}else if(st=='title'){if(t>.3)newGame()}else if(st=='over'&&t>.7)toTitle()}
 const setPause=p=>{paused=p&&['play','dead','clear'].includes(st)};
 
 let unit=1,lp=null,pid=null,moved=0;
-function size(){const d=devicePixelRatio||1,W=innerWidth,H=innerHeight,f=Math.min(W*d/256,H*d/192),k=f>=2?Math.floor(f):f;unit=k/d;
+function size(){const d=devicePixelRatio||1,W=innerWidth,H=innerHeight,f=Math.min(W*d/256,H*d/192)*(EM?.87:1),k=f>=(EM?4:2)?Math.floor(f):f;unit=k/d;
   const w=256*unit,h=192*unit;scr.style.width=w+'px';scr.style.height=h+'px';scr.style.left=Math.round((W-w)/2*d)/d+'px';
   scr.style.top=Math.round((H>W?Math.min((H-h)/2,Math.max(64,(H-h)*.2)):(H-h)/2)*d)/d+'px'}
 addEventListener('resize',size);size();
