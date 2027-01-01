@@ -113,7 +113,7 @@ function drawTitle(){cls();
   const C=[2,2,6,6,4,5,5];
   [...'ZID'].forEach((ch,n)=>{for(let k=0;k<5;k++)for(let q=0;q<7;q++)if(bit(ch,k,q)){const c=6+n*7+k,r=2+q;box(c*8,r*8,7,7);attr(c,r,1,1,C[q]+8)}});
   for(let c=0;c<16;c++){box(c*16,96,15,7);attr(c*2,12,2,1,[2,3,6,4,5,1][c%6]+8)}
-  text(EM?'Z LEVO   X DESNO   P LOPTA':'PREVUCI PRST LEVO-DESNO',-1,15,7);
+  text(EM?'Z LEVO   X DESNO':'PREVUCI PRST LEVO-DESNO',-1,15,7);
   text('REKORD '+String(hi).padStart(5,'0'),-1,17,14);
   bat(112,154);attr(14,19,4,1,13);disc(136,147);
 }
@@ -127,7 +127,7 @@ function drawGame(){cls();
   attr(1,21,30,1,15);bat(batX,BY);
   if(st=='serve'){ball.x=batX+BW/2-BS/2;ball.y=BY-BS}
   if(st!='over'&&st!='clear'&&st!='lost')disc(ball.x,ball.y);
-  if(st=='serve')text(EM?'PRITISNI P ZA LOPTICU':'DODIRNI ZA LOPTICU',-1,15,15);
+  if(st=='serve')text(EM?'PRITISNI SPACE ZA LOPTICU':'DODIRNI ZA LOPTICU',-1,15,15);
   if(st=='clear')panel('NIVO OČIŠĆEN',4);
   if(st=='over')panel('KRAJ IGRE',2);
   if(paused)panel('PAUZA',1);
@@ -137,7 +137,7 @@ function panel(s,p){box(72,112,112,24,0);attr(9,14,14,3,15,p);text(s,-1,15)}
 
 let load=null;
 function startLoad(){audio();if(matchMedia('(prefers-reduced-motion:reduce)').matches){toTitle();return}
-  drawTitle();load={px:px.slice(),ink:ink.slice(),pap:pap.slice()};text(EM?'PRITISNI P ZA POČETAK':'DODIRNI ZA POČETAK',-1,21,15);st='load';t=0;lastB=-1;tapeOn()}
+  drawTitle();load={px:px.slice(),ink:ink.slice(),pap:pap.slice()};text(EM?'PRITISNI SPACE ZA POČETAK':'DODIRNI ZA POČETAK',-1,21,15);st='load';t=0;lastB=-1;tapeOn()}
 function toTitle(){tapeOff();st='title';t=0;border(1)}
 let lastB=-1;
 function stripes(){const f=t*12|0;if(f==lastB)return;lastB=f;const pilot=t<1.5;let y=pilot?-(f%8):0,k=0;
@@ -159,7 +159,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   }
   if(st=='boot'){cls(0,7);text('ZID',-1,9,0);if((now/500|0)%2)text('DODIRNI EKRAN',-1,12,1);text('OKRENI TELEFON VODORAVNO',-1,20,0);text('ZA NAJVEĆU SLIKU',-1,22,0)}
   else if(st=='load')drawLoad();
-  else if(st=='title'){drawTitle();if((t*2|0)%2==0)text(EM?'PRITISNI P ZA POČETAK':'DODIRNI ZA POČETAK',-1,21,15)}
+  else if(st=='title'){drawTitle();if((t*2|0)%2==0)text(EM?'PRITISNI SPACE ZA POČETAK':'DODIRNI ZA POČETAK',-1,21,15)}
   else drawGame();
   flush()}
 

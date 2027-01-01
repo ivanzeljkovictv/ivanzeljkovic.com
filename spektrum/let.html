@@ -176,7 +176,7 @@ function drawTitle(){cls();
   big('NISKI',2,1);big('LET',2,9);
   SHIP.forEach((l,j)=>{for(let i=0;i<16;i++)if(l[i]=='#')box(172+i*4,82+j*4,4,4)});attr(21,10,9,5,15);
   put(ROCK,212,124,10);
-  text(EM?'Z X Q A  LETI':'LEVI PALAC: LETI',2,17,7);text(EM?'P LASER   L BOMBA':'DESNI: LASER I BOMBE',2,18,7);
+  text(EM?'Z X P L  LETI':'LEVI PALAC: LETI',2,17,7);text(EM?'SPACE LASER  B BOMBA':'DESNI: LASER I BOMBE',2,18,7);
   text('REKORD '+String(hi).padStart(5,'0'),-1,20,14);
 }
 function drawGame(){cls();const C=cam|0;
@@ -206,7 +206,7 @@ function panel(s,p){box(64,80,128,24,0);attr(8,10,16,3,15,p);text(s,-1,11)}
 
 let load=null;
 function startLoad(){audio();if(matchMedia('(prefers-reduced-motion:reduce)').matches){toTitle();return}
-  drawTitle();load={px:px.slice(),ink:ink.slice(),pap:pap.slice()};text(EM?'PRITISNI P ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15);st='load';t=0;lastB=-1;tapeOn()}
+  drawTitle();load={px:px.slice(),ink:ink.slice(),pap:pap.slice()};text(EM?'PRITISNI SPACE ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15);st='load';t=0;lastB=-1;tapeOn()}
 function toTitle(){tapeOff();st='title';t=0;border(1)}
 let lastB=-1;
 function stripes(){const f=t*12|0;if(f==lastB)return;lastB=f;const pilot=t<1.5;let y=pilot?-(f%8):0,k=0;
@@ -227,7 +227,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
     if(st=='clear'&&t>3.2){loop++;world(loop);begin(0)}}
   if(st=='boot'){cls(0,7);text('NISKI LET',-1,9,0);if((now/500|0)%2)text('DODIRNI EKRAN',-1,12,1);text('OKRENI TELEFON VODORAVNO',-1,20,0);text('ZA NAJVEĆU SLIKU',-1,22,0)}
   else if(st=='load')drawLoad();
-  else if(st=='title'){drawTitle();if((t*2|0)%2==0)text(EM?'PRITISNI P ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15)}
+  else if(st=='title'){drawTitle();if((t*2|0)%2==0)text(EM?'PRITISNI SPACE ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15)}
   else drawGame();
   flush()}
 

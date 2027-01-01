@@ -184,7 +184,7 @@ function panel(s,p){box(64,88,128,24,0);attr(8,11,16,3,15,p);text(s,-1,12)}
 
 let load=null;
 function startLoad(){audio();if(matchMedia('(prefers-reduced-motion:reduce)').matches){toTitle();return}
-  drawTitle();load={px:px.slice(),ink:ink.slice(),pap:pap.slice()};text(EM?'PRITISNI P ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15);st='load';t=0;lastB=-1;tapeOn()}
+  drawTitle();load={px:px.slice(),ink:ink.slice(),pap:pap.slice()};text(EM?'PRITISNI SPACE ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15);st='load';t=0;lastB=-1;tapeOn()}
 function toTitle(){tapeOff();st='title';t=0;border(1)}
 let lastB=-1;
 function stripes(){const f=t*12|0;if(f==lastB)return;lastB=f;const pilot=t<1.5;let y=pilot?-(f%8):0,k=0;
@@ -205,7 +205,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
     if(st=='won'&&t>2.4){level++;begin()}}
   if(st=='boot'){cls(0,7);text('ŽABAC',-1,9,0);if((now/500|0)%2)text('DODIRNI EKRAN',-1,12,1);text('OKRENI TELEFON VODORAVNO',-1,20,0);text('ZA NAJVEĆU SLIKU',-1,22,0)}
   else if(st=='load')drawLoad();
-  else if(st=='title'){if(!sang){sang=1;tune()}drawTitle();if((t*2|0)%2==0)text(EM?'PRITISNI P ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15)}
+  else if(st=='title'){if(!sang){sang=1;tune()}drawTitle();if((t*2|0)%2==0)text(EM?'PRITISNI SPACE ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15)}
   else drawGame();
   if(st!='title')sang=0;
   flush()}
