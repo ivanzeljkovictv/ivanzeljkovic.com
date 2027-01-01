@@ -104,6 +104,12 @@ body.veliki{display:block;background:#000}
 background:linear-gradient(103deg,#fff0 0 17%,#ffffff1f 19% 27%,#fff0 30% 62%,#ffffff12 64% 67%,#fff0 69%),linear-gradient(#595b60,#34363a 9%,#26272a 55%,#2f3034);box-shadow:inset 0 2px 0 #a3a5ab,inset 2px 0 1px #6d6f75,inset -2px 0 1px #121315,0 9px 0 -1px #111214,0 14px 12px -2px #0009}
 #pc h1{font:700 15px/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.02em;margin:1px 2px 10px;display:flex;align-items:center;justify-content:space-between;text-shadow:0 1px 1px #000}
 #pc h1 i{width:9px;height:9px;border-radius:50%;background:#ffb02e;box-shadow:0 0 7px #ff9a1a,0 0 0 2px #0a0908}.ucita #pc h1 i{animation:lam .16s steps(2) infinite}@keyframes lam{50%{background:#5a3a08;box-shadow:0 0 0 2px #0a0908}}
+#pc h1{gap:8px}#pc h1 span{flex:1;white-space:nowrap;overflow:hidden}
+#menjaj{padding:5px 10px;border-radius:5px;background:linear-gradient(#e9653c,#c4431f);color:#fff;font-size:12px;box-shadow:inset 0 1px 0 #ffb394,0 2px 0 #0b0b0c}#menjaj:active{transform:translateY(2px)}.pise #menjaj{display:none}
+#pu{display:none;height:calc(var(--kh)*4 + 20px);grid-template-columns:repeat(12,1fr);gap:8px;padding:2px 2px 6px}
+.pult:not(.pise) #pu{display:grid}.pult:not(.pise) #kb{display:none}
+#pu button{border-radius:16px;color:#f1efe9;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:linear-gradient(#484b50,#2c2e31);box-shadow:inset 0 5px 7px -4px #ffffff73,inset 0 -8px 8px -3px #0c0d0eb0,0 3px 4px #000c,0 0 0 2px #0b0b0c}
+#pu button b{font-size:30px;line-height:1}#pu button.g{background:linear-gradient(#e2663f,#b93f1d)}#pu button.m{font-size:12px;border-radius:9px}#pu button.on{transform:translateY(3px) scale(.97);filter:brightness(1.3)}
 .row{display:grid;grid-template-columns:repeat(22,1fr);gap:0;margin-bottom:5px}
 .row button{grid-column:span var(--s,2);height:var(--kh);margin:0 2.5px;border-radius:12px/13px;color:#f1efe9;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-bottom:3px;pointer-events:auto;
 background:linear-gradient(#43464a,#2f3134);box-shadow:inset 0 5px 6px -4px #ffffff73,inset 0 -7px 7px -3px #0c0d0eb0,inset 4px 0 5px -4px #ffffff33,inset -4px 0 5px -4px #0009,0 3px 3px #000c,0 0 0 2px #0b0b0c;transition:transform .07s ease-out,box-shadow .07s}
@@ -136,7 +142,7 @@ body{--w:min(50vw,calc((100dvh - 26px)*1.2));--kh:clamp(36px,13.5dvh,58px);--tb:
 <div id="tk"><button data-k="M" aria-label="Meni">MENI</button><button data-k="F" aria-label="Izađi iz celog ekrana">✕</button><button data-k="P" aria-label="Gore">▲</button><button data-k="Z" aria-label="Levo">◀</button><button data-k="X" aria-label="Desno">▶</button><button data-k="L" aria-label="Dole">▼</button><button data-k="B" aria-label="Pucaj 2">2</button><button data-k="SPACE">PUCAJ</button></div>
 <div id="rec"><div id="kas"><div id="zvu"></div><div id="pro"><div id="traka"><em id="nal">KASETA</em><span></span><span></span></div></div><div id="nat">Zeka Sound</div><div id="tip"><button data-t="PLAY" aria-label="Pusti izabranu kasetu"><svg viewBox="0 0 11 9"><path d="M2 0L10 4.5 2 9Z"/></svg>PLAY</button><button data-t="REW" aria-label="Učitaj igru ispočetka"><svg viewBox="0 0 11 9"><path d="M5 0V9L0 4.5ZM11 0V9L6 4.5Z"/></svg>REW</button><button data-t="FF" aria-label="Preskoči učitavanje"><svg viewBox="0 0 11 9"><path d="M0 0L5 4.5 0 9ZM6 0L11 4.5 6 9Z"/></svg>FF</button><button data-t="STOP" aria-label="Zaustavi i vrati se u meni"><svg viewBox="0 0 11 9"><path d="M1 0H10V9H1Z"/></svg>STOP</button><button data-t="PAUZA" aria-label="Pauza"><svg viewBox="0 0 11 9"><path d="M1 0H4V9H1ZM7 0H10V9H7Z"/></svg>PAUZA</button></div></div>
 <div id="kut"><svg viewBox="0 0 180 60" aria-hidden="true"><path d="M22 4H158L180 48V60H0V48Z" fill="#6b3526"/><path d="M0 48H180V60H0Z" fill="#4d2418"/><g transform="translate(90 27) scale(1.75 .58)"><circle r="36" fill="#8a4a38"/><circle r="32" fill="#54291c"/><g fill="#7a4031"><path transform="rotate(0 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(60 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(120 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(180 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(240 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(300 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/></g><circle r="9" fill="#8a4a38"/><circle r="3.4" fill="#3d1b11"/></g></svg><div id="kasete"></div></div></div>
-<div id="pc"><h1>Zeljković Fun Game ZFGR 16K<i></i></h1><div id="kb"></div><div id="pru"></div></div>
+<div id="pc"><h1><span>Zeljković Fun Game ZFGR 16K</span><button id="menjaj" aria-label="Promeni tastaturu u velike komande">KOMANDE</button><i></i></h1><div id="kb"></div><div id="pu"></div><div id="pru"></div></div>
 <script>
 {
 const $=i=>document.getElementById(i), scr=$('scr'), cx=scr.getContext('2d'), bor=$('border'), bx=bor.getContext('2d');
@@ -200,6 +206,15 @@ $('kb').innerHTML=KB.map(r=>'<div class="row">'+r.map(([k,l,s=2])=>k=='-'?`<span
 $('kb').querySelector('[data-k=DEL]').innerHTML='<small>DEL</small>';
 $('kasete').innerHTML=G.slice(0,5).map((g,i)=>`<button data-i="${i}" style="--c:${g[3]}"><b>${i+1}</b>${g[0][0]+g[0].slice(1).toLowerCase()}</button>`).join('');
 $('prog').innerHTML=[1,2,3,4,5,6].map(i=>`<button data-i="${i-1}" aria-label="${'Kanal '+i+': '+G[i-1][0]}">${i}</button>`).join('');
+// pult: nekoliko velikih komandi umesto cele tastature; [taster, natpis, kolona, širina, red, visina, klasa]
+const LD=[['Z','<b>◀</b>LEVO',1,3,2,4,''],['X','<b>▶</b>DESNO',4,3,2,4,'']],MP=[['M','MENI',1,3,1,1,'m'],['H','PAUZA',4,3,1,1,'m']];
+const PU=[[...LD,['SPACE','<b>●</b>LOPTICA',8,5,1,5,'g']],[...LD,['P','<b>▲</b>',8,2,1,2,''],['L','<b>▼</b>',8,2,3,3,''],['SPACE','LASER',10,3,1,3,'g'],['B','BOMBA',10,3,4,2,'']],[...LD,['SPACE','<b>▲</b>SKOK',8,5,1,5,'g']],[...LD,['P','<b>▲</b>RANAC',8,5,1,3,'g'],['SPACE','NOVINE',8,5,4,2,'']],[...LD,['SPACE','<b>▲</b>SKOK',8,5,1,5,'g']]];
+let puz='';
+function pult(){const z=st=='meni'||st=='sneg'?'meni':st=='ucitava'&&go<5?'uc'+go:go;if(z===puz||go==5&&st=='igra')return;puz=z;
+  const L=z=='meni'?G.map((g,i)=>[i+1,'<b>'+(i+1)+'</b>'+g[0],1+i%3*4,4,i<3?1:4,i<3?3:2,'']):[...MP,...PU[go]||[]];
+  $('pu').style.gridTemplateRows='repeat(5,1fr)';$('pu').innerHTML=L.map(([k,t,c,w,r,h,q])=>`<button tabindex="-1" data-k="${k}" class="${q}" style="grid-column:${c}/span ${w};grid-row:${r}/span ${h}${z=='meni'?';font-size:13px':''}">${t}</button>`).join('')}
+const naPultu=v=>{document.body.classList.toggle('pult',v);$('menjaj').textContent=v?'TASTATURA':'KOMANDE';$('menjaj').setAttribute('aria-label',v?'Vrati celu tastaturu':'Promeni tastaturu u velike komande');try{localStorage.setItem('zfg-pult',v?1:0)}catch(e){}};
+$('menjaj').onclick=()=>{naPultu(!document.body.classList.contains('pult'));$('menjaj').blur()};
 const KEY={};for(const b of $('kb').querySelectorAll('button'))KEY[b.dataset.k]=b;
 
 // šta koji taster znači u kojoj igri
@@ -213,7 +228,7 @@ const ZNAK={1:'!',2:'"',3:'#',4:'$',5:'%',6:'&',7:'/',8:'(',9:')',0:'=',Q:'+',W:
 for(const k in ZNAK)if(KEY[k])KEY[k].dataset.s=ZNAK[k];KEY.SPACE.dataset.s='⇧ = PREKID';
 let gore=0,drz=0;const pise=()=>st=='igra'&&go==5,salji=k=>{try{fr.contentWindow.taster(k)}catch(e){}},shift=v=>{gore=v;document.body.classList.toggle('gore',!!v)};
 function kucaj(k){audio();if(k=='SHIFT'){shift(!gore);return}if(k=='SPACE')salji(gore?'BREAK':' ');else if(k=='DEL'||k=='ENTER'){salji(k);if(k=='DEL'){clearInterval(drz);let n=0;drz=setInterval(()=>{if(!dole.has('DEL')){clearInterval(drz);return}if(++n>5)salji('DEL')},75)}}else salji(gore?ZNAK[k]||k:k);if(gore)shift(0)}
-function dn(k){const n=dole.get(k)||0;dole.set(k,n+1);if(n)return;KEY[k]&&KEY[k].classList.add('on');if(pise()){kucaj(k);return}audio();if(k=='F'){ceo();return}
+function dn(k){const n=dole.get(k)||0;dole.set(k,n+1);if(n)return;KEY[k]&&KEY[k].classList.add('on');for(const b of $('pu').querySelectorAll(`[data-k="${k}"]`))b.classList.add('on');if(pise()){kucaj(k);return}audio();if(k=='F'){ceo();return}
   if(st=='igra'){if(k=='M'){meni();return}uIgru(k,1);return}
   if(st=='sneg'){if(/^[1-6]$/.test(k))run(k-1);else meni();return}
   if(st=='ucitava'){if(k=='M')meni();else if(go<5&&k=='SPACE'&&t-tg>.6)krenula();return}
@@ -223,11 +238,11 @@ function dn(k){const n=dole.get(k)||0;dole.set(k,n+1);if(n)return;KEY[k]&&KEY[k]
   if(k=='DEL'){line=[...line].slice(0,-1).join('');return}
   if(k=='ENTER'){const m=line.match(/([1-6])\s*$/);if(m)run(m[1]-1);else{msg=line?'NE RAZUMEM. PRITISNI 1-6':'';line=''}return}
   const c=k=='SPACE'?' ':k.length==1?k:'';if(c){msg='';if([...line].length<26)line+=c}}
-function up(k){const n=(dole.get(k)||0)-1;if(n>0){dole.set(k,n);return}dole.delete(k);KEY[k]&&KEY[k].classList.remove('on');if(st=='igra'&&go!=5)uIgru(k,0)}
+function up(k){const n=(dole.get(k)||0)-1;if(n>0){dole.set(k,n);return}dole.delete(k);KEY[k]&&KEY[k].classList.remove('on');for(const b of $('pu').querySelectorAll(`[data-k="${k}"]`))b.classList.remove('on');if(st=='igra'&&go!=5)uIgru(k,0)}
 const sve=()=>{for(const k of [...dole.keys()]){dole.set(k,1);up(k)}prsti.clear()};
 // prsti po tastaturi: može više odjednom i klizanje sa Z na X
-const prsti=new Map(),pod=e=>{const b=document.elementFromPoint(e.clientX,e.clientY);const q=b&&b.closest('#kb button,#tk button');return q?q.dataset.k:null};
-for(const kb of[$('kb'),$('tk')])kb.addEventListener('pointerdown',e=>{e.preventDefault();const tb=kb==$('tk')&&pise()&&e.target.closest('button');if(tb){const q=tb.dataset.k;q=='M'?meni():q=='F'?ceo():salji('RUN');return}const k=pod(e);prsti.set(e.pointerId,k);if(k){dn(k);try{navigator.vibrate&&navigator.vibrate(7)}catch(x){}}});
+const prsti=new Map(),pod=e=>{const b=document.elementFromPoint(e.clientX,e.clientY);const q=b&&b.closest('#kb button,#tk button,#pu button');return q?q.dataset.k:null};
+for(const kb of[$('kb'),$('tk'),$('pu')])kb.addEventListener('pointerdown',e=>{e.preventDefault();const tb=kb==$('tk')&&pise()&&e.target.closest('button');if(tb){const q=tb.dataset.k;q=='M'?meni():q=='F'?ceo():salji('RUN');return}const k=pod(e);prsti.set(e.pointerId,k);if(k){dn(k);try{navigator.vibrate&&navigator.vibrate(7)}catch(x){}}});
 addEventListener('pointermove',e=>{if(!prsti.has(e.pointerId))return;const s=prsti.get(e.pointerId),k=pod(e);if(k===s||st!='igra'||!k||go==5)return;prsti.set(e.pointerId,k);if(s)up(s);dn(k)});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(prsti.has(e.pointerId)){const k=prsti.get(e.pointerId);prsti.delete(e.pointerId);if(k)up(k)}});
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -235,7 +250,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 const ime=e=>{const k=e.key;return {ArrowLeft:'LEFT',ArrowRight:'RIGHT',ArrowUp:'UP',ArrowDown:'DOWN',' ':'SPACE',Enter:'ENTER',Backspace:'DEL',Shift:'SHIFT',Escape:'M'}[k]||(/^(Key[A-Z]|Digit\d|Numpad\d)$/.test(e.code)&&!/^[a-z0-9]$/i.test(k)?e.code.slice(-1):/^[a-z0-9]$/i.test(k)?k.toUpperCase():null)};
 const fiz={};
 function kd(e){if(!e.isTrusted)return;
-  if(pise()&&!(e.target.closest&&e.target.closest('#side,#rec'))){if(e.metaKey||e.ctrlKey&&!e.altKey)return;const z={Enter:'ENTER',Backspace:'DEL',ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT'}[e.key]||(e.key.length==1?e.key.toUpperCase():'');
+  if(pise()&&!(e.target.closest&&e.target.closest('#side,#rec,#menjaj'))){if(e.metaKey||e.ctrlKey&&!e.altKey)return;const z={Enter:'ENTER',Backspace:'DEL',ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT'}[e.key]||(e.key.length==1?e.key.toUpperCase():'');
     if(e.key=='Escape'){let r=0;try{r=fr.contentWindow.radim()}catch(x){}e.preventDefault();e.stopImmediatePropagation();r?salji('BREAK'):meni();return}
     if(!z)return;e.preventDefault();e.stopImmediatePropagation();audio();salji(z);const d=KEY[z==' '?'SPACE':z]||KEY[e.code.slice(-1)];if(d){d.classList.add('on');setTimeout(()=>d.classList.remove('on'),90)}return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;if((e.key==' '||e.key=='Enter')&&e.target.closest&&e.target.closest('#side,#rec'))return;const kz=e.target.closest&&e.target.closest('.kl');if(kz&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();klz(kz,sl[kz.dataset.i]+(e.key=='ArrowUp'?.1:-.1));return}const k=ime(e);if(!k)return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat&&!(k=='DEL'&&st=='meni')||fiz[e.code]&&!e.repeat)return;if(e.repeat){line=[...line].slice(0,-1).join('');return}fiz[e.code]=k;dn(k)}
@@ -244,7 +259,7 @@ addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);
 addEventListener('blur',()=>{for(const c in fiz){up(fiz[c]);delete fiz[c]}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const c in fiz)delete fiz[c];sve();if(st=='ucitava')meni()}});
 
-const oznaci=()=>{const a=st!='meni';for(const b of document.querySelectorAll('#kasete button,#prog button'))b.classList.toggle('on',st!='sneg'&&a&&b.dataset.i==go);$('nal').textContent=a&&st!='sneg'?G[go][0]:'KASETA';$('kas').classList.toggle('vrti',st=='ucitava');document.body.classList.toggle('ucita',st=='ucitava');document.body.classList.toggle('pise',pise());if(!pise())shift(0)};
+const oznaci=()=>{pult();const a=st!='meni';for(const b of document.querySelectorAll('#kasete button,#prog button'))b.classList.toggle('on',st!='sneg'&&a&&b.dataset.i==go);$('nal').textContent=a&&st!='sneg'?G[go][0]:'KASETA';$('kas').classList.toggle('vrti',st=='ucitava');document.body.classList.toggle('ucita',st=='ucitava');document.body.classList.toggle('pise',pise());if(!pise())shift(0)};
 function run(i){if(st!='meni')ugasi();go=+i;tg=t;lf=-1;pic=null;st='ucitava';line='';msg='';if(go<5)tapeOn();oznaci();
   fr=document.createElement('iframe');fr.title=G[go][0];const f=fr;f.onload=()=>{try{const w=f.contentWindow;if(w.AudioNode)zakaci(w);w.addEventListener('keydown',kd,true);w.addEventListener('keyup',ku,true);if(mute)w.document.getElementById('snd').click()}catch(e){}if(go==5&&fr===f)krenula()};
   fr.src=G[go][1]+'?k=1&e=1';$('glass').append(fr);
@@ -285,6 +300,7 @@ function slika(u){flush0();if(!pic)return;const W=PAL[7],K=PAL[0],by=Math.min(61
   cx.putImageData(img,0,0)}
 const flush0=()=>{for(let i=0;i<49152;i++)out[i]=PAL[px[i]?ink[(i>>11)*32+((i&255)>>3)]:pap[(i>>11)*32+((i&255)>>3)]]};
 
+let sac=0;try{sac=localStorage.getItem('zfg-pult')=='1'}catch(e){}naPultu(!!sac);pult();
 border(1);
 function frame(n){requestAnimationFrame(frame);const dt=Math.min(.05,(n-last)/1000||0);last=n;t+=dt;if(st=='igra'){if(document.body.classList.contains('veliki'))try{const q=fr.contentWindow.document.getElementById('border');bx.drawImage(q,0,0,1,q.height,0,0,1,288)}catch(e){}return}
   if(st=='sneg'){if(calm&&t-tg<.5)return;tg=t;for(let i=0;i<49152;i++){const v=Math.random()*Math.random()*230|0;out[i]=255<<24|v<<16|v<<8|v}cx.putImageData(img,0,0);for(let y=0;y<288;y++){const v=40+Math.random()*90|0;bx.fillStyle=`rgb(${v},${v},${v})`;bx.fillRect(0,y,1,1)}return}
