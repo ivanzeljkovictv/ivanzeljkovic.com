@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>ZFG BASIC</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{image-rendering:pixelated;display:block}#border{position:absolute;inset:0;width:100%;height:100%}#scr{position:absolute}#snd{display:none}
+</style>
+</head>
+<body>
+<canvas id="border" width="1" height="96"></canvas><canvas id="scr" width="256" height="192" role="img" aria-label="Ekran za programiranje u BASIC-u"></canvas><button id="snd"></button>
+<script>
+{
+const $=i=>document.getElementById(i),scr=$('scr'),cx=scr.getContext('2d'),bx=$('border').getContext('2d'),img=cx.createImageData(256,192),out=new Uint32Array(img.data.buffer);
+const PAL=[];for(let b=0;b<2;b++)for(let c=0;c<8;c++){const v=b?255:200;PAL.push((255<<24|(c&1?v:0)<<16|(c&4?v:0)<<8|(c&2?v:0))>>>0)}
+const px=new Uint8Array(49152);
+const F={'0':'3E5149453E','1':'00427F4000','2':'4261514946','3':'2141454B31','4':'1814127F10','5':'2745454539','6':'3C4A494930','7':'0171090503','8':'3649494936','9':'064949291E',A:'7E1111117E',B:'7F49494936',C:'3E41414122',D:'7F4141221C',E:'7F49494941',F:'7F09090901',G:'3E4149497A',H:'7F0808087F',I:'00417F4100',J:'2040413F01',K:'7F08142241',L:'7F40404040',M:'7F020C027F',N:'7F0408107F',O:'3E4141413E',P:'7F09090906',Q:'3E4151215E',R:'7F09192946',S:'4649494931',T:'01017F0101',U:'3F4040403F',V:'1F2040201F',W:'3F4038403F',X:'6314081463',Y:'0708700807',Z:'6151494543','.':'0060600000',':':'0036360000','-':'0808080808','!':'00005F0000','"':'0007000700','+':'08083E0808','*':'14083E0814','/':'2010080402','(':'001C224100',')':'0041221C00','=':'1414141414',',':'0050300000',';':'0056360000','<':'0814224100','>':'0041221408','?':'0201510906','$':'242A7F2A12','%':'2313086462','#':'147F147F14','&':'3649552250',"'":'0005030000','^':'0402010204','_':'4040404040','[':'007F414100',']':'0041417F00'};
+const BAZA={'Ž':'Z','Š':'S','Č':'C','Ć':'C','Đ':'D'},kol={};for(const k in F)kol[k]=F[k].match(/../g).map(h=>parseInt(h,16));
+// ---------- ekran: 32 x 24 slova, 256 x 192 tačaka
+let gx=0,gy=0,jako=0,boja=15,papir=1,ivica=1,kx=0,ky=0,graf=0;
+const tac=(x,y)=>{x=Math.round(x);y=191-Math.round(y);if(x>=0&&x<256&&y>=0&&y<192)px[y*256+x]=boja};
+const cls=()=>{px.fill(papir);kx=ky=0};
+function slovo(o,c,r,i=boja,p=papir){const X=c*8,Y=r*8;for(let y=0;y<8;y++)px.fill(p,(Y+y)*256+X,(Y+y)*256+X+8);const k=kol[BAZA[o]||o];if(!k)return;
+  for(let a=0;a<5;a++)for(let b=0;b<7;b++)if(k[a]>>b&1)px[(Y+b+1)*256+X+a+1]=i;
+  const d=(x,y)=>{if(Y+y>=0)px[(Y+y)*256+X+x]=i};if(o=='Đ')for(let q=0;q<4;q++)d(q,4);else if(o=='Ć'){d(4,-1);d(3,0)}else if(BAZA[o]){d(2,-1);d(4,-1);d(3,0)}}
+const skrol=()=>{px.copyWithin(0,2048);px.fill(papir,47104)};
+function nov(){kx=0;if(++ky>23){skrol();ky=23}}
+function pisi(s){for(const o of String(s).toUpperCase()){if(o=='\n'){nov();continue}if(kx>31)nov();slovo(o,kx++,ky)}}
+const red=s=>{pisi(s);nov()};
+// ---------- zvuk
+let ac,mute=false;const audio=()=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}};
+function beep(f,d){if(!ac||mute||!(f>20&&f<16000))return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=f;g.gain.value=.05;o.connect(g).connect(ac.destination);o.start(t);o.stop(t+Math.min(d,10))}
+$('snd').onclick=()=>{mute=!mute};
+// ---------- jezik
+class Gr extends Error{}
+const gr=s=>{throw new Gr(s)};
+const SIN={PISI:'PRINT',KRUG:'CIRCLE',LINIJA:'LINE',TACKA:'PLOT',KUTIJA:'BOX',BOJA:'INK',PAPIR:'PAPER',IVICA:'BORDER',ZVUK:'BEEP',CEKAJ:'PAUSE',BRISI:'CLS',PITAJ:'INPUT'};
+const KLJ=new Set('PRINT LET INPUT IF THEN ELSE FOR TO STEP NEXT GOTO GOSUB RETURN END STOP REM CLS CIRCLE PLOT LINE BOX FILL INK PAPER BORDER BEEP PAUSE AT TAB DIM READ DATA RESTORE AND OR NOT MOD RUN LIST NEW SAVE LOAD CAT EDIT PRIMER POMOC DEL DRAW BRIGHT FLASH OVER INVERSE RANDOMIZE CLEAR CONTINUE'.split(' '));
+function leks(s){const o=[];let i=0;while(i<s.length){const c=s[i];if(c==' '){i++;continue}
+  if(c=='"'){let j=s.indexOf('"',i+1);if(j<0)j=s.length;o.push({t:'s',v:s.slice(i+1,j)});i=j+1;continue}
+  let m=/^(\d+\.?\d*|\.\d+)(E[+-]?\d+)?/.exec(s.slice(i));if(m){o.push({t:'b',v:+m[0]});i+=m[0].length;continue}
+  m=/^[A-ZŠĐČĆŽ][A-ZŠĐČĆŽ0-9_]*\$?/.exec(s.slice(i));if(m){let w=m[0];w=SIN[w.replace(/Č|Ć/g,'C').replace('Š','S')]||w;i+=m[0].length;if(w=='REM'){o.push({t:'k',v:'REM'});break}if(w=='GO'){const g=/^\s*(TO|SUB)\b/.exec(s.slice(i));if(g){w='GO'+g[1];i+=g[0].length}}if(w=='CODE')w='ASC';o.push({t:KLJ.has(w)?'k':'i',v:w});continue}
+  m=/^(<=|>=|<>|[-+*\/^()=<>,;:?'])/.exec(s.slice(i));if(!m)gr('NE RAZUMEM ZNAK '+c);o.push({t:m[0]=='?'?'k':'z',v:m[0]=='?'?'PRINT':m[0]});i+=m[0].length}return o}
+const DEG=Math.PI/180,br=v=>typeof v=='number'?v:gr('TREBA BROJ'),st=v=>typeof v=='string'?v:gr('TREBA TEKST');
+const FN={SIN:a=>Math.sin(br(a)),COS:a=>Math.cos(br(a)),TAN:a=>Math.tan(br(a)),ATN:a=>Math.atan(br(a)),INT:a=>Math.floor(br(a)),ABS:a=>Math.abs(br(a)),SGN:a=>Math.sign(br(a)),SQR:a=>br(a)<0?gr('KOREN IZ MINUSA'):Math.sqrt(a),LN:a=>br(a)>0?Math.log(a):gr('LOGARITAM'),EXP:a=>Math.exp(br(a)),RAD:a=>br(a)*DEG,
+  LEN:a=>st(a).length,VAL:a=>parseFloat(st(a))||0,'STR$':a=>bro(br(a)),'CHR$':a=>String.fromCharCode(br(a)),ASC:a=>st(a).charCodeAt(0)||0,'LEFT$':(a,n)=>st(a).slice(0,br(n)),'RIGHT$':(a,n)=>br(n)>0?st(a).slice(-n):'','MID$':(a,p,n=999)=>st(a).substr(br(p)-1,n),POINT:(x,y)=>{x=Math.round(x);y=191-Math.round(y);return x>=0&&x<256&&y>=0&&y<192?px[y*256+x]:0}};
+const bro=v=>{const s=Math.abs(v)>=1e9||v&&Math.abs(v)<1e-5?v.toExponential(4).toUpperCase():String(+v.toFixed(6));return s};
+let pauza=0,prom,niz,poz,stek,pet,dat,di;
+const cisto=()=>{prom=Object.create(null);niz=Object.create(null);stek=[];pet=[];di=0};cisto();
+// prevodilac: tokeni -> lista naredbi
+function prevedi(tok,lin,P){let i=0;const je=v=>tok[i]&&tok[i].t!='s'&&tok[i].v===v,uzmi=v=>je(v)?(i++,1):0,treba=v=>uzmi(v)||gr('FALI '+v);
+  function prim(){const t=tok[i++];if(!t)gr('NEDOVRŠENO');if(t.t=='b'||t.t=='s'){const v=t.v;return()=>v}
+    if(t.v=='('){const e=izr();treba(')');return e}if(t.v=='-'){const e=step_();return()=>-br(e())}if(t.v=='+')return step_();if(t.v=='NOT'){const e=por();return()=>e()?0:1}
+    if(t.t=='i'){const n=t.v;if(n=='PI')return()=>Math.PI;if(n=='INKEY$')return()=>{const k=poz||'';poz='';return k};
+      if(n=='RND'){if(uzmi('(')){const e=izr();treba(')');return()=>1+Math.floor(Math.random()*br(e()))}return()=>Math.random()}
+      if(n.endsWith('$')&&!FN[n]&&je('(')){i++;let a=null,b=null,to=0;if(!je('TO'))a=izr();const in2=[a];while(uzmi(','))in2.push(izr());if(uzmi('TO')){to=1;if(!je(')'))b=izr()}treba(')');
+        return()=>{if(niz[n]&&!to){const [o,k]=mesto(n,in2);return o[k]}const t=st(n in prom?prom[n]:'');const x=a?br(a()):1,y=to?(b?br(b()):t.length):x;if(y<x)return'';if(x<1||y>t.length)gr('INDEKS VAN TEKSTA');return t.slice(x-1,y)}}
+      if(uzmi('(')){const a=[izr()];while(uzmi(','))a.push(izr());treba(')');if(FN[n])return()=>{const v=FN[n](...a.map(f=>f()));return v!==v?gr('NIJE BROJ'):v};return()=>{const [o,k]=mesto(n,a);return o[k]}}
+      if(FN[n]){const e=prim();return()=>{const v=FN[n](e());return v!==v?gr('NIJE BROJ'):v}}return()=>n in prom?prom[n]:n.endsWith('$')?'':0}
+    gr('NE RAZUMEM '+t.v)}
+  function step_(){let a=prim();while(uzmi('^')){const l=a,d=prim();a=()=>Math.pow(br(l()),br(d()))}return a}
+  function puta(){let a=step_();for(;;){const l=a;if(uzmi('*')){const d=step_();a=()=>br(l())*br(d())}else if(uzmi('/')){const d=step_();a=()=>{const x=br(l()),y=br(d());return y?x/y:gr('DELJENJE NULOM')}}else if(uzmi('MOD')){const d=step_();a=()=>{const x=br(l()),y=br(d());return y?x-y*Math.floor(x/y):gr('DELJENJE NULOM')}}else return a}}
+  function plus(){let a=puta();for(;;){const l=a;if(uzmi('+')){const d=puta();a=()=>{const x=l(),y=d();return typeof x==typeof y?x+y:gr('TEKST I BROJ NE IDU')}}else if(uzmi('-')){const d=puta();a=()=>br(l())-br(d())}else return a}}
+  function por(){let a=plus();for(;;){const o=['=','<>','<=','>=','<','>'].find(je);if(!o||tok[i].t!='z')return a;i++;const l=a,d=plus();a=()=>{const x=l(),y=d();if(typeof x!=typeof y)gr('TEKST I BROJ NE IDU');return +(o=='='?x===y:o=='<>'?x!==y:o=='<'?x<y:o=='>'?x>y:o=='<='?x<=y:x>=y)}}}
+  function i_(){let a=por();while(uzmi('AND')){const l=a,d=por();a=()=>l()&&d()?1:0}return a}
+  function izr(){let a=i_();while(uzmi('OR')){const l=a,d=i_();a=()=>{const x=l();return x||d()?1:0}}return a}
+  const lista=(a,b=a)=>{const o=[izr()];while(uzmi(','))o.push(izr());if(o.length<a||o.length>b)gr('TREBA '+a+(b>a?' DO '+b:'')+' BROJA');return()=>o.map(f=>f())};
+  function cilj(){const t=tok[i++];if(!t||t.t!='i')gr('TREBA IME PROMENLJIVE');const n=t.v;if(uzmi('(')){const a=[izr()];while(uzmi(','))a.push(izr());treba(')');return v=>{const [o,k]=mesto(n,a);o[k]=tip(n,v)}}return v=>{prom[n]=tip(n,v)}}
+  const em=(f,x)=>{P.push({f,lin,...x});return P.length-1};
+  const kraj=()=>i>=tok.length||je(':')||je('ELSE');
+  function naredba(){const t=tok[i];if(t.t=='i'){const c=cilj();treba('=');const e=izr();em(()=>c(e()));return}
+    i++;switch(t.v){
+    case'REM':i=tok.length;return;
+    case'LET':return naredba();
+    case'PRINT':{const d=[];let nr=1;while(!kraj()){nr=1;if(uzmi(';')){nr=0;continue}if(uzmi("'")){d.push(nov);nr=0;continue}if(je('INK')||je('PAPER')||je('BRIGHT')||je('FLASH')||je('OVER')||je('INVERSE')){const w=tok[i++].v,e=izr();d.push(()=>{const v=e();if(w=='INK')boja=bj(v)|jako;if(w=='PAPER')papir=bj(v)|jako;if(w=='BRIGHT'){boja=boja&7|(v?8:0);papir=papir&7|(v?8:0)}});uzmi(';');continue}if(uzmi(',')){d.push(()=>{const c=(Math.floor(kx/8)+1)*8;if(c>31)nov();else while(kx<c)pisi(' ')});nr=0;continue}
+        if(uzmi('AT')){const r=izr();treba(',');const k=izr();d.push(()=>{const a=br(r()),b=br(k());if(a<0||a>23||b<0||b>31)gr('AT VAN EKRANA');ky=a|0;kx=b|0});uzmi(';')||uzmi(',');continue}
+        if(uzmi('TAB')){const k=izr();d.push(()=>{const c=br(k())&31;while(kx<c)pisi(' ')});uzmi(';');continue}
+        const e=izr();d.push(()=>{const v=e();pisi(typeof v=='number'?bro(v):v)})}
+      em(()=>{const a=boja,b=papir;for(const f of d)f();boja=a;papir=b;if(nr)nov()});return}
+    case'INPUT':{let p='? ';if(tok[i]&&tok[i].t=='s'){p=tok[i++].v+' ';uzmi(';')||uzmi(',')}const n=tok[i]&&tok[i].v,c=cilj();em(()=>{pisi(p);radi.ulaz={c,tekst:String(n).endsWith('$'),p};unos='';kur=0;ux=kx;uy=ky});return}
+    case'IF':{const u=izr();const j=em(null);P[j].f=()=>{if(!u())pc=P[j].k};if(!uzmi('THEN')&&!je('GOTO'))gr('FALI THEN');grana();if(uzmi('ELSE')){const s=em(null);P[s].f=()=>{pc=P[s].k};P[j].k=P.length;grana();P[s].k=P.length}else P[j].k=P.length;return}
+    case'FOR':{const t2=tok[i++];if(!t2||t2.t!='i')gr('TREBA IME PROMENLJIVE');const n=t2.v;treba('=');const a=izr();treba('TO');const b=izr(),s=uzmi('STEP')?izr():()=>1;
+      em(()=>{prom[n]=br(a());const z={n,b:br(b()),s:br(s()),pc};pet=pet.filter(q=>q.n!=n);if(z.s>=0?prom[n]>z.b:prom[n]<z.b){let d=0;for(let q=pc;q<prog_.length;q++){if(prog_[q].za)d++;if(prog_[q].nx!==undefined){if(d&&prog_[q].nx!=n)d--;else{pc=q+1;return}}}gr('FOR BEZ NEXT')}pet.push(z)},{za:1});return}
+    case'NEXT':{const n=!kraj()&&tok[i].t=='i'?tok[i++].v:'';em(()=>{let k=pet.length-1;if(n)while(k>=0&&pet[k].n!=n)k--;if(k<0)gr('NEXT BEZ FOR');const z=pet[k];pet.length=k+1;prom[z.n]+=z.s;if(z.s>=0?prom[z.n]<=z.b+1e-9:prom[z.n]>=z.b-1e-9)pc=z.pc;else pet.pop()},{nx:n});return}
+    case'GOTO':{const e=izr();em(()=>{pc=nadji(e())});return}
+    case'GOSUB':{const e=izr();em(()=>{if(stek.length>200)gr('PREVIŠE GOSUB');stek.push([pc,prog_]);pc=nadji(e())});return}
+    case'RETURN':em(()=>{const s=stek.pop();if(!s)gr('RETURN BEZ GOSUB');pc=s[0];prog_=s[1]});return;
+    case'END':case'STOP':em(()=>{pc=1e9});return;
+    case'CLS':em(()=>{cls()});return;
+    case'PLOT':{const e=lista(2);em(()=>{const [x,y]=e().map(br);graf=1;gx=x;gy=y;tac(x,y)});return}
+    case'DRAW':{const e=lista(2,3);em(()=>{const [x,y,a=0]=e().map(br);graf=1;if(Math.abs(a)<1e-6)linija(gx,gy,gx+x,gy+y);else{const R=Math.cos(a)-1,I=Math.sin(a),m=R*R+I*I;if(m<1e-9)gr('UGAO');const n=Math.min(3000,Math.hypot(x,y)*Math.max(2,Math.abs(a))*2+20);for(let i=0;i<=n;i++){const p=Math.cos(a*i/n)-1,q=Math.sin(a*i/n),u=(p*R+q*I)/m,v=(q*R-p*I)/m;tac(gx+x*u-y*v,gy+x*v+y*u)}}gx+=x;gy+=y});return}
+    case'BRIGHT':{const e=lista(1);em(()=>{const v=br(e()[0])?8:0;jako=v;boja=boja&7|v;papir=papir&7|v});return}
+    case'FLASH':case'OVER':case'INVERSE':lista(1);return;
+    case'RANDOMIZE':case'CONTINUE':if(!kraj())izr();return;
+    case'CLEAR':if(!kraj())izr();em(()=>{prom=Object.create(null);niz=Object.create(null)});return;
+    case'LINE':{const e=lista(4);em(()=>{const q=e().map(br);graf=1;linija(...q)});return}
+    case'CIRCLE':{const e=lista(3);em(()=>{const [x,y,r]=e().map(br);graf=1;krug(x,y,Math.abs(r));gx=x+r;gy=y});return}
+    case'BOX':{const e=lista(4);em(()=>{const [x,y,w,h]=e().map(br);graf=1;linija(x,y,x+w,y);linija(x+w,y,x+w,y+h);linija(x+w,y+h,x,y+h);linija(x,y+h,x,y)});return}
+    case'FILL':{const e=lista(2);em(()=>{const [x,y]=e().map(br);graf=1;oboji(x,y)});return}
+    case'INK':{const e=lista(1);em(()=>{boja=bj(e()[0])|jako});return}
+    case'PAPER':{const e=lista(1);em(()=>{papir=bj(e()[0])|jako});return}
+    case'BORDER':{const e=lista(1);em(()=>{ivica=bj(e()[0])});return}
+    case'BEEP':{const e=lista(2);em(()=>{const [d,n]=e().map(br);if(Math.abs(n)>60)gr('TON JE -60 DO 60');beep(261.626*Math.pow(2,n/12),d);ceka=Math.max(0,Math.min(10,d))});return}
+    case'PAUSE':{const e=lista(1);em(()=>{const v=br(e()[0]);poz='';ceka=v<=0?1e9:v/50;pauza=1});return}
+    case'DIM':do{const n=tok[i++].v;treba('(');const a=[izr()];while(uzmi(','))a.push(izr());treba(')');em(()=>{const d=a.map(f=>br(f())+1|0);let u=1;for(const q of d)u*=q;if(!(u>0&&u<=16384))gr('NEMA MEMORIJE');niz[n]={d,a:Array(u).fill(n.endsWith('$')?'':0)}})}while(uzmi(','));return;
+    case'DATA':{const d=[];do{let z=uzmi('-')?-1:1;const t3=tok[i++];if(!t3)gr('PRAZAN DATA');d.push(t3.t=='b'?z*t3.v:t3.v)}while(uzmi(','));em(()=>{},{d});return}
+    case'READ':do{const c=cilj();em(()=>{if(di>=dat.length)gr('NEMA VIŠE DATA');c(dat[di++])})}while(uzmi(','));return;
+    case'RESTORE':em(()=>{di=0});return;
+    }
+    gr((KLJ.has(t.v)?'OVO IDE BEZ BROJA LINIJE: ':'NE RAZUMEM ')+t.v)}
+  function grana(){if(tok[i]&&tok[i].t=='b'){const n=tok[i++].v;em(()=>{pc=nadji(n)});return}naredbe(1)}
+  function naredbe(u){for(;;){while(uzmi(':'));if(i>=tok.length||u&&je('ELSE'))return;naredba();if(i<tok.length&&!je(':')&&!(u&&je('ELSE')))gr('NE RAZUMEM '+tok[i].v)}}
+  naredbe(0)}
+const bj=v=>br(v)>=0&&v<16?v|0:gr('BOJE SU 0-15');
+const tip=(n,v)=>n.endsWith('$')?st(v):br(v);
+function mesto(n,a){const z=niz[n]||gr('NEMA NIZA '+n);if(a.length!=z.d.length)gr('POGREŠAN INDEKS');let k=0;a.forEach((f,i)=>{const v=Math.floor(br(f()));if(v<0||v>=z.d[i])gr('INDEKS VAN NIZA');k=k*z.d[i]+v});return [z.a,k]}
+function linija(a,b,c,d){const n=Math.min(2000,Math.max(Math.abs(c-a),Math.abs(d-b),1)|0)||1;for(let i=0;i<=n;i++)tac(a+(c-a)*i/n,b+(d-b)*i/n)}
+function krug(x,y,r){if(r>2000)gr('PREVELIK KRUG');const n=Math.max(8,Math.ceil(r*7));for(let i=0;i<n;i++)tac(x+r*Math.cos(i/n*6.28319),y+r*Math.sin(i/n*6.28319))}
+function oboji(x,y){x=Math.round(x);y=191-Math.round(y);if(x<0||x>255||y<0||y>191)return;const s=px[y*256+x];if(s==boja)return;const q=[y*256+x];px[q[0]]=boja;while(q.length){const p=q.pop(),c=p&255;for(const [u,o]of[[c<255,p+1],[c>0,p-1],[p<48896,p+256],[p>=256,p-256]])if(u&&px[o]==s){px[o]=boja;q.push(o)}}}
+// ---------- program i izvršavanje
+let L=new Map(),radi=null,pc=0,prog_=[],indeks=[],ceka=0;
+const linije=()=>[...L.keys()].sort((a,b)=>a-b);
+const nadji=n=>{n=br(n);const q=indeks.find(z=>z[0]>=n);if(!q||q[0]!=n)gr('NEMA LINIJE '+n);if(prog_!==glavni)prog_=glavni;return q[1]};
+let glavni=[];
+function pripremi(){glavni=[];indeks=[];dat=[];for(const n of linije()){indeks.push([n,glavni.length]);try{prevedi(leks(L.get(n)),n,glavni)}catch(e){if(e instanceof Gr)e.lin=n;throw e}}for(const q of glavni)if(q.d)dat.push(...q.d)}
+function greska(e){if(!(e instanceof Gr)){console.error(e);e=new Gr('GREŠKA')}const n=e.lin!==undefined?e.lin:prog_[pc-1]&&prog_[pc-1].lin;dno();boja=boja==papir?(papir>7?0:15):boja;red(e.message+(n?' U LINIJI '+n:''));beep(180,.15);stani()}
+function dno(){if(graf){px.fill(papir,22*2048);ky=22;kx=0;graf=0}else if(kx)nov()}
+function stani(p){if(p)dno();radi=null;ceka=0;if(boja==papir)boja=papir>7?0:15;if(p)red(p);unos='';kur=0;ux=0;if(kx)nov();uy=ky}
+function korak(){const t0=performance.now();let n=0;try{while(radi&&!radi.ulaz&&!(ceka>0)&&n++<400&&performance.now()-t0<9){if(pc>=prog_.length){const b=radi.p;stani(b?'GOTOVO':graf?'SPREMAN':'');return}const q=prog_[pc++];q.f()}}catch(e){greska(e)}}
+// ---------- primeri (svi su napisani za ovaj računar)
+const PR=[['KRUGOVI',['10 PAPER 0: BORDER 0: CLS','20 FOR R=6 TO 90 STEP 6','30 INK 9+R/6 MOD 7','40 CIRCLE 128,96,R','50 PAUSE 3','60 NEXT R']],
+ ['TALAS',['10 PAPER 0: CLS: INK 7','20 LINE 0,96,255,96','30 FOR X=0 TO 255','40 INK 14: PLOT X,96+60*SIN(X/20)','50 INK 13: PLOT X,96+60*COS(X/20)','60 NEXT X']],
+ ['CVET',['10 PAPER 1: BORDER 1: CLS','20 FOR A=0 TO 360 STEP 3','30 R=85*SIN(RAD(A*4))','40 INK 10+A/60 MOD 5','50 LINE 128,96,128+R*COS(RAD(A)),96+R*SIN(RAD(A))','60 NEXT A','70 INK 14: CIRCLE 128,96,9: FILL 128,100']],
+ ['POGODI BROJ',['10 CLS: B=RND(100): N=0','20 PRINT "ZAMISLIO SAM BROJ 1-100"','30 INPUT "TVOJ BROJ";X','40 N=N+1','50 IF X<B THEN PRINT "VEĆI JE": GOTO 30','60 IF X>B THEN PRINT "MANJI JE": GOTO 30','70 PRINT "BRAVO! POKUŠAJA: ";N','80 BEEP 0.1,12: BEEP 0.3,19']],
+ ['KUTIJE',['10 PAPER 0: BORDER 0: CLS','20 FOR I=1 TO 60','30 INK 8+RND(7)','40 BOX RND(210),RND(150),10+RND(40),10+RND(40)','50 BEEP 0.03,I-30','60 NEXT I']],
+ ['KUĆA',['10 BORDER 1: PAPER 1: CLS','20 INK 6: PLOT 80,40: DRAW 96,0: DRAW 0,60: DRAW -96,0: DRAW 0,-60','30 INK 2: PLOT 80,100: DRAW 48,45: DRAW 48,-45','40 FILL 128,120','50 INK 5: PLOT 95,65: DRAW 20,0: DRAW 0,20: DRAW -20,0: DRAW 0,-20','60 INK 4: PLOT 140,40: DRAW 0,35: DRAW 18,0,-PI: DRAW 0,-35','70 INK 7: CIRCLE 215,155,14: FILL 215,155']],
+ ['MOJE IME',['10 CLS','20 INPUT "KAKO SE ZOVEŠ";A$','30 FOR I=0 TO 19','40 INK 9+I MOD 7','50 PRINT TAB I;A$','60 NEXT I']]];
+const POM=['PRINT "ZDRAVO"   PISE TEKST','CIRCLE X,Y,R     KRUG','LINE X1,Y1,X2,Y2 LINIJA','DRAW X,Y         LINIJA DALJE','PLOT X,Y         TAČKA','FILL X,Y         BOJI UNUTRA','INK 2 PAPER 0 BORDER 1 BRIGHT 1','BEEP 0.5,12      ZVUK: SEK,TON','FOR I=1 TO 9 ... NEXT I','IF A>5 THEN ...  INPUT A','GOTO, GOSUB, RETURN, PAUSE','INT (RND*6)+1 SIN COS SQR INKEY$','RUN  LIST  NEW  EDIT 10','SAVE "IME"  LOAD "IME"  CAT','PRIMER 1 DO 7 UČITAVA PRIMER','EKRAN: X 0-255, Y 0-191'];
+const SK='basic-kasete',citaj=()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}},upisi=o=>{try{localStorage.setItem(SK,JSON.stringify(o));return 1}catch(e){return 0}};
+const snimi=()=>{const o=citaj();o['']=linije().map(n=>n+' '+L.get(n));upisi(o)};
+const unesi=a=>{L=new Map();for(const s of a){const m=/^(\d+)\s*(.*)$/.exec(s);if(m)L.set(+m[1],m[2])}};
+// ---------- kucanje
+let unos='',kur=0,ux=0,uy=0,ist=[],ip=0;
+function izvrsi(s){s=s.trim();if(!s)return;ist.push(s);ip=ist.length;const m=/^(\d+)\s*(.*)$/.exec(s);
+  if(m){const n=+m[1];if(n<1||n>9999)gr('LINIJE SU 1-9999');if(m[2]){prevedi(leks(m[2]),undefined,[]);L.set(n,m[2])}else L.delete(n);snimi();return}
+  const t=leks(s),k=t[0].v,a=t[1];
+  if(t[0].t=='k')switch(k){
+    case'RUN':cisto();pripremi();if(!glavni.length)gr('NEMA PROGRAMA');prog_=glavni;pc=a&&a.t=='b'?nadji(a.v):0;graf=0;ceka=0;radi={p:1};return;
+    case'LIST':{const q=linije().filter(n=>!a||n>=a.v);if(!q.length)red('NEMA PROGRAMA');for(const n of q.slice(0,a?40:200))red(n+' '+L.get(n));return}
+    case'NEW':L=new Map();cisto();jako=0;snimi();boja=15;papir=ivica=1;cls();red('PRAZAN PROGRAM');return;
+    case'DEL':if(!a)gr('DEL KOJU LINIJU?');L.delete(a.v);snimi();return;
+    case'EDIT':if(!a||!L.has(a.v))gr('EDIT KOJU LINIJU?');sledeci=a.v+' '+L.get(a.v);return;
+    case'SAVE':{if(!a||a.t!='s'||!a.v)gr('SAVE "IME"');const o=citaj();o[a.v]=linije().map(n=>n+' '+L.get(n));red(upisi(o)?'SNIMLJENO: '+a.v:'NE MOGU DA SNIMIM');beep(800,.3);return}
+    case'LOAD':{if(!a||a.t!='s')gr('LOAD "IME"');const o=citaj()[a.v];if(!o||!a.v)gr('NEMA KASETE '+a.v);unesi(o);snimi();red('UČITANO: '+a.v);return}
+    case'CAT':{const q=Object.keys(citaj()).filter(x=>x);red(q.length?'TVOJI PROGRAMI:':'JOŠ NIŠTA NIJE SNIMLJENO');for(const x of q)red('  '+x);return}
+    case'PRIMER':{const p=a&&PR[a.v-1];if(!p){PR.forEach((q,i)=>red('PRIMER '+(i+1)+'  '+q[0]));return}unesi(p[1]);snimi();cls();red('REM '+p[0]);for(const n of linije())red(n+' '+L.get(n));red('KUCAJ RUN');return}
+    case'POMOC':cls();for(const q of POM)red(q);return}
+  const P=[];prevedi(t,undefined,P);if(!glavni.length&&L.size)try{pripremi()}catch(e){}prog_=P;pc=0;radi={p:0}}
+let sledeci='';
+function enter(){brisiKur();const s=unos;kx=(ux+[...s].length)%32;ky=uy+((ux+[...s].length)>>5);nov();
+  if(radi&&radi.ulaz){const u=radi.ulaz;let v=s;if(!u.tekst){v=s.trim()===''||isNaN(+s.replace(',','.'))?null:+s.replace(',','.');if(v===null){red('UNESI BROJ');pisi(u.p);unos='';kur=0;ux=kx;uy=ky;return}}radi.ulaz=null;try{u.c(v)}catch(e){greska(e)}return}
+  unos='';kur=0;ux=0;uy=ky;try{izvrsi(s)}catch(e){greska(e)}
+  if(!radi){if(kx)nov();ux=0;uy=ky;if(sledeci){unos=sledeci;kur=unos.length;sledeci=''}}}
+function crtajUnos(stari){const n=ux+Math.max(unos.length,stari)+1;while(uy+((n-1)>>5)>23){skrol();uy--;ky=uy}for(let i=0;i<Math.max(unos.length,stari)+1;i++){const p=ux+i;slovo(unos[i]||' ',p&31,uy+(p>>5))}}
+function brisiKur(){crtajUnos(unos.length)}
+window.taster=k=>{audio();const pise=!radi||radi.ulaz;
+  if(k=='BREAK'){if(radi){stani('PREKINUTO')}return}
+  if(k=='RUN'){if(radi)stani('PREKINUTO');else{unos='RUN';kur=3;enter()}return}
+  if(!pise){if(pauza&&ceka>0){ceka=0;pauza=0}poz=k.length==1?k:{UP:'^',DOWN:'_',LEFT:'<',RIGHT:'>',ENTER:'\r'}[k]||'';return}
+  const s=unos.length;
+  if(k=='ENTER'){enter();return}
+  if(k=='DEL'){if(kur){unos=unos.slice(0,kur-1)+unos.slice(kur);kur--}}
+  else if(k=='LEFT')kur=Math.max(0,kur-1);else if(k=='RIGHT')kur=Math.min(s,kur+1);
+  else if(k=='UP'||k=='DOWN'){if(radi)return;ip=Math.max(0,Math.min(ist.length,ip+(k=='UP'?-1:1)));unos=ist[ip]||'';kur=unos.length}
+  else if(k.length==1){if(s>220||!(kol[BAZA[k]||k]||k==' '))return;unos=unos.slice(0,kur)+k+unos.slice(kur);kur++;beep(900,.008)}
+  crtajUnos(s);tre=0};
+window.radim=()=>!!radi;
+if(!/[?&]e=1/.test(location.search))addEventListener('keydown',e=>{const k={Enter:'ENTER',Backspace:'DEL',Escape:'BREAK',ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT'}[e.key]||(e.key.length==1&&!e.ctrlKey&&!e.metaKey?e.key.toUpperCase():'');if(k){e.preventDefault();taster(k)}});
+function size(){const d=devicePixelRatio||1,W=innerWidth,H=innerHeight,q=Math.min(W*d/256,H*d/192)*.87,k=q>=4?Math.floor(q):q,w=256*k/d,h=192*k/d;scr.style.width=w+'px';scr.style.height=h+'px';scr.style.left=Math.round((W-w)/2*d)/d+'px';scr.style.top=Math.round((H-h)/2*d)/d+'px'}
+addEventListener('resize',size);size();
+let tre=0,zad=0;
+function slikaj(t){requestAnimationFrame(slikaj);const dt=Math.min(.1,(t-zad)/1000||0);zad=t;if(ceka>0)ceka-=dt;if(ceka<=0)pauza=0;korak();tre+=dt;
+  const pise=!radi||radi.ulaz;for(let i=0;i<49152;i++)out[i]=PAL[px[i]];
+  if(pise&&tre%.9<.55){const p=ux+kur,X=(p&31)*8,Y=Math.min(23,uy+(p>>5))*8;for(let y=0;y<8;y++)for(let x=0;x<8;x++)out[(Y+y)*256+X+x]=PAL[px[(Y+y)*256+X+x]==papir?boja:papir]}
+  cx.putImageData(img,0,0);const q=PAL[ivica];bx.fillStyle=`rgb(${q&255},${q>>8&255},${q>>16&255})`;bx.fillRect(0,0,1,96)}
+cls();boja=14;red('ZFG BASIC');boja=15;red('16384 BAJTOVA SLOBODNO');nov();
+{const o=citaj()[''];if(o&&o.length){unesi(o);red('TVOJ PROGRAM JE TU. KUCAJ LIST')}else{red('PROBAJ:');boja=13;red('CIRCLE 128,96,50');boja=15}}
+nov();red('PRIMER 1  PA RUN');red('POMOC     SPISAK NAREDBI');nov();uy=ky;
+requestAnimationFrame(slikaj);
+}
+</script>
+</body>
+</html>
