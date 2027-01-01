@@ -220,15 +220,29 @@ function drawLoad(){cls(7,0);stripes();
   if(p>=1)toTitle()}
 
 
-const tune=()=>[330,0,330,415,494,0,415,0,370,440,554,0,494,415,330].forEach((q,i)=>q&&beep(q,.08,.1+i*.14));
+// Muzika: tema Radecki marša (Johan Štraus Stariji, 1848), svoja verzija za jednu pištalicu.
+// Jedan znak = osmina; * = predudar, = produžava prethodnu notu, . = pauza
+const NF={D:587.33,E:659.26,e:698.46,F:739.99,G:783.99,g:830.61,A:880,a:932.33,B:987.77,C:1108.73,d:1174.66,h:1318.51,f:1479.98};
+const UVOD='ddd.ddd.f=h=d==CBaBCd=h=A=....*Fe',DEO1='F.*FeF.*FE',DEO2='F.E.D.*Fe';
+const TEMA=DEO1+DEO2+DEO1.slice(0,-1)+'E'+'F.B.A.AF'+'G.B.A.AE'+'F.B.A.AF'+'E.C=D.B='+'E.AgABAG'+DEO1+DEO2+DEO1+'F.B.A.AF'+'g.f.h==='+'..h.d==='+'C==BAGFE'+'D.D.D.*Fe';
+const note=q=>{const o=[];for(let i=0,p=0;i<q.length;i++){const c=q[i];if(c=='*'){p=1;continue}if(c=='='){o[o.length-1]&&(o[o.length-1]=o[o.length-1]);o.push([0,0]);let k=o.length-2;while(k>=0&&!o[k][0])k--;if(k>=0)o[k][1]++;continue}o.push(c=='.'?[0,0]:[NF[c],1,p]);p=0}return o};
+const MT=note(UVOD),MG=note(TEMA),OSM=.146;let mt=0,mi=0,mst='';
+function ton(f,d,at=0){if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),z=ac.currentTime+at;o.type='square';o.frequency.value=f/2;g.gain.value=.026;o.connect(g).connect(ac.destination);o.start(z);o.stop(z+d)}
+function muzika(dt){const gde=st=='title'?'title':st=='play'&&!paused?'play':'';if(!gde)return;
+  if(gde!=mst){mst=gde;mi=0;mt=.15}
+  if(gde=='title'&&!ac){if(EM&&navigator.userActivation&&navigator.userActivation.hasBeenActive)audio();else return}
+  mt-=dt;if(mt>0)return;mt=Math.max(mt,-.05)+OSM;
+  const n=gde=='title'?(mi<MT.length?MT[mi]:MG[(mi-MT.length)%MG.length]):MG[mi%MG.length];mi++;
+  if(n[0]){if(n[2]){ton(NF.G,.028);ton(n[0],.07,.03)}else ton(n[0],n[1]>1?OSM*n[1]*.88:.085)}}
 let last=0,sang=0;
 function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/1000||0);last=now;
+  muzika(dt);
   if(!paused){t+=dt;for(let n=Math.ceil(dt/.012);n>0;n--)update(dt/Math.ceil(dt/.012));
     if(st=='dead'&&t>1.6){if(lives>0)soba(0);else{st='over';t=0}}
     if(st=='won'&&t>2.4){level++;soba(1)}}
   if(st=='boot'){cls(0,7);text('NOĆNA SMENA',-1,9,0);if((now/500|0)%2)text('DODIRNI EKRAN',-1,12,1);text('OKRENI TELEFON VODORAVNO',-1,20,0);text('ZA NAJVEĆU SLIKU',-1,22,0)}
   else if(st=='load')drawLoad();
-  else if(st=='title'){if(!sang){sang=1;tune()}drawTitle();if((t*2|0)%2==0)text(EM?'PRITISNI SPACE ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15)}
+  else if(st=='title'){drawTitle();if((t*2|0)%2==0)text(EM?'PRITISNI SPACE ZA POČETAK':'DODIRNI ZA POČETAK',-1,22,15)}
   else drawGame();
   if(st!='title')sang=0;
   flush()}
