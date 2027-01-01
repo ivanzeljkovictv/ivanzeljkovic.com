@@ -75,8 +75,8 @@ body.veliki{display:block;background:#000}
 @media(pointer:fine){#tk button:not([data-k=F]){display:none}#tk [data-k=F]{opacity:.45}#tk [data-k=F]:hover{opacity:1}}
 /* pisanje: na tasterima stoje znakovi */
 .pise .row small{display:none}.pise .row [data-k=DEL] small,.pise .row [data-k=ENTER] small,.pise .row [data-k=SHIFT] small{display:block}
-.row button{position:relative}.pise .row [data-s]::after{content:attr(data-s);font:700 12px/1 Arial,sans-serif;color:#55585c}.pise .row [data-k=SPACE]::after{font-size:8px}
-.pise.gore .row [data-s]{font-size:10px}.pise.gore .row [data-s]::after{font-size:18px}.pise.gore .row [data-k=SPACE]::after{font-size:10px}.pise.gore .row [data-k=SHIFT]{background:linear-gradient(#77797d,#55585c)}.pise.gore .row [data-k=SHIFT] small{color:#fff}
+.row button{position:relative}.pise .row [data-s]::after{content:attr(data-s);font:700 12px/1 Arial,sans-serif;color:#c9c8c3}.pise .row [data-k=SPACE]::after{font-size:8px}
+.pise.gore .row [data-s]{font-size:10px}.pise.gore .row [data-s]::after{font-size:18px}.pise.gore .row [data-k=SPACE]::after{font-size:10px}.pise.gore .row [data-k=SHIFT]{background:linear-gradient(#a5a7ab,#808388)}.pise.gore .row [data-k=SHIFT] small{color:#fff}
 .pise #tk button:not([data-k=M]):not([data-k=F]):not([data-k=SPACE]){display:none}.pise #tk [data-k=SPACE]{font-size:0}.pise #tk [data-k=SPACE]::after{content:"RUN";font-size:17px}
 /* kasetofon i kasete */
 #rec{grid-area:rec;display:flex;align-items:flex-end;gap:20px;position:relative}
@@ -105,8 +105,8 @@ background:linear-gradient(103deg,#fff0 0 17%,#ffffff1f 19% 27%,#fff0 30% 62%,#f
 #pc h1{font:700 15px/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.02em;margin:1px 2px 10px;display:flex;align-items:center;justify-content:space-between;text-shadow:0 1px 1px #000}
 #pc h1 i{width:9px;height:9px;border-radius:50%;background:#ffb02e;box-shadow:0 0 7px #ff9a1a,0 0 0 2px #0a0908}.ucita #pc h1 i{animation:lam .16s steps(2) infinite}@keyframes lam{50%{background:#5a3a08;box-shadow:0 0 0 2px #0a0908}}
 .row{display:grid;grid-template-columns:repeat(22,1fr);gap:0;margin-bottom:5px}
-.row button{grid-column:span var(--s,2);height:var(--kh);margin:0 2.5px;border-radius:12px/13px;color:#3b3d40;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-bottom:3px;pointer-events:auto;
-background:linear-gradient(#e9dfc9,#d9cdb3);box-shadow:inset 0 5px 6px -3px #fff9,inset 0 -7px 7px -3px #7d6c4e99,inset 4px 0 5px -4px #fff6,inset -4px 0 5px -4px #7d6c4e80,0 3px 3px #000c,0 0 0 2px #0f0e0d;transition:transform .07s ease-out,box-shadow .07s}
+.row button{grid-column:span var(--s,2);height:var(--kh);margin:0 2.5px;border-radius:12px/13px;color:#f1efe9;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-bottom:3px;pointer-events:auto;
+background:linear-gradient(#43464a,#2f3134);box-shadow:inset 0 5px 6px -4px #ffffff73,inset 0 -7px 7px -3px #0c0d0eb0,inset 4px 0 5px -4px #ffffff33,inset -4px 0 5px -4px #0009,0 3px 3px #000c,0 0 0 2px #0b0b0c;transition:transform .07s ease-out,box-shadow .07s}
 .row small{font:700 9px/1 Arial,sans-serif;letter-spacing:0;color:#55585c;pointer-events:none;white-space:nowrap}
 
 .row button.on{transform:translateY(3px) scale(.94,.9);padding-bottom:0;box-shadow:inset 0 5px 7px -2px #0007,inset 0 -2px 4px -2px #fff5,0 0 1px #000,0 0 0 2px #0f0e0d;filter:brightness(.9)}
