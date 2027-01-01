@@ -16,28 +16,35 @@ body{background:#0B1E3F;font-family:Montserrat,Arial,Helvetica,sans-serif;overfl
 #igraj{position:absolute;top:0;right:0;bottom:0;left:0;display:block;text-decoration:none;outline:0;cursor:pointer;
  background:#0B1E3F url(../img/kviz-5.jpg) 50% 20% no-repeat;background-size:cover;-webkit-tap-highlight-color:transparent}
 .sen{position:absolute;top:0;right:0;left:0;height:40%;background:linear-gradient(rgba(11,30,63,.95),rgba(11,30,63,0))}
-.dugme{position:absolute;left:12%;right:12%;top:3%;padding:2.6vh 2vw;border-radius:3vh;background:#19C3B1;color:#0B1E3F;
+.gore{position:absolute;left:12%;right:12%;top:3%;text-align:center}
+.dugme{display:block;padding:2.6vh 2vw;border-radius:3vh;background:#19C3B1;color:#0B1E3F;
  text-align:center;font-weight:900;font-size:11vh;line-height:1.1;border:1vh solid #19C3B1}
 #igraj:focus .dugme,#igraj:hover .dugme{background:#3FE0CE;border-color:#fff}
+.naziv{display:inline-block;margin-top:1.2vh;padding:.8vh 3vh;border-radius:2vh;background:#0B1E3F;background:rgba(11,30,63,.88);color:#fff;font-weight:700;font-size:4.6vh;line-height:1.2}
+.uskoro .naziv{display:none}
 .uskoro{cursor:default}
 .uskoro .dugme,.uskoro:focus .dugme,.uskoro:hover .dugme{background:#112C5C;border-color:#19C3B1;color:#F4F6FB}
 @media (orientation:portrait){
  #igraj{background-position:62% 0}
- .dugme{left:5%;right:5%;font-size:10vw;padding:7vw 2vw;border-width:1.2vw;border-radius:5vw}
+ .gore{left:5%;right:5%}
+ .naziv{font-size:5.5vw;padding:1.5vw 4vw;margin-top:2.5vw;border-radius:3vw}
+ .dugme{font-size:10vw;padding:7vw 2vw;border-width:1.2vw;border-radius:5vw}
 }
 </style>
 </head>
 <body>
 <!-- Ceo ekran je jedan link, pa radi i strelica + OK i pokazivač na daljinskom. -->
-<a id="igraj" class="uskoro" href="#"><span class="sen"></span><span class="dugme" id="tekst">Kviz uskoro</span></a>
+<a id="igraj" class="uskoro" href="#"><span class="sen"></span><span class="gore"><span class="dugme" id="tekst">Kviz uskoro</span><span class="naziv" id="naziv"></span></span></a>
 <script>
 (function(){
-  var a=document.getElementById('igraj'),t=document.getElementById('tekst');
+  var a=document.getElementById('igraj'),t=document.getElementById('tekst'),n=document.getElementById('naziv');
   function primeni(){
     var l=window.KVIZ_LINK||'',ima=/^https:\/\/.+\/screen\/?$/.test(l);
     a.href=ima?l.replace(/\/screen\/?$/,'/host'):'#';
     a.className=ima?'':'uskoro';
     t.innerHTML=ima?'Daljinski':'Kviz uskoro';
+    n.textContent=window.KVIZ_NAZIV||'';
+    n.style.display=ima&&window.KVIZ_NAZIV?'':'none';
   }
   // Daljinski je za isti kviz kao igrajmokviz: /screen postaje /host, zaštićeno PIN-om voditelja.
   // Link se čita iz ../igrajmokviz/link.js mimo keša, i ponovo na 30 s, da i već otvorena stranica dobije novi kviz.

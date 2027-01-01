@@ -266,9 +266,26 @@ body>header.sitehdr.fx.scr{padding-top:12px!important;padding-bottom:12px!import
 
 <div style="text-align:center;padding:30px 0 10px"><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;border:2px solid #F5B700;color:#F5B700;font-weight:800;text-decoration:none">↑ <span data-lang="sr">Na vrh</span><span data-lang="en">Back to top</span><span data-lang="de">Nach oben</span><span data-lang="ar">إلى الأعلى</span></a></div>
 <footer class="wrap">
-<div>© 2026 Ivan Zeljković · ivanzeljkovic.com</div>
+<div id="c26">© 2026 Ivan Zeljković · ivanzeljkovic.com</div>
 <div><span data-lang="sr en">Dubai · Beograd</span><span data-lang="de">Dubai · Belgrad</span><span data-lang="ar">دبي · بلغراد</span></div>
 </footer>
+<script>
+/* Ivanova prečica: tri brza dodira na © red otvaraju linkove za kviz. */
+(function(){var c=document.getElementById('c26'),n=0,t,p;
+c.style.cssText='-webkit-user-select:none;user-select:none;touch-action:manipulation;padding:14px 0;margin:-14px 0';
+c.addEventListener('click',function(){
+ clearTimeout(t);t=setTimeout(function(){n=0},1500);
+ if(++n<3)return;n=0;
+ if(p){p.remove();p=null;return}
+ p=document.createElement('div');
+ p.dir='ltr';
+ p.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;gap:12px;padding:16px 16px 28px;background:#050608;border-top:1px solid #3A3F4E';
+ [['/igrajmokviz/','Igrajmo kviz','#F5B700'],['/samozavoditelja/','Daljinski','#19C3B1']].forEach(function(x){
+  var a=document.createElement('a');a.href=x[0];a.textContent=x[1];
+  a.style.cssText='flex:1;padding:20px 8px;border-radius:14px;text-align:center;text-decoration:none;font-weight:900;font-size:18px;color:#0B1E3F;background:'+x[2];
+  p.appendChild(a)});
+ document.body.appendChild(p)})})();
+</script>
 
 </body>
 </html>
