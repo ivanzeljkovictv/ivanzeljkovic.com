@@ -32,20 +32,20 @@ background:var(--wd),linear-gradient(#94713f,#7d5c30);box-shadow:inset 0 2px 0 #
 #glass iframe.on{visibility:visible}
 #side{width:calc(var(--w)*.17);display:flex;flex-direction:column;gap:calc(var(--w)*.012);color:#e8dcc4;font:700 max(8px,calc(var(--w)*.017))/1 Arial,sans-serif}
 #grl{flex:1;min-height:10px;border-radius:2px;background:repeating-linear-gradient(#6d5330 0 3px,#21170c 3px 6px);box-shadow:0 0 0 2px #21170c}
-#dug{background:#191411;border-radius:2px;padding:4px}
-#prog{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 3px}
-#prog button{height:max(23px,calc(var(--w)*.05));background:linear-gradient(#37302a,#221c18);border-radius:2px;color:#9a8f80;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2px 0 3px;box-shadow:inset 0 0 0 1px #4d443b;font-size:max(8px,calc(var(--w)*.017))}
-#prog button::after{content:"";width:76%;height:46%;border-radius:3px;background:linear-gradient(#f4f6f6,#b4b8ba 55%,#8b8f91);box-shadow:0 0 0 1.5px #0c0a08,inset 0 1px 0 #fff}
-#prog button.on::after{background:linear-gradient(#ff9a6a,#e2451f 60%,#a82a0c)}#prog button.on{color:#ff4a26;text-shadow:0 0 5px #ff3a14}#prog button:active::after{filter:brightness(1.4)}
+#dug{background:#2a221e;border-radius:2px 2px 0 0;padding:5px 5px 6px;margin-bottom:calc(var(--w)*-.012);box-shadow:0 0 0 2px #191411}
+#prog{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 4px}
+#prog button{height:max(23px,calc(var(--w)*.046));background:none;border-radius:0;color:#b9ad9b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1px 0 0;font-size:max(8px,calc(var(--w)*.016))}
+#prog button::after{content:"";width:100%;height:54%;border-radius:0;background:linear-gradient(#a9a69f 0 42%,#0d0a08 42% 58%,#8f8c86 58%);box-shadow:0 0 0 1px #0d0a08,inset 0 1px 0 #d6d3cb}
+#prog button.on::after{background:linear-gradient(#ff8a5a 0 42%,#3a0d04 42% 58%,#d8401c 58%)}#prog button.on{color:#ff4a26;text-shadow:0 0 5px #ff3a14}#prog button:active::after{filter:brightness(1.4)}
 #zce{display:grid;gap:3px;margin-bottom:4px}#ce{display:flex;align-items:center;justify-content:center;gap:3px;height:max(18px,calc(var(--w)*.036))!important}#ce svg{width:8px;height:8px;fill:currentColor;flex:none}#zce button{font-style:normal;font-family:Arial,sans-serif;white-space:nowrap}
 #zce button{height:max(14px,calc(var(--w)*.026));background:linear-gradient(#5b524a,#3a332d);color:#f4ead2;border-radius:2px;box-shadow:inset 0 1px 0 #8c8177,inset 0 -2px 0 #14100d;letter-spacing:-.03em;font-size:max(7px,calc(var(--w)*.015))}
 #zce button[aria-pressed=true]{background:#d2431f;box-shadow:inset 0 2px 0 #7f2512}
-#kli{background:linear-gradient(#f4f2ec,#cfccc4);border-radius:2px;display:grid;grid-template-columns:repeat(4,1fr);height:calc(var(--w)*.15);padding:4px 2px 3px;box-shadow:0 0 0 2px #191411;color:#26201c}
+#kli{position:relative;z-index:1;background:linear-gradient(#f4f2ec,#dedbd3);border-radius:0;display:grid;grid-template-columns:repeat(4,1fr);height:calc(var(--w)*.15);padding:4px 2px 3px;box-shadow:0 0 0 2px #191411;color:#26201c}
 .kl{position:relative;cursor:ns-resize;touch-action:none;display:flex;align-items:flex-end;justify-content:center;font-size:max(7px,calc(var(--w)*.013));outline-offset:-1px}
 .kl:focus-visible{outline:2px solid #0000d7}
 .kl::before{content:"";position:absolute;top:0;bottom:14px;left:calc(50% - 1.5px);width:3px;background:#26201c;border-radius:2px}
-.kl::after{content:"";position:absolute;left:18%;right:18%;height:9px;top:calc((100% - 23px)*(1 - var(--v,.5)));background:linear-gradient(#55504a,#16120f);border-radius:2px;box-shadow:0 1px 0 #fff8}
-#mar{background:#191411;border-radius:2px;padding:4px;text-align:center;font:italic 700 max(8px,calc(var(--w)*.02))/1 Georgia,serif;color:#dcd6c8;white-space:nowrap}
+.kl::after{content:"";position:absolute;left:24%;right:24%;height:13px;top:calc((100% - 27px)*(1 - var(--v,.5)));background:linear-gradient(#77736c 0 45%,#2b2724 45% 55%,#5f5b55 55%);border-radius:1px;box-shadow:0 0 0 1px #2b2724}
+#mar{background:#2a221e;border-radius:0 0 2px 2px;margin-top:calc(var(--w)*-.012);box-shadow:0 0 0 2px #191411;padding:5px 4px;text-align:center;font:italic 700 max(8px,calc(var(--w)*.02))/1 Georgia,serif;color:#dcd6c8;white-space:nowrap}
 #pol{position:absolute;right:3.5%;bottom:calc(100% + var(--w)*.014);width:31%;pointer-events:none}#radio{display:block;width:100%}
 .igla{transform:rotate(-38deg);transition:transform .15s}.ucita .igla.a{animation:vu .37s ease-in-out infinite alternate}.ucita .igla.b{animation:vu .29s ease-in-out infinite alternate-reverse}@keyframes vu{0%{transform:rotate(-20deg)}60%{transform:rotate(12deg)}100%{transform:rotate(34deg)}}
 @media(min-width:1120px) and (min-height:600px){#pol{right:calc(100% + 46px);bottom:34%;width:250px;padding-bottom:12px;background:linear-gradient(#a86a34,#5d3415) bottom/100% 13px no-repeat}#pol::after{content:"";position:absolute;left:12px;right:12px;top:100%;height:9px;background:linear-gradient(#4a210c66,#0000)}}
@@ -237,7 +237,7 @@ $('kli').innerHTML=IM.map((n,i)=>`<div class="kl" data-i="${i}" role="slider" ta
 const klz=(el,v)=>{const i=+el.dataset.i;sl[i]=v=Math.max(0,Math.min(1,v));if(Math.abs(v-.5)<.06)sl[i]=.5;el.style.setProperty('--v',sl[i]);el.setAttribute('aria-valuenow',Math.round(sl[i]*100));
   if(i==3){jac=(sl[3]*2)**2;for(const g of izl)g.gain.value=jac;return}
   $('glass').style.filter=sl.slice(0,3).every(x=>x==.5)?'':`brightness(${.5+sl[0]}) contrast(${.5+sl[1]}) saturate(${sl[2]*2})`};
-for(const el of $('kli').children){const mv=e=>{const r=el.getBoundingClientRect();klz(el,1-(e.clientY-r.top-5)/(r.height-23))};
+for(const el of $('kli').children){const mv=e=>{const r=el.getBoundingClientRect();klz(el,1-(e.clientY-r.top-7)/(r.height-27))};
   el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);mv(e)});el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId))mv(e)});
   el.addEventListener('pointerup',()=>el.blur());el.addEventListener('dblclick',()=>klz(el,.5))}
 // ceo ekran: slika ide preko celog ekrana, milje ostaje gore
