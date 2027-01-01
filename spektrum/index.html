@@ -24,7 +24,7 @@ background:var(--wd),linear-gradient(#94713f,#7d5c30);box-shadow:inset 0 2px 0 #
 #mil{position:absolute;left:24%;top:calc(var(--w)*-.034);width:42%;height:calc(var(--w)*.062);z-index:2;pointer-events:none}
 #zeke{position:absolute;left:29%;bottom:calc(100% + var(--w)*.032);width:32%;pointer-events:none}
 #mask{flex:1;background:linear-gradient(135deg,#3a322c,#120e0c 30%);border-radius:calc(var(--w)*.05);padding:calc(var(--w)*.019);box-shadow:inset 0 0 0 2px #0a0706,inset 0 3px 4px #75695d}
-#glass{width:100%;aspect-ratio:4/3;background:#0000d7;border-radius:calc(var(--w)*.045)/calc(var(--w)*.05);position:relative;overflow:hidden;isolation:isolate}
+#glass{width:100%;aspect-ratio:4/3;background:#0000d7;border-radius:6.5%/9%;position:relative;overflow:hidden;isolation:isolate}
 #glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000001f 2px 3px),radial-gradient(#0000 62%,#0006)}
 #border{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #scr{position:absolute;left:9%;top:9%;width:82%;height:82%;image-rendering:pixelated}
@@ -32,16 +32,20 @@ background:var(--wd),linear-gradient(#94713f,#7d5c30);box-shadow:inset 0 2px 0 #
 #glass iframe.on{visibility:visible}
 #side{width:calc(var(--w)*.17);display:flex;flex-direction:column;gap:calc(var(--w)*.012);color:#e8dcc4;font:700 max(8px,calc(var(--w)*.017))/1 Arial,sans-serif}
 #grl{flex:1;min-height:10px;border-radius:2px;background:repeating-linear-gradient(#6d5330 0 3px,#21170c 3px 6px);box-shadow:0 0 0 2px #21170c}
-#dug{background:#191411;border-radius:2px;padding:4px;display:grid;gap:4px}
-#prog,#zce{display:grid;grid-template-columns:1fr 1fr;gap:3px}#prog{grid-template-columns:repeat(3,1fr)}
-#dug button{height:max(15px,calc(var(--w)*.031));background:linear-gradient(#5b524a,#3a332d);color:#f4ead2;border-radius:2px;box-shadow:inset 0 1px 0 #8c8177,inset 0 -2px 0 #14100d;letter-spacing:-.02em}
-#dug button.on,#dug button[aria-pressed=true]{background:#d2431f;box-shadow:inset 0 2px 0 #7f2512}
-#kli{background:linear-gradient(#f4f2ec,#cfccc4);border-radius:2px;display:grid;grid-template-columns:repeat(3,1fr);height:calc(var(--w)*.15);padding:4px 2px 3px;box-shadow:0 0 0 2px #191411;color:#26201c}
+#dug{background:#191411;border-radius:2px;padding:4px}
+#prog{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 3px}
+#prog button{height:max(23px,calc(var(--w)*.05));background:linear-gradient(#37302a,#221c18);border-radius:2px;color:#9a8f80;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2px 0 3px;box-shadow:inset 0 0 0 1px #4d443b;font-size:max(8px,calc(var(--w)*.017))}
+#prog button::after{content:"";width:58%;aspect-ratio:1.5;max-height:58%;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#b9bcbe 45%,#6d7072);box-shadow:0 0 0 1.5px #0c0a08}
+#prog button.on{color:#ff4a26;text-shadow:0 0 5px #ff3a14}#prog button:active::after{filter:brightness(1.4)}
+#zce{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:4px}
+#zce button{height:max(14px,calc(var(--w)*.026));background:linear-gradient(#5b524a,#3a332d);color:#f4ead2;border-radius:2px;box-shadow:inset 0 1px 0 #8c8177,inset 0 -2px 0 #14100d;letter-spacing:-.03em;font-size:max(7px,calc(var(--w)*.015))}
+#zce button[aria-pressed=true]{background:#d2431f;box-shadow:inset 0 2px 0 #7f2512}
+#kli{background:linear-gradient(#f4f2ec,#cfccc4);border-radius:2px;display:grid;grid-template-columns:repeat(4,1fr);height:calc(var(--w)*.15);padding:4px 2px 3px;box-shadow:0 0 0 2px #191411;color:#26201c}
 .kl{position:relative;cursor:ns-resize;touch-action:none;display:flex;align-items:flex-end;justify-content:center;font-size:max(7px,calc(var(--w)*.013));outline-offset:-1px}
 .kl:focus-visible{outline:2px solid #0000d7}
 .kl::before{content:"";position:absolute;top:0;bottom:14px;left:calc(50% - 1.5px);width:3px;background:#26201c;border-radius:2px}
 .kl::after{content:"";position:absolute;left:18%;right:18%;height:9px;top:calc((100% - 23px)*(1 - var(--v,.5)));background:linear-gradient(#55504a,#16120f);border-radius:2px;box-shadow:0 1px 0 #fff8}
-#mar{background:#191411;border-radius:2px;padding:5px 2px;text-align:center;font:italic 700 max(8px,calc(var(--w)*.02))/1 Georgia,serif;color:#dcd6c8;white-space:nowrap}
+#mar{background:#191411;border-radius:2px;padding:4px;text-align:center;font:italic 700 max(8px,calc(var(--w)*.02))/1 Georgia,serif;color:#dcd6c8;white-space:nowrap}
 #pol{position:absolute;right:3.5%;bottom:calc(100% + var(--w)*.014);width:31%;pointer-events:none}#radio{display:block;width:100%}
 .igla{transform:rotate(-38deg);transition:transform .15s}.ucita .igla.a{animation:vu .37s ease-in-out infinite alternate}.ucita .igla.b{animation:vu .29s ease-in-out infinite alternate-reverse}@keyframes vu{0%{transform:rotate(-20deg)}60%{transform:rotate(12deg)}100%{transform:rotate(34deg)}}
 @media(min-width:1120px) and (min-height:600px){#pol{right:calc(100% + 46px);bottom:34%;width:250px;padding-bottom:12px;background:linear-gradient(#a86a34,#5d3415) bottom/100% 13px no-repeat}#pol::after{content:"";position:absolute;left:12px;right:12px;top:100%;height:9px;background:linear-gradient(#4a210c66,#0000)}}
@@ -95,7 +99,7 @@ body{--w:min(50vw,calc((100dvh - 26px)*1.2));--kh:clamp(36px,13.5dvh,58px);--tb:
 <svg id="mil" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H200V9Q190 21 180 11 170 25 160 13 150 28 140 14 130 30 120 15 110 31 100 15 90 31 80 15 70 30 60 14 50 28 40 13 30 25 20 11 10 21 0 9Z" fill="#fbf6e8"/><g fill="#8a4a22"><circle cx="30" cy="10" r="2.4"/><circle cx="50" cy="11" r="2.4"/><circle cx="70" cy="12" r="2.4"/><circle cx="90" cy="12" r="2.4"/><circle cx="110" cy="12" r="2.4"/><circle cx="130" cy="12" r="2.4"/><circle cx="150" cy="11" r="2.4"/><circle cx="170" cy="10" r="2.4"/></g></svg>
 <div id="pol"><svg id="radio" viewBox="0 0 230 124" aria-hidden="true"><path d="M22 26V9Q22 4 27 4H203Q208 4 208 9V26" fill="none" stroke="#1d1e20" stroke-width="7"/><path d="M19 24V10M211 24V10" stroke="#a9adb1" stroke-width="3"/><g fill="#b9bdc1"><rect x="40" y="18" width="11" height="6" rx="2"/><rect x="56" y="18" width="11" height="6" rx="2"/><rect x="72" y="18" width="11" height="6" rx="2"/></g><g fill="#54585c"><rect x="96" y="19" width="9" height="5"/><rect x="107" y="19" width="9" height="5"/><rect x="118" y="19" width="9" height="5"/><rect x="129" y="19" width="9" height="5"/></g><rect x="4" y="23" width="222" height="90" rx="5" fill="#c9cccb"/><path d="M4 28Q4 23 9 23H221Q226 23 226 28V31H4Z" fill="#eceeed"/><rect x="4" y="106" width="222" height="7" rx="3" fill="#8f9394"/><rect x="14" y="28" width="202" height="17" rx="2" fill="#7b573d"/><rect x="18" y="30" width="194" height="13" rx="1" fill="#15120f"/><path d="M62.0 30V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M70.5 32V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M79.0 30V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M87.5 32V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M96.0 30V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M104.5 32V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M113.0 30V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M121.5 32V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M130.0 30V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M138.5 32V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M147.0 30V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M155.5 32V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M164.0 30V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M172.5 32V37" stroke="#e8dcc0" stroke-width=".9"/><path d="M62 40.5H178" stroke="#c8472b" stroke-width="1.6"/><path class="skala" d="M146 30V43" stroke="#ff4a2a" stroke-width="2"/><g fill="#e2301a"><circle cx="26" cy="36" r="2"/><circle cx="33" cy="36" r="2"/><circle cx="40" cy="36" r="2"/></g><circle cx="44" cy="78" r="29" fill="#8a6246"/><circle cx="44" cy="78" r="26.5" fill="#17181a"/><circle cx="44" cy="78" r="18" fill="none" stroke="#2f3134" stroke-width="5"/><circle cx="44" cy="78" r="8" fill="#3b3e42"/><circle cx="42" cy="75" r="3" fill="#8b9096"/><circle cx="186" cy="78" r="29" fill="#8a6246"/><circle cx="186" cy="78" r="26.5" fill="#17181a"/><circle cx="186" cy="78" r="18" fill="none" stroke="#2f3134" stroke-width="5"/><circle cx="186" cy="78" r="8" fill="#3b3e42"/><circle cx="184" cy="75" r="3" fill="#8b9096"/><rect x="81" y="49" width="68" height="38" rx="2" fill="#8a6246"/><rect x="88" y="54" width="54" height="28" rx="2" fill="#191a1c"/><rect x="96" y="58" width="38" height="18" rx="1.5" fill="#e9dfc6"/><circle cx="106" cy="68" r="4.5" fill="#191a1c"/><circle cx="124" cy="68" r="4.5" fill="#191a1c"/><rect x="81" y="90" width="68" height="19" rx="2" fill="#e3e5e4"/><rect x="91" y="93" width="19" height="13" rx="1.5" fill="#f2c53a"/><path d="M94 99Q100.5 94 107 99" stroke="#8d3a12" fill="none"/><path class="igla a" style="transform-origin:100.5px 106px" d="M100.5 106V96" stroke="#1a1410" stroke-width="1.3"/><rect x="120" y="93" width="19" height="13" rx="1.5" fill="#f2c53a"/><path d="M123 99Q129.5 94 136 99" stroke="#8d3a12" fill="none"/><path class="igla b" style="transform-origin:129.5px 106px" d="M129.5 106V96" stroke="#1a1410" stroke-width="1.3"/><rect x="18" y="113" width="18" height="5" fill="#2b2c2e"/><rect x="194" y="113" width="18" height="5" fill="#2b2c2e"/></svg></div>
 <div id="mask"><div id="glass"><canvas id="border" width="1" height="288"></canvas><canvas id="scr" width="256" height="192" role="img" aria-label="Meni: 1 Zid, 2 Niski let, 3 Žabac, 4 Leteći poštar, 5 Noćna smena"></canvas></div></div>
-<div id="side"><div id="grl"></div><div id="dug"><div id="prog"></div><div id="zce"><button id="zv" aria-label="Isključi zvuk" aria-pressed="false">TON</button><button id="ce" aria-label="Ceo ekran" aria-pressed="false">EKRAN</button></div></div><div id="kli"></div><div id="mar">Zeka Color</div></div>
+<div id="side"><div id="grl"></div><div id="dug"><div id="prog"></div></div><div id="kli"></div><div id="mar"><div id="zce"><button id="zv" aria-label="Isključi zvuk" aria-pressed="false">TON</button><button id="ce" aria-label="Ceo ekran" aria-pressed="false">EKRAN</button></div>Zeka Color</div></div>
 </div>
 <div id="rec"><div id="kas"><div id="zvu"></div><div id="pro"><div id="traka"><em id="nal">KASETA</em><span></span><span></span></div></div><div id="nat">Zeka Sound</div><div id="tip"><button data-t="PLAY" aria-label="Pusti izabranu kasetu"><svg viewBox="0 0 11 9"><path d="M2 0L10 4.5 2 9Z"/></svg>PLAY</button><button data-t="REW" aria-label="Učitaj igru ispočetka"><svg viewBox="0 0 11 9"><path d="M5 0V9L0 4.5ZM11 0V9L6 4.5Z"/></svg>REW</button><button data-t="FF" aria-label="Preskoči učitavanje"><svg viewBox="0 0 11 9"><path d="M0 0L5 4.5 0 9ZM6 0L11 4.5 6 9Z"/></svg>FF</button><button data-t="STOP" aria-label="Zaustavi i vrati se u meni"><svg viewBox="0 0 11 9"><path d="M1 0H10V9H1Z"/></svg>STOP</button><button data-t="PAUZA" aria-label="Pauza"><svg viewBox="0 0 11 9"><path d="M1 0H4V9H1ZM7 0H10V9H7Z"/></svg>PAUZA</button></div></div>
 <div id="kut"><svg viewBox="0 0 180 60" aria-hidden="true"><path d="M22 4H158L180 48V60H0V48Z" fill="#6b3526"/><path d="M0 48H180V60H0Z" fill="#4d2418"/><g transform="translate(90 27) scale(1.75 .58)"><circle r="36" fill="#8a4a38"/><circle r="32" fill="#54291c"/><g fill="#7a4031"><path transform="rotate(0 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(60 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(120 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(180 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(240 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/><path transform="rotate(300 0 0)" d="M0 0L-9 -30A31 31 0 0 1 9 -30Z"/></g><circle r="9" fill="#8a4a38"/><circle r="3.4" fill="#3d1b11"/></g></svg><div id="kasete"></div></div></div>
@@ -133,6 +137,9 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const CPU=3.5e6, PIL=2168, B0=855, B1=1710;
 const T=[2.6,3,3.7,5.2,10.2]; // vodeći ton | zaglavlje | tišina | vodeći ton | igra
 const faza=q=>q<T[0]?0:q<T[1]?1:q<T[2]?2:q<T[3]?0:q<T[4]?1:3;
+// jačina: sve što ide u zvučnik prvo prolazi kroz klizač JA
+let jac=1;const izl=[],zakaci=w=>{const P=w.AudioNode.prototype,c=P.connect;P.connect=function(d,...a){if(d===this.context.destination){let g=this.context._g;if(!g){g=this.context._g=this.context.createGain();g.gain.value=jac;c.call(g,d);izl.push(g)}return c.call(this,g,...a)}return c.call(this,d,...a)}};
+if(window.AudioNode)zakaci(window);
 let ac,mute=false,tape;
 const audio=()=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}};
 function beep(f,d=.04){if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime;o.type='square';o.frequency.value=f;g.gain.value=.05;o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+d)}
@@ -159,7 +166,7 @@ const KB=[[...'1234567890'].map((k,i)=>[k,i<5?'IGRA':'']).concat([['DEL']]),
 $('kb').innerHTML=KB.map(r=>'<div class="row">'+r.map(([k,l,s=2])=>k=='-'?`<span style="grid-column:span ${s}"></span>`:`<button tabindex="-1" data-k="${k}" style="--s:${s}"${/^([ZXPLB]|SPACE)$/.test(k)?' class="g"':''}>${{DEL:'DEL',ENTER:'<small>ENTER</small>',SHIFT:'<small>SHIFT</small>',SPACE:'SPACE'}[k]||k}${l?`<small>${l}</small>`:''}</button>`).join('')+'</div>').join('');
 $('kb').querySelector('[data-k=DEL]').innerHTML='<small>DEL</small>';
 $('kasete').innerHTML=G.map((g,i)=>`<button data-i="${i}" style="--c:${g[3]}"><b>${i+1}</b>${g[0][0]+g[0].slice(1).toLowerCase()}</button>`).join('');
-$('prog').innerHTML=[1,2,3,4,5].map(i=>`<button data-i="${i-1}" aria-label="Igra ${i}">${i}</button>`).join('');
+$('prog').innerHTML=[1,2,3,4,5,6].map(i=>`<button data-i="${i-1}" aria-label="${i<6?'Kanal '+i+': '+G[i-1][0]:'Kanal 6: sneg'}">${i}</button>`).join('');
 const KEY={};for(const b of $('kb').querySelectorAll('button'))KEY[b.dataset.k]=b;
 
 // šta koji taster znači u kojoj igri
@@ -171,6 +178,7 @@ function uIgru(k,d){const z=ZP[go][k]||ZA[k];if(!z||!fr)return;const m=poslato[z
 const dole=new Map(); // taster -> broj prstiju
 function dn(k){const n=dole.get(k)||0;dole.set(k,n+1);if(n)return;KEY[k]&&KEY[k].classList.add('on');audio();
   if(st=='igra'){if(k=='M'){meni();return}uIgru(k,1);return}
+  if(st=='sneg'){if(/^[1-5]$/.test(k))run(k-1);else meni();return}
   if(st=='ucitava'){if(k=='M')meni();else if(k=='SPACE'&&t-tg>.6)krenula();return}
   beep(1000,.015);
   if(/^[1-5]$/.test(k)&&!line){run(k-1);return}
@@ -194,25 +202,27 @@ addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);
 addEventListener('blur',()=>{for(const c in fiz){up(fiz[c]);delete fiz[c]}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const c in fiz)delete fiz[c];sve();if(st=='ucitava')meni()}});
 
-const oznaci=()=>{const a=st!='meni';for(const b of document.querySelectorAll('#kasete button,#prog button'))b.classList.toggle('on',a&&b.dataset.i==go);$('nal').textContent=a?G[go][0]:'KASETA';$('kas').classList.toggle('vrti',st=='ucitava');document.body.classList.toggle('ucita',st=='ucitava')};
+const oznaci=()=>{const a=st!='meni';for(const b of document.querySelectorAll('#kasete button,#prog button'))b.classList.toggle('on',st=='sneg'?b.dataset.i==5:a&&b.dataset.i==go);$('nal').textContent=a&&st!='sneg'?G[go][0]:'KASETA';$('kas').classList.toggle('vrti',st=='ucitava');document.body.classList.toggle('ucita',st=='ucitava')};
 function run(i){if(st!='meni')ugasi();go=+i;tg=t;lf=-1;pic=null;st='ucitava';line='';msg='';tapeOn();oznaci();
-  fr=document.createElement('iframe');fr.title=G[go][0];const f=fr;f.onload=()=>{try{const w=f.contentWindow;w.addEventListener('keydown',kd,true);w.addEventListener('keyup',ku,true);if(mute)w.document.getElementById('snd').click()}catch(e){}};
+  fr=document.createElement('iframe');fr.title=G[go][0];const f=fr;f.onload=()=>{try{const w=f.contentWindow;if(w.AudioNode)zakaci(w);w.addEventListener('keydown',kd,true);w.addEventListener('keyup',ku,true);if(mute)w.document.getElementById('snd').click()}catch(e){}};
   fr.src=G[go][1]+'?k=1&e=1';$('glass').append(fr);
   if(!(history.state&&history.state.igra))history.pushState({igra:1},'')}
-function ugasi(){tapeOff();if(fr)fr.remove();fr=null;for(const k in poslato)delete poslato[k]}
+let su=null;const sum=on=>{if(su){try{su.stop()}catch(e){}su=null}if(!on||!ac||mute)return;const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()-.5)*.06;su=ac.createBufferSource();su.buffer=b;su.loop=true;su.connect(ac.destination);su.start()};
+function ugasi(){tapeOff();sum(0);if(fr)fr.remove();fr=null;for(const k in poslato)delete poslato[k]}
 function meni(){ugasi();st='meni';lf=-1;border(1);HS=rek();oznaci();if(history.state&&history.state.igra)history.back()}
 function krenula(){tapeOff();st='igra';border(0);fr.classList.add('on');oznaci()}
 addEventListener('popstate',()=>{if(st!='meni'){ugasi();st='meni';lf=-1;border(1);HS=rek();oznaci()}});
-for(const id of['kasete','prog'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){audio();run(b.dataset.i);b.blur()}});
-scr.addEventListener('click',e=>{if(st=='ucitava'){if(t-tg>.6)krenula();return}const r=scr.getBoundingClientRect(),y=(e.clientY-r.top)*24/r.height|0;for(let i=0;i<G.length;i++)if(y>=7+i*2&&y<9+i*2){audio();run(i)}});
+for(const id of['kasete','prog'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){audio();if(b.dataset.i==5){if(st=='sneg')meni();else{if(st!='meni')ugasi();st='sneg';sum(1);oznaci()}}else run(b.dataset.i);b.blur()}});
+scr.addEventListener('click',e=>{if(st=='sneg'){meni();return}if(st=='ucitava'){if(t-tg>.6)krenula();return}const r=scr.getBoundingClientRect(),y=(e.clientY-r.top)*24/r.height|0;for(let i=0;i<G.length;i++)if(y>=7+i*2&&y<9+i*2){audio();run(i)}});
 $('zv').onclick=()=>{audio();mute=!mute;$('zv').setAttribute('aria-pressed',mute);if(mute)tapeOff();try{fr&&fr.contentWindow.document.getElementById('snd').click()}catch(e){}$('zv').blur()};
 $('tip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();b.blur();const k=b.dataset.t;
   if(k=='PLAY'){if(st=='meni')run(go)}else if(k=='REW'){if(st!='meni')run(go)}else if(k=='FF'){if(st=='ucitava'&&t-tg>.6)krenula()}else if(k=='STOP'){if(st!='meni')meni()}else if(st=='igra'){uIgru('H',1);uIgru('H',0)}});
 // klizači: svetlo, kontrast i boja stvarno menjaju sliku
-const sl=[.5,.5,.5],IM=['SV','KO','BO'],IMD=['Svetlo','Kontrast','Boja'];
+const sl=[.5,.5,.5,.5],IM=['SV','KO','BO','JA'],IMD=['Svetlo','Kontrast','Boja','Jačina zvuka'];
 $('kli').innerHTML=IM.map((n,i)=>`<div class="kl" data-i="${i}" role="slider" tabindex="0" aria-orientation="vertical" aria-label="${IMD[i]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">${n}</div>`).join('');
 const klz=(el,v)=>{const i=+el.dataset.i;sl[i]=v=Math.max(0,Math.min(1,v));if(Math.abs(v-.5)<.06)sl[i]=.5;el.style.setProperty('--v',sl[i]);el.setAttribute('aria-valuenow',Math.round(sl[i]*100));
-  $('glass').style.filter=sl.every(x=>x==.5)?'':`brightness(${.5+sl[0]}) contrast(${.5+sl[1]}) saturate(${sl[2]*2})`};
+  if(i==3){jac=(sl[3]*2)**2;for(const g of izl)g.gain.value=jac;return}
+  $('glass').style.filter=sl.slice(0,3).every(x=>x==.5)?'':`brightness(${.5+sl[0]}) contrast(${.5+sl[1]}) saturate(${sl[2]*2})`};
 for(const el of $('kli').children){const mv=e=>{const r=el.getBoundingClientRect();klz(el,1-(e.clientY-r.top-5)/(r.height-23))};
   el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);mv(e)});el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId))mv(e)});
   el.addEventListener('pointerup',()=>el.blur());el.addEventListener('dblclick',()=>klz(el,.5))}
@@ -232,6 +242,7 @@ const flush0=()=>{for(let i=0;i<49152;i++)out[i]=PAL[px[i]?ink[(i>>11)*32+((i&25
 
 border(1);
 function frame(n){requestAnimationFrame(frame);const dt=Math.min(.05,(n-last)/1000||0);last=n;t+=dt;if(st=='igra')return;
+  if(st=='sneg'){if(calm&&t-tg<.5)return;tg=t;for(let i=0;i<49152;i++){const v=Math.random()*Math.random()*230|0;out[i]=255<<24|v<<16|v<<8|v}cx.putImageData(img,0,0);for(let y=0;y<288;y++){const v=40+Math.random()*90|0;bx.fillStyle=`rgb(${v},${v},${v})`;bx.fillRect(0,y,1,1)}return}
   if(st=='ucitava'){const q=t-tg;cls(0,7);stripes(q);if(q<T[3]&&!pic&&q>1)uzmi();
     if(q<.5)text('LOAD "'+G[go][0]+'"',0,23,0);else if(q>=T[1])text('IGRA: '+G[go][0],0,1,0);
     if(q>T[3])slika((q-T[3])/(T[4]-T[3]));else flush();if(q>=T[4])krenula();return}
